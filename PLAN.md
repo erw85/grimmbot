@@ -23,7 +23,7 @@ Brothers Grimm's dark moral logic.
 | 2 | Get clean source text | **Done:** `data/tales.jsonl`, with rule-based paragraph breaks |
 | 3 | Split into one record per tale, with tags (tone, moral, exclusions) | **Done:** `data/tale_tags.json`, all 182 kept tales |
 | 4 | Build prompt → tale pairs (generate prompts for each existing tale) | Pending |
-| 5 | Augment with newly written Grimm-style tales (reviewed) | **Pilot of 4 written**, awaiting review (`data/new_tales_review.md`) |
+| 5 | Augment with newly written Grimm-style tales (reviewed) | Pilot of 4 **approved**; batch 2 (6 tales) awaiting review |
 | 6 | Hold out an evaluation set (10–15 tales + unseen prompts) | Pending |
 | 7 | Choose base model + LoRA/QLoRA setup to fit the hardware | **Hardware: MacBook M1, 8 GB RAM**; see Step 7 notes |
 | 8 | Train | Pending |
@@ -308,7 +308,19 @@ then more in batches once the pilot is approved.
   | N003 | personal problem (real person recast as an archetype) | The Clockmaker's Two Apprentices | cruelty returns, humble win | 2 |
   | N004 | request with conditions | The Fox's Hen | promise binds, humble win (inverted: the clever youngest loses) | 1 |
 
-- **Review questions for the pilot:** Is the voice right? Is the darkness at the
+- **Pilot approved** ("They're good"); marked `status="approved"`.
+- **Batch 2 (`batch_02.py`):**
+
+  | id | type | title | rules | darkness |
+  |---|---|---|---|---|
+  | N005 | moral question | The Three Crusts | kindness repaid, cruelty returns | 2 |
+  | N006 | story request | The Giant's Winter Coat | cleverness wins, cruelty returns | 2 |
+  | N007 | personal problem | The Iron Pears | greed/envy ruin, cruelty returns | 2 |
+  | N008 | request with conditions (no punishment) | The Best Loaf | other: don't save the best for a day that never comes | 0 |
+  | N009 | moral question | The Ferryman's Promise | promise binds | 3 |
+  | N010 | story request | The Wishing Well | greed/envy ruin, humble win | 2 |
+
+- **Review questions for the pilot (answered):** Is the voice right? Is the darkness at the
   right level (e.g. the miller ground into flour)? Do the endings carry the moral
   without stating it? Length about right (424–625 words)?
 - **Still to write later:** crisis-response examples (section 1.1), which break

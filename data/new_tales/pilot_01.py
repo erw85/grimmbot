@@ -8,6 +8,7 @@
 TALES = [
 dict(
     id="N001",
+    status="approved",
     prompt_type="moral_question",
     prompt="Is it really so wrong to peek at something you've been told never to look at?",
     title="The Grey Box",
@@ -39,6 +40,7 @@ From that day she could not speak, nor sing, nor call the sheep. And every sprin
 ),
 dict(
     id="N002",
+    status="approved",
     prompt_type="story_request",
     prompt="Tell me a tale about a greedy miller.",
     title="The Miller's Handful",
@@ -72,6 +74,7 @@ The new miller who came after him took one handful from each sack, and no more, 
 ),
 dict(
     id="N003",
+    status="approved",
     prompt_type="dilemma",
     prompt="Someone at work keeps taking credit for what I do. What happens to people like that?",
     title="The Clockmaker's Two Apprentices",
@@ -98,6 +101,7 @@ The talker thought it was the other who was being judged, and answered, "He shou
 ),
 dict(
     id="N004",
+    status="approved",
     prompt_type="constrained_request",
     prompt="Tell me a short one with a talking fox, where the youngest son loses.",
     title="The Fox's Hen",
