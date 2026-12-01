@@ -1,0 +1,84 @@
+"""Shared helpers for running GrimmBot on the Mac: load a training checkpoint and
+generate a reply with sampling settings and a loop guard.
+
+The fine-tuned model can fall into loops, repeating whole paragraphs (it learned
+the Grimm habit of telling the same episode three times a little too well). The
+guard stops a reply as soon as the same long run of words has appeared three
+times, and reports that it did.
+"""
+import re
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BASE_MODEL = "mlx-community/Qwen3-4B-Instruct-2507-4bit"
+ADAPTERS = ROOT / "adapters" / "grimmbot"
+SYSTEM_PROMPT = (ROOT / "training" / "system_prompt.txt").read_text().strip()
+
+DEFAULTS = {
+    "temp": 0.8,                  # some randomness: at 0 the model loops
+    "top_p": 0.9,
+    "repetition_penalty": 1.1,    # discourage words used recently...
+    "repetition_context": 256,    # ...within the last ~200 words (a whole paragraph)
+    "max_tokens": 1800,
+}
+LOOP_WORDS = 50                   # a 50-word run seen 3 times is a loop (never happens in the real tales)
+
+
+def load_bot(checkpoint="448", model=BASE_MODEL, adapters=ADAPTERS):
+    """Load the base model with the adapters saved at `checkpoint` (an iteration
+    number, "final" for adapters.safetensors, or "base" for no adapters)."""
+    from mlx_lm import load
+    if checkpoint == "base":
+        return load(model)
+    adapters = Path(adapters)
+    src = adapters / ("adapters.safetensors" if checkpoint == "final"
+                      else f"{int(checkpoint):07d}_adapters.safetensors")
+    if not src.exists():
+        sys.exit(f"no saved checkpoint {src}")
+    # mlx-lm loads "adapters.safetensors" from a folder, so give each checkpoint
+    # its own folder (kept, since the weights may be read lazily).
+    folder = adapters / f"checkpoint-{checkpoint}"
+    folder.mkdir(exist_ok=True)
+    shutil.copy(adapters / "adapter_config.json", folder / "adapter_config.json")
+    shutil.copy(src, folder / "adapters.safetensors")
+    return load(model, adapter_path=str(folder))
+
+
+def looping(text):
+    words = re.findall(r"\S+", text.lower())
+    seen = {}
+    for i in range(len(words) - LOOP_WORDS + 1):
+        key = " ".join(words[i:i + LOOP_WORDS])
+        seen[key] = seen.get(key, 0) + 1
+        if seen[key] >= 3:
+            return True
+    return False
+
+
+def reply(model, tokenizer, user_message, settings=None, on_text=None):
+    """Generate a reply to one message. Returns (text, looped).
+
+    on_text, if given, is called with each new piece of text as it is produced
+    (for printing as it goes)."""
+    from mlx_lm import stream_generate
+    from mlx_lm.sample_utils import make_logits_processors, make_sampler
+    s = {**DEFAULTS, **(settings or {})}
+    prompt = tokenizer.apply_chat_template(
+        [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user_message}],
+        tokenize=False, add_generation_prompt=True)
+    sampler = make_sampler(temp=s["temp"], top_p=s["top_p"])
+    processors = make_logits_processors(repetition_penalty=s["repetition_penalty"],
+                                        repetition_context_size=s["repetition_context"])
+    text, looped, n = "", False, 0
+    for chunk in stream_generate(model, tokenizer, prompt, max_tokens=s["max_tokens"],
+                                 sampler=sampler, logits_processors=processors):
+        text += chunk.text
+        if on_text:
+            on_text(chunk.text)
+        n += 1
+        if n % 40 == 0 and looping(text):
+            looped = True
+            break
+    return text, looped

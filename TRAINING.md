@@ -237,20 +237,29 @@ If it gets interrupted, tell me; it can be resumed from the last save.
 
 ## 8. Talk to GrimmBot
 
-When training finishes, start a chat with it:
+When training finishes, start a chat with it. (If you haven't yet, run `git pull`
+first, as at the start of step 9, to get the chat script.)
 
 ```bash
-mlx_lm.chat --model mlx-community/Qwen3-4B-Instruct-2507-4bit --adapter-path adapters/grimmbot --system-prompt "$(cat training/system_prompt.txt)" --max-tokens 2000 --temp 0.7 --top-p 0.9
+python scripts/chat.py
 ```
 
-`--temp 0.7` adds a little randomness to its word choices. Without it, the model
-always picks the single most likely next word and can get stuck repeating the
-same lines. If it still starts repeating itself, press **Control + C** to stop that
-answer and ask again.
+It loads for a minute, then says `Ready.` Type a question, such as *Is it ever right
+to break a promise?*, and press **Return**. The answer appears word by word. Each
+question is answered fresh, on its own. Type `q` and press **Return** to quit.
 
-Type a question, such as *Is it ever right to break a promise?*, and press Return.
-GrimmBot was trained on single questions, so type `r` and press Return to clear
-the conversation before each new question. Type `q` and press Return to quit.
+This uses the **step-448** version, which did best on tales it never saw. To try the
+final version instead:
+
+```bash
+python scripts/chat.py --checkpoint 896
+```
+
+The chat script picks its words with a little randomness and is discouraged from
+repeating itself, which stops it getting stuck. If an answer does start repeating
+whole paragraphs, it stops by itself and says
+`[stopped: the answer started repeating itself]`. You can also press
+**Control + C** to stop an answer early; the chat carries on, and you can ask again.
 
 ## 9. Test the bot (about 1 hour)
 

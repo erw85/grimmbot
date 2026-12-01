@@ -462,3 +462,24 @@ If memory is short: 8 layers instead of 16, then Llama 3.2 3B.
    `eval/report.md`.
 3. **Then read the answers** for voice and moral logic, which no script can judge,
    and choose the checkpoint to publish.
+
+### Loops found in first use
+
+The fine-tuned model can fall into a loop at paragraph level: it tells the same
+episode three times nearly word for word ("The first went forth… The second went
+forth… The third went forth…") and then starts the whole cycle again. Causes: greedy
+decoding in the first chat command; the Grimm rule of three learned too literally
+(the real tales vary each round); and possibly the many mid-tale continuation
+examples, which teach going on rather than finishing.
+
+Fixes at generation time (`scripts/grimm_generate.py`, used by `chat.py` and
+`evaluate.py`): temperature 0.8, top-p 0.9, repetition penalty 1.1 over the last 256
+tokens (a whole paragraph, not just the last few words), and a **loop guard** that stops a
+reply once any 50-word run has appeared three times. Calibrated on the corpus: no
+real tale or new tale repeats a 50-word run three times (shorter runs do, for
+refrains like the Flounder rhyme and the Juniper-Tree bird's song). The evaluation
+records `looped` and the report counts loops per checkpoint.
+
+If loops are still common, the training-side fixes for a second run are: one pass
+instead of two, fewer continuation examples, and more new tales whose three rounds
+differ.
