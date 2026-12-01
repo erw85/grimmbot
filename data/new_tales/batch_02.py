@@ -4,6 +4,7 @@
 TALES = [
 dict(
     id="N005",
+    status="approved",
     prompt_type="moral_question",
     prompt="Does being kind to strangers ever actually pay off?",
     title="The Three Crusts",
@@ -28,6 +29,7 @@ So the girl went with him, and was treated as his own daughter all the days of h
 ),
 dict(
     id="N006",
+    status="approved",
     prompt_type="story_request",
     prompt="Tell me a story about a clever girl and a giant.",
     title="The Giant's Winter Coat",
@@ -58,6 +60,7 @@ In the spring the miller found seven sheepskins caught in his wheel, but of the 
 ),
 dict(
     id="N007",
+    status="approved",
     prompt_type="dilemma",
     prompt="My neighbour gets jealous of everything I have. How does that end?",
     title="The Iron Pears",
@@ -82,6 +85,7 @@ The tree withered away the same day. But out of the stump in the poor man's gard
 ),
 dict(
     id="N008",
+    status="approved",
     prompt_type="constrained_request",
     prompt="Tell me a tale where nobody is punished, but someone still learns a hard lesson.",
     title="The Best Loaf",
@@ -104,6 +108,7 @@ It was the best bread either of them had ever tasted. And her husband said, "It 
 ),
 dict(
     id="N009",
+    status="approved",
     prompt_type="moral_question",
     prompt="Is it okay to break a promise if keeping it would be really hard?",
     title="The Ferryman's Promise",
@@ -126,6 +131,7 @@ As the ferryman knelt beside him, the woman of the water rose up through the ice
 ),
 dict(
     id="N010",
+    status="approved",
     prompt_type="story_request",
     prompt="Tell me a story about three sisters and a wishing well.",
     title="The Wishing Well",

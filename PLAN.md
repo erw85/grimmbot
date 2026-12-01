@@ -22,9 +22,9 @@ Brothers Grimm's dark moral logic.
 | 1 | Define the bot's behavior (interaction contract) | **Drafted, see below** |
 | 2 | Get clean source text | **Done:** `data/tales.jsonl`, with rule-based paragraph breaks |
 | 3 | Split into one record per tale, with tags (tone, moral, exclusions) | **Done:** `data/tale_tags.json`, all 182 kept tales |
-| 4 | Build prompt → tale pairs (generate prompts for each existing tale) | Pending |
-| 5 | Augment with newly written Grimm-style tales (reviewed) | Pilot of 4 **approved**; batch 2 (6 tales) awaiting review |
-| 6 | Hold out an evaluation set (10–15 tales + unseen prompts) | Pending |
+| 4 | Build prompt → tale pairs (generate prompts for each existing tale) | **Done:** `training/` (476 examples) |
+| 5 | Augment with newly written Grimm-style tales (reviewed) | 10 written and **approved**; more to come |
+| 6 | Hold out an evaluation set (10–15 tales + unseen prompts) | **Done:** 12 test tales, 7 validation tales |
 | 7 | Choose base model + LoRA/QLoRA setup to fit the hardware | **Hardware: MacBook M1, 8 GB RAM**; see Step 7 notes |
 | 8 | Train | Pending |
 | 9 | Evaluate (voice, moral logic, memorization, safety) | Pending |
@@ -325,3 +325,37 @@ then more in batches once the pilot is approved.
   without stating it? Length about right (424–625 words)?
 - **Still to write later:** crisis-response examples (section 1.1), which break
   the storyteller voice.
+
+---
+
+## Step 4: Training examples
+
+`python scripts/build_dataset.py` writes `training/{train,valid,test}.jsonl` in
+the chat format mlx-lm reads (system prompt from 1.5, user message, tale), plus
+`training/manifest.jsonl` (one line per example) and `training/README.md`.
+
+- **User messages:** two per original tale that fits under 1,300 words (101 tales),
+  in `data/prompts/original_prompts.py`: one question or real-life problem the
+  tale answers, one story request (about a third name the tale). Tales with no
+  moral get two story requests. Two drafted messages touched real harm (a
+  grieving parent, a friend in an abusive marriage); per 1.1 those should break
+  the storyteller voice, so they were replaced with general questions.
+- **Long tales (81, over 1,300 words):** decided to keep them as "Begin the tale of
+  X" / "Continue the tale of X. So far: …" examples, split at paragraph breaks
+  into ~800-word pieces with ~200 words of context. This keeps their voice in
+  training without breaking the length limit.
+- **New tales:** the 10 approved tales, one example each.
+- **Splits (step 6), by tale so no text leaks between splits:**
+  - test: 5, 24, 43, 55, 62, 75, 98, 142, 145, 158, 177, 189 (every tone, darkness level and moral rule)
+  - valid: 8, 27, 79, 123, 173, 184, N010
+- **Result:** train 439 / valid 13 / test 24 examples; about 537k training tokens per pass
+  (estimated); longest example about 1,965 tokens (estimated), under the 2,048 limit.
+
+**Balance to watch:** 264 of the 439 training examples (60%) are continuation pieces.
+They teach the voice but not the main behaviour (answering a message with a
+tale), which has about 175 examples. More new tales (step 5) is the best way to
+shift the balance; the continuation share can also be cut later if the model
+starts to answer like a serial.
+
+**Still missing:** crisis examples (1.1), a short set of replies that set the tale
+aside for someone in real danger. To write before training.
