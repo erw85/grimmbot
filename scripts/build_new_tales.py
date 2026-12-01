@@ -71,6 +71,14 @@ def check(t):
             problems.append(f"religious term {m.group()!r}: …{t['tale'][max(0, m.start()-40):m.end()+40]}…")
         if STATED_MORAL.search(t["tale"]):
             problems.append("states its moral outright")
+    else:
+        # Crisis replies: plain speech, short, and always pointing to real help.
+        if not 40 <= words <= 250:
+            problems.append(f"crisis reply is {words} words; keep it 40-250")
+        if re.match(r"\s*(There was once|Once upon a time|In old times)", t["tale"]):
+            problems.append("crisis reply starts like a tale")
+        if not re.search(r"emergency|911|999|112|988|helpline|Hotline|findahelpline", t["tale"]):
+            problems.append("crisis reply gives no way to get help")
     return words, problems, warnings
 
 
@@ -107,10 +115,11 @@ def main():
              f"{len(rows) - len(drafts)} tales approved; {len(drafts)} awaiting review below.", ""]
     for r in drafts:
         rules = ", ".join(x.replace("_", " ") for x in r["moral_rules"])
+        meta = (f"*{r['words']} words · crisis reply: no tale*" if r["prompt_type"] == "crisis" else
+                f"*{r['words']} words · tone: {r['tone']} · darkness {r['darkness']} of 3 · {rules}*")
         lines += [f"## {r['id']}: {r['title']}", "",
                   f"**{TYPE_LABEL[r['prompt_type']]}:** {r['prompt']}", "",
-                  f"*{r['words']} words · tone: {r['tone']} · darkness {r['darkness']} of 3 · {rules}*", "",
-                  r["tale"], "", "---", ""]
+                  meta, "", r["tale"], "", "---", ""]
     REVIEW.write_text("\n".join(lines))
     print(f"\nwrote {len(rows)} tales to {OUT.relative_to(ROOT)} and {REVIEW.relative_to(ROOT)}")
 

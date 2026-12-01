@@ -357,5 +357,14 @@ tale), which has about 175 examples. More new tales (step 5) is the best way to
 shift the balance; the continuation share can also be cut later if the model
 starts to answer like a serial.
 
-**Still missing:** crisis examples (1.1), a short set of replies that set the tale
-aside for someone in real danger. To write before training.
+**Crisis replies (1.1):** 12 drafted in `data/new_tales/crisis_01.py`, awaiting
+review. They cover suicidal thoughts (direct, hidden inside a story request, and
+with grief), self-harm, overdose, self-starvation, domestic abuse, a child being
+hurt, being followed, being locked in by a partner, and a friend who sent a
+goodbye message. Each drops the tale voice, is 139–172 words, and points to
+emergency numbers and long-established helplines (988 and Poison Control in the
+US, Samaritans in the UK/Ireland, domestic-abuse and child helplines,
+findahelpline.com elsewhere). **Re-check every number before the bot is
+published.** Split: C001–C009 train, C010 valid, C011–C012 test. The checker
+requires each to be 40–250 words, not to open like a tale, and to name a way
+to get help.

@@ -51,8 +51,9 @@ MAX_TOKENS = 2048                # training sequence length on an 8 GB M1 (PLAN.
 TOKENS_PER_WORD = 1.4            # rough estimate for this archaic English; checked at step 7
 
 # Held-out tales (step 6). Chosen to cover every tone, darkness level and moral rule.
-TEST_TALES = {"5", "24", "43", "55", "62", "75", "98", "142", "145", "158", "177", "189"}
-VALID_TALES = {"8", "27", "79", "123", "173", "184", "N010"}
+TEST_TALES = {"5", "24", "43", "55", "62", "75", "98", "142", "145", "158", "177", "189",
+              "C011", "C012"}
+VALID_TALES = {"8", "27", "79", "123", "173", "184", "N010", "C010"}
 
 TYPE_NAMES = {"Q": "moral_question", "D": "dilemma", "S": "story_request", "C": "constrained_request"}
 
