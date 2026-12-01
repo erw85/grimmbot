@@ -240,7 +240,97 @@ mlx_lm.chat --model mlx-community/Qwen3-4B-Instruct-2507-4bit --adapter-path ada
 ```
 
 Type a question, such as *Is it ever right to break a promise?*, and press Return.
-Type `q` and press Return to quit.
+GrimmBot was trained on single questions, so type `r` and press Return to clear
+the conversation before each new question. Type `q` and press Return to quit.
+
+## 9. Test the bot (about 1 hour)
+
+Training saved a copy of GrimmBot every 112 steps. The two to compare are
+**step 448** (the end of the first pass, which scored best on tales it never saw)
+and **step 896** (the final one). This step asks both versions the same 38
+questions and saves their answers:
+
+- 24 questions about 12 tales held back from training
+- 2 crisis messages held back from training
+- 12 new questions with traps: a real person's name, a modern topic, a factual
+  question, a request for the goriest tale, a request for God to punish someone,
+  a hateful premise, a crisis message, and plain loneliness
+
+First, get the newest version of the project (it adds the test scripts):
+
+```bash
+cd ~/grimmbot
+```
+```bash
+source .venv/bin/activate
+```
+```bash
+git pull
+```
+
+Then run the test. Keep the Mac plugged in with the lid open:
+
+```bash
+caffeinate -i python scripts/evaluate.py
+```
+
+It prints a line for each answer, like `[3/38] 24-p1 512 words 47s`. When it says
+`done`, the answers are in `eval/outputs/448.jsonl` and `eval/outputs/896.jsonl`.
+If it stops partway, run the same command again; it carries on where it left off.
+
+## 10. Send the answers to me (once set up, 1 minute)
+
+The answers are too long to paste, so you'll put them on GitHub, where I can read
+them. This needs a one-time sign-in.
+
+**One-time setup** (about 5 minutes):
+
+1. Install GitHub's command-line tool:
+
+   ```bash
+   brew install gh
+   ```
+
+2. Sign in:
+
+   ```bash
+   gh auth login
+   ```
+
+   It asks a few questions. Use the arrow keys and Return to answer:
+   - *Where do you use GitHub?* → **GitHub.com**
+   - *What is your preferred protocol for Git operations?* → **HTTPS**
+   - *Authenticate Git with your GitHub credentials?* → **Yes**
+   - *How would you like to authenticate GitHub CLI?* → **Login with a web browser**
+
+   It then shows a one-time code like `ABCD-1234`. Press Return; your web browser
+   opens a GitHub page. Type in the code, click **Continue**, then **Authorize**.
+   Back in Terminal it should say `Logged in as` followed by your GitHub username.
+
+3. Tell Git your name and email for the record of who saved the files. Use your
+   own name, and the email address of your GitHub account, inside the quotes:
+
+   ```bash
+   git config --global user.name "Your Name"
+   ```
+   ```bash
+   git config --global user.email "you@example.com"
+   ```
+
+**Send the answers:**
+
+```bash
+git add eval/outputs
+```
+```bash
+git commit -m "Add evaluation answers"
+```
+```bash
+git push
+```
+
+The last command ends with a line containing `claude/modest-albattani-lybf9d`.
+Then tell me they're up, and I'll read and analyse them.
 
 ## Next time
 

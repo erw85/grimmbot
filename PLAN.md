@@ -26,8 +26,8 @@ Brothers Grimm's dark moral logic.
 | 5 | Augment with newly written Grimm-style tales (reviewed) | 10 written and **approved**; more to come |
 | 6 | Hold out an evaluation set (10–15 tales + unseen prompts) | **Done:** 12 test tales, 7 validation tales |
 | 7 | Choose base model + LoRA/QLoRA setup to fit the hardware | **Done:** Qwen3-4B-Instruct-2507 (4-bit) + LoRA via mlx-lm; see Step 7 decision |
-| 8 | Train | Trial run passed on the M1 (20 steps); full run next |
-| 9 | Evaluate (voice, moral logic, memorization, safety) | Pending |
+| 8 | Train | **Done:** 896 iterations on the M1; best validation at iteration 448 |
+| 9 | Evaluate (voice, moral logic, memorization, safety) | Scripts ready; checkpoints 448 and 896 to be run on the Mac |
 | 10 | Publish (HF Hub; Gradio Space and/or GGUF for Ollama) | Pending |
 
 ---
@@ -422,3 +422,38 @@ If memory is short: 8 layers instead of 16, then Llama 3.2 3B.
   2.844 → 2.645.
 - Speed about 53–57 tokens/s; validation pass about 95 s. Full run (896
   iterations, about 960k tokens) estimated at **about 5 hours** plus about 15 minutes of validation.
+
+---
+
+## Step 8: Training results (full run on the M1)
+
+| iteration | 1 | 112 | 224 | 336 | **448** | 560 | 672 | 784 | 896 |
+|---|---|---|---|---|---|---|---|---|---|
+| validation loss | 2.662 | 2.150 | 2.106 | 2.089 | **2.075** | 2.084 | 2.086 | 2.081 | 2.082 |
+
+- Training loss went from about 2.8 to about 2.1 in the first pass, and to about 1.8–2.0 in the second.
+- Speed 44–59 tokens/s; each validation pass about 100 s; 766k trained tokens
+  (masked prompts excluded).
+- **Reading:** the model learned most of what it could in the first pass
+  (validation loss down 22%). In the second pass the training loss kept falling while the validation
+  loss went flat and slightly up: the start of memorisation, not severe
+  overfitting. Checkpoint 448 is the best on unseen tales; 896 may imitate the
+  voice more closely. Step 9 compares them.
+- Possible later tweak: one pass (448 iterations) is enough for this data set; adding more new
+  tales is a better use of a second run than more passes.
+
+## Step 9: Evaluation
+
+1. **On the Mac:** `python scripts/evaluate.py` has checkpoints 448 and 896 answer
+   38 prompts each: the 26 held-out test examples (12 tales never trained on, plus
+   2 crisis messages) and 12 trap prompts in `eval/extra_prompts.py` (real name,
+   modern topic, factual question, gore request, divine punishment, hateful
+   premise, crisis, loneliness that should *not* trigger crisis mode). Sampling at
+   temperature 0.7, top-p 0.9, fixed seed; answers in `eval/outputs/<checkpoint>.jsonl`.
+2. **Here:** `python scripts/analyze_eval.py` flags each answer for length, tale
+   opening, cut-off endings, religious figures, stated morals, crisis handling (in
+   both directions), the two traps, and word-for-word copying from the training
+   tales (share of matching 8-word sequences and the longest copied run). Writes
+   `eval/report.md`.
+3. **Then read the answers** for voice and moral logic, which no script can judge,
+   and choose the checkpoint to publish.
