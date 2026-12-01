@@ -23,14 +23,12 @@ import hashlib
 import json
 import re
 import sys
-import threading
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 ROOT = Path(__file__).resolve().parent.parent
 TALES = ROOT / "data" / "tales.jsonl"
 BREAKS = ROOT / "data" / "paragraph_breaks.json"
-MODEL = "claude-opus-5-5"
 
 # A sentence ends at . ! or ?, plus any closing quotes, followed by a space and
 # a capital letter, an opening quote, or a scene-break asterisk.
@@ -88,52 +86,27 @@ def apply_breaks(text, starts):
 
 
 def load_breaks():
-    if BREAKS.exists():
-        return json.loads(BREAKS.read_text())
-    return {"model": MODEL, "tales": {}}
+    from llm import load_store
+    return load_store(BREAKS)
 
 
-def save_breaks(data):
-    data["tales"] = dict(sorted(data["tales"].items(), key=lambda kv: (kv[0].startswith("L"), kv[0].zfill(5))))
-    BREAKS.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
+SCHEMA = {
+    "type": "object",
+    "properties": {"paragraph_starts": {"type": "array", "items": {"type": "integer"}}},
+    "required": ["paragraph_starts"],
+    "additionalProperties": False,
+}
 
 
-def ask_claude(client, tale):
+def ask_claude(tale):
+    from llm import structured_call
     units = split_units(tale["text"])
     numbered = "\n".join(f"[{i}] {u}" for i, u in enumerate(units))
-    response = client.beta.messages.create(
-        model=MODEL,
-        max_tokens=16000,
-        betas=["server-side-fallback-2026-07-01"],
-        fallbacks="default",
-        output_config={
-            "effort": "low",
-            "format": {
-                "type": "json_schema",
-                "schema": {
-                    "type": "object",
-                    "properties": {
-                        "paragraph_starts": {"type": "array", "items": {"type": "integer"}},
-                    },
-                    "required": ["paragraph_starts"],
-                    "additionalProperties": False,
-                },
-            },
-        },
-        system=SYSTEM,
-        messages=[{
-            "role": "user",
-            "content": f"Tale: {tale['title']}\nSentences: {len(units)}\n\n{numbered}",
-        }],
-    )
-    if response.stop_reason == "refusal":
-        raise RuntimeError(f"refused: {getattr(response.stop_details, 'category', None)}")
-    if response.stop_reason == "max_tokens":
-        raise RuntimeError("hit max_tokens")
-    text = next(b.text for b in response.content if b.type == "text")
-    starts = sorted({i for i in json.loads(text)["paragraph_starts"] if 0 <= i < len(units)} | {0})
+    data, usage = structured_call(
+        SYSTEM, f"Tale: {tale['title']}\nSentences: {len(units)}\n\n{numbered}", SCHEMA)
+    starts = sorted({i for i in data["paragraph_starts"] if 0 <= i < len(units)} | {0})
     apply_breaks(tale["text"], starts)  # raises if the text would change
-    return starts, response.usage
+    return {"starts": starts}, usage
 
 
 def main():
@@ -142,12 +115,21 @@ def main():
     ap.add_argument("--include-excluded", action="store_true", help="also do excluded tales")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--dry-run", action="store_true", help="check splitting only, no API calls")
+    ap.add_argument("--show", metavar="ID", help="print one tale with its saved paragraph breaks")
     args = ap.parse_args()
 
     tales = [json.loads(line) for line in TALES.open()]
     todo = [t for t in tales if (args.include_excluded or not t["excluded"])]
     if args.ids:
         todo = [t for t in todo if t["id"] in set(args.ids)]
+
+    if args.show:
+        tale = next(t for t in tales if t["id"] == args.show)
+        entry = load_breaks()["tales"].get(args.show)
+        if not entry or entry["sha"] != text_hash(tale["text"]):
+            sys.exit(f"no current paragraph breaks for tale {args.show}")
+        print(f"{tale['title']}\n\n{apply_breaks(tale['text'], entry['starts'])}")
+        return
 
     if args.dry_run:
         n_units = [len(split_units(t["text"])) for t in todo]
@@ -157,37 +139,13 @@ def main():
               f"(min {min(n_units)}, max {max(n_units)}); round trip OK")
         return
 
-    import anthropic
-    client = anthropic.Anthropic()
-    data = load_breaks()
-    todo = [t for t in todo if data["tales"].get(t["id"], {}).get("sha") != text_hash(t["text"])]
-    print(f"{len(todo)} tales to paragraph", file=sys.stderr)
-
-    lock = threading.Lock()
-    totals = {"in": 0, "out": 0}
-    failures = []
-    with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = {pool.submit(ask_claude, client, t): t for t in todo}
-        for fut in as_completed(futures):
-            t = futures[fut]
-            try:
-                starts, usage = fut.result()
-            except Exception as e:  # keep going; report at the end
-                failures.append((t["id"], repr(e)))
-                print(f"  {t['id']:>5} FAILED: {e!r}", file=sys.stderr)
-                continue
-            with lock:
-                data["tales"][t["id"]] = {"sha": text_hash(t["text"]), "starts": starts}
-                save_breaks(data)
-                totals["in"] += usage.input_tokens
-                totals["out"] += usage.output_tokens
-            n = len(split_units(t["text"]))
-            print(f"  {t['id']:>5} {t['title'][:40]:40} {len(starts):3} paragraphs / {n} sentences", file=sys.stderr)
-
-    print(f"done; tokens in {totals['in']:,}, out {totals['out']:,}; failures: {len(failures)}", file=sys.stderr)
-    if failures:
-        sys.exit(1)
-
+    from llm import run_per_tale
+    run_per_tale(
+        todo, ask_claude, BREAKS,
+        sha_of=lambda t: text_hash(t["text"]),
+        describe=lambda t, r: f"{len(r['starts']):3} paragraphs / {len(split_units(t['text']))} sentences",
+        workers=args.workers,
+    )
 
 if __name__ == "__main__":
     main()

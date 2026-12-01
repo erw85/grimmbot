@@ -20,12 +20,12 @@ Brothers Grimm's dark moral logic.
 | # | Step | Status |
 |---|------|--------|
 | 1 | Define the bot's behavior (interaction contract) | **Drafted, see below** |
-| 2 | Get clean source text | **Done:** `scripts/clean_epub.py` → `data/tales.jsonl`; paragraph breaks: script ready (`scripts/paragraphize.py`), waiting on an API key |
-| 3 | Split into one record per tale, with tags (tone, moral, exclusions) | Split + exclusions done; tone/moral tags pending |
+| 2 | Get clean source text | **Done:** `scripts/clean_epub.py` → `data/tales.jsonl`; paragraph breaks: script ready (`scripts/paragraphize.py`), to run on the Mac |
+| 3 | Split into one record per tale, with tags (tone, moral, exclusions) | Split + exclusions done; tagging script ready (`scripts/tag_tales.py`), to run on the Mac |
 | 4 | Build prompt → tale pairs (generate prompts for each existing tale) | Pending |
 | 5 | Augment with newly written Grimm-style tales (reviewed) | **Decided: yes** |
 | 6 | Hold out an evaluation set (10–15 tales + unseen prompts) | Pending |
-| 7 | Choose base model + LoRA/QLoRA setup to fit the hardware | **Hardware: MacBook, 8 GB RAM**; see Step 7 notes |
+| 7 | Choose base model + LoRA/QLoRA setup to fit the hardware | **Hardware: MacBook M1, 8 GB RAM**; see Step 7 notes |
 | 8 | Train | Pending |
 | 9 | Evaluate (voice, moral logic, memorization, safety) | Pending |
 | 10 | Publish (HF Hub; Gradio Space and/or GGUF for Ollama) | Pending |
@@ -214,7 +214,7 @@ Needs `ANTHROPIC_API_KEY`.
 
 ## Step 7 notes: training on an 8 GB MacBook
 
-Assumes Apple Silicon (M1 or later); an Intel Mac cannot do this practically.
+Confirmed: M1 with 8 GB unified memory. The API scripts run on the Mac too (see README).
 
 - **Framework:** Apple's MLX (`mlx-lm`), which does LoRA fine-tuning on a 4-bit
   quantized model in unified memory. The Hugging Face/PEFT/bitsandbytes stack is
@@ -234,3 +234,22 @@ Assumes Apple Silicon (M1 or later); an Intel Mac cannot do this practically.
 - **Speed:** expect a few hours for a full run of 2–3 passes over the data (overnight is fine).
   If quality at this size disappoints, the fallback is to train a 7–8B model on a free
   cloud GPU (Colab/Kaggle) and only *run* it on the Mac.
+
+---
+
+## Step 3: Tale tags
+
+`scripts/tag_tales.py` asks Claude to fill in, for each kept tale:
+
+| Field | Values | Used for |
+|---|---|---|
+| `summary` | 2–3 sentences | context when writing prompts (step 4); eval selection |
+| `tone` | dark, wonder, cautionary, comic, trickster, fable | balancing the training mix |
+| `darkness` | 0 none, 1 peril, 2 death or harm told plainly, 3 grisly | balancing; checking the bot keeps the darkness |
+| `moral_rules` | the eight rules of 1.3, plus other / none | prompt writing; checking every rule is covered |
+| `moral` | one sentence, unsoftened | prompt writing (questions the tale answers) |
+| `wrongdoers_fate` | short text | checking "cruelty returns" is learned |
+| `archetypes` | list | recasting real people as archetypes (1.2) |
+| `divine_actor` | true/false | second check on the exclusion rule (1.6) |
+
+`python scripts/tag_tales.py --stats` prints the distribution once tagging has run.
