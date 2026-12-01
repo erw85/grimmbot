@@ -209,18 +209,27 @@ how long it will take.
 If instead the Mac freezes, or you see an error mentioning memory, tell me; the
 fix is to train fewer layers (see the end of this guide).
 
-## 7. Full training run (a few hours)
+## 7. Full training run (about 5 hours)
 
-Plug in the charger. This command keeps the Mac awake while it trains
-(`caffeinate`) and runs the full training:
+Plug in the charger and **keep the lid open** (closing the lid puts the Mac to
+sleep and pauses training). The screen turning off by itself is fine. Close other
+apps. This command keeps the Mac awake while it trains (`caffeinate`) and runs
+the full training:
 
 ```bash
 caffeinate -i mlx_lm.lora -c training/lora_config.yaml
 ```
 
-Every 112 steps it prints a **Val loss** line and saves progress in
-`adapters/grimmbot`. If it gets interrupted, tell me; it can be resumed from the
-last save.
+It runs 896 steps. Every 112 steps it prints a **val** line and saves progress in
+`adapters/grimmbot`. On an 8 GB M1 it trains at about 55 tokens per second, so
+expect about 5 hours in all.
+
+When it finishes, **send me all the lines with `val` in them**, plus the last few
+lines. The val numbers should go down and then level off; if they start going
+back up, the model has started memorising the tales instead of learning the style,
+and we'll pick an earlier save.
+
+If it gets interrupted, tell me; it can be resumed from the last save.
 
 ## 8. Talk to GrimmBot
 

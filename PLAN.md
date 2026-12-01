@@ -26,7 +26,7 @@ Brothers Grimm's dark moral logic.
 | 5 | Augment with newly written Grimm-style tales (reviewed) | 10 written and **approved**; more to come |
 | 6 | Hold out an evaluation set (10–15 tales + unseen prompts) | **Done:** 12 test tales, 7 validation tales |
 | 7 | Choose base model + LoRA/QLoRA setup to fit the hardware | **Done:** Qwen3-4B-Instruct-2507 (4-bit) + LoRA via mlx-lm; see Step 7 decision |
-| 8 | Train | Pending |
+| 8 | Train | Trial run passed on the M1 (20 steps); full run next |
 | 9 | Evaluate (voice, moral logic, memorization, safety) | Pending |
 | 10 | Publish (HF Hub; Gradio Space and/or GGUF for Ollama) | Pending |
 
@@ -412,3 +412,13 @@ If memory is short: 8 layers instead of 16, then Llama 3.2 3B.
 
 **How to run it:** step-by-step instructions for the Mac are in
 [TRAINING.md](TRAINING.md).
+
+### Trial run on the M1 (20 iterations)
+
+- Trainable parameters: 7.34M of 4,022M (0.18%), LoRA on 16 layers.
+- Fits in 8 GB at 16 layers, batch 1, gradient checkpointing (no crash; the
+  compact progress display does not show peak memory).
+- Validation loss 2.662 (before training) → 2.543 at iteration 20; train loss
+  2.844 → 2.645.
+- Speed about 53–57 tokens/s; validation pass about 95 s. Full run (896
+  iterations, about 960k tokens) estimated at **about 5 hours** plus about 15 minutes of validation.
