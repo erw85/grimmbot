@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
-"""Restore paragraph breaks in the cleaned tales with the Claude API.
+"""Restore paragraph breaks in the cleaned tales.
 
 The OCR lost every paragraph break, so each tale is a single block of text. This
-script splits each tale into numbered sentences and asks Claude only *which
-sentences begin a new paragraph*. The model never rewrites the text, so the
-wording cannot change; the result is also checked to be identical to the input
-apart from whitespace.
+script splits each tale into sentences and decides only *which sentences begin a
+new paragraph*; the wording never changes, and the result is checked to be
+identical to the input apart from whitespace.
+
+Two methods:
+  rules (default, free): breaks at a change of speaker, where narration resumes
+      after dialogue, at scene markers ("* * *", "Second Story."), and at
+      time/scene transitions ("Then", "Next morning", ...) once a paragraph has
+      grown long.
+  --api: asks Claude which sentences start paragraphs (needs ANTHROPIC_API_KEY
+      and costs a few dollars for the whole corpus).
 
 Breaks are saved to data/paragraph_breaks.json (keyed by tale id, with a hash of
 the text they were made for). scripts/clean_epub.py applies them on its next run.
@@ -13,10 +20,10 @@ The script can be re-run safely: tales that already have breaks for their
 current text are skipped.
 
 Usage:
-    python scripts/paragraphize.py --dry-run          # check splitting, no API calls
-    python scripts/paragraphize.py --ids 26 47        # a few tales first
-    python scripts/paragraphize.py                    # all kept tales
-Needs ANTHROPIC_API_KEY (or an `ant auth login` profile).
+    python scripts/paragraphize.py                    # all kept tales, rule-based
+    python scripts/paragraphize.py --show 26          # print one tale with its breaks
+    python scripts/paragraphize.py --api --ids 26 47  # Claude API instead of rules
+    python scripts/paragraphize.py --dry-run          # check splitting only
 """
 import argparse
 import hashlib
@@ -52,6 +59,62 @@ def normalize(text):
 
 def text_hash(text):
     return hashlib.sha1(normalize(text).encode("utf-8")).hexdigest()[:16]
+
+
+# Words that open a new scene or a new step in the story.
+TRANSITION_RE = re.compile(
+    r"^(?:Then|When|Now|Next|After|At last|At length|Meanwhile|Once|One day|One evening|"
+    r"One morning|In the (?:morning|evening|night)|On the (?:next|following|third|second)|"
+    r"The next|The following|Soon|Some time|Not long|Early|Late|Presently|It happened|"
+    r"It came to pass|Thereupon|So|But when|And when|And now|And so)\b")
+SPEECH_START_RE = re.compile(r"^[\"'‘“]")
+SECTION_RE = re.compile(r"^(?:\* \* \*|(?:First|Second|Third) Story\.)")
+LONG_PARAGRAPH_WORDS = 80   # a transition after this many words starts a paragraph
+MAX_PARAGRAPH_WORDS = 180    # never let narration run longer than this
+HARD_LIMIT_WORDS = 230       # break even inside a long speech or a quote the OCR left open
+
+
+def rule_breaks(text):
+    """Rule-based paragraph starts (unit indices) for one tale."""
+    units = split_units(text)
+    starts = [0]
+    prev_speech = '"' in units[0] if units else False
+    para_words = len(units[0].split()) if units else 0
+    in_quote = (units[0].count('"') % 2 == 1) if units else False   # speech running on
+    for i in range(1, len(units)):
+        u = units[i]
+        words = len(u.split())
+        is_speech = '"' in u
+        prev_section = bool(SECTION_RE.match(units[i - 1]))
+        if in_quote and SPEECH_START_RE.match(u) and u.count('"') >= 2:
+            # A complete new quotation while we thought a speech was still open:
+            # the OCR dropped a closing quote. Resynchronise.
+            in_quote = False
+            brk = True
+        elif para_words >= HARD_LIMIT_WORDS:
+            brk = True                                   # safety net, even mid-speech
+        elif in_quote:
+            brk = False                                  # same speaker, still talking
+        elif SECTION_RE.match(u) or prev_section:
+            brk = True
+        elif SPEECH_START_RE.match(u):
+            brk = True                                   # a new line of dialogue
+        elif prev_speech:
+            brk = True                                   # narration resumes after dialogue
+        elif TRANSITION_RE.match(u) and para_words >= LONG_PARAGRAPH_WORDS:
+            brk = True
+        elif para_words + words > MAX_PARAGRAPH_WORDS and para_words >= 60:
+            brk = True
+        else:
+            brk = False
+        if brk:
+            starts.append(i)
+            para_words = 0
+        para_words += words
+        prev_speech = is_speech
+        if u.count('"') % 2 == 1:
+            in_quote = not in_quote
+    return starts
 
 
 def split_units(text):
@@ -106,7 +169,7 @@ def ask_claude(tale):
         SYSTEM, f"Tale: {tale['title']}\nSentences: {len(units)}\n\n{numbered}", SCHEMA)
     starts = sorted({i for i in data["paragraph_starts"] if 0 <= i < len(units)} | {0})
     apply_breaks(tale["text"], starts)  # raises if the text would change
-    return {"starts": starts}, usage
+    return {"method": "api", "starts": starts}, usage
 
 
 def main():
@@ -115,6 +178,7 @@ def main():
     ap.add_argument("--include-excluded", action="store_true", help="also do excluded tales")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--dry-run", action="store_true", help="check splitting only, no API calls")
+    ap.add_argument("--api", action="store_true", help="use the Claude API instead of the rules")
     ap.add_argument("--show", metavar="ID", help="print one tale with its saved paragraph breaks")
     args = ap.parse_args()
 
@@ -137,6 +201,19 @@ def main():
             apply_breaks(t["text"], range(0, 10_000, 4))
         print(f"{len(todo)} tales, {sum(n_units)} sentences "
               f"(min {min(n_units)}, max {max(n_units)}); round trip OK")
+        return
+
+    if not args.api:
+        from llm import load_store, save_store
+        data = load_store(BREAKS)
+        for t in todo:
+            data["tales"][t["id"]] = {"sha": text_hash(t["text"]), "method": "rules",
+                                      "starts": rule_breaks(t["text"])}
+        save_store(BREAKS, data)
+        paras = [len(data["tales"][t["id"]]["starts"]) for t in todo]
+        print(f"{len(todo)} tales, {sum(paras)} paragraphs "
+              f"(about {sum(t['words'] for t in todo) // max(sum(paras), 1)} words each); "
+              f"saved to {BREAKS.relative_to(ROOT)}", file=sys.stderr)
         return
 
     from llm import run_per_tale

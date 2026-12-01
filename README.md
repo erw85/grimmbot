@@ -12,8 +12,8 @@ The plan, decisions and progress are in [PLAN.md](PLAN.md).
 |---|---|
 | `grimm10ap.epub` | Source scan (Internet Archive OCR of Project Gutenberg #5314) |
 | `scripts/clean_epub.py` | EPUB → `data/tales.jsonl`, one record per tale, OCR fixed |
-| `scripts/paragraphize.py` | Restores paragraph breaks with the Claude API → `data/paragraph_breaks.json` |
-| `scripts/tag_tales.py` | Tags tone, darkness and moral per tale with the Claude API → `data/tale_tags.json` |
+| `scripts/paragraphize.py` | Restores paragraph breaks (rule-based; optional Claude API mode) → `data/paragraph_breaks.json` |
+| `scripts/tag_tales.py` | Optional: tags tales with the Claude API (paid). The project's tags in `data/tale_tags.json` were written by hand instead |
 | `scripts/llm.py` | Shared Claude API helper |
 | `data/exclusions.json` | Tales left out of training, with reasons |
 | `data/ocr_corrections.json` | Hand-made OCR fixes |
@@ -52,57 +52,20 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Set your Anthropic API key for this terminal session (create one at
-console.anthropic.com; don't commit it):
+## Rebuilding the data
+
+Nothing here needs an API key or costs money. To rebuild the corpus from the EPUB:
 
 ```bash
-export ANTHROPIC_API_KEY="your key here"
+python scripts/paragraphize.py
+```
+```bash
+python scripts/clean_epub.py
 ```
 
-## Running the data steps
+The first command works out paragraph breaks with simple rules; the second
+rebuilds `data/tales.jsonl` from the EPUB with those breaks applied.
 
-1. **Trial run on two tales.** Paragraph them, then print one to check the result:
-
-   ```bash
-   python scripts/paragraphize.py --ids 26 47
-   ```
-   ```bash
-   python scripts/paragraphize.py --show 26
-   ```
-
-   Tag the same two tales:
-
-   ```bash
-   python scripts/tag_tales.py --ids 26 47
-   ```
-
-2. **Full run.** Each script skips tales already done, so it is safe to stop and
-   re-run. Each costs a few dollars of API usage.
-
-   ```bash
-   python scripts/paragraphize.py
-   ```
-   ```bash
-   python scripts/tag_tales.py
-   ```
-
-3. **Rebuild the corpus** with the paragraph breaks applied:
-
-   ```bash
-   python scripts/clean_epub.py
-   ```
-
-4. **Commit and push the results** so they are in the repository:
-
-   ```bash
-   git add data/
-   ```
-   ```bash
-   git commit -m "Add paragraph breaks and tale tags"
-   ```
-   ```bash
-   git push
-   ```
-
-If a script stops with an error, it prints which tales failed; re-running it
-retries only those.
+`scripts/paragraphize.py --api` and `scripts/tag_tales.py` can do the same jobs with
+the Claude API instead, but they need an `ANTHROPIC_API_KEY` and cost money, so the
+project doesn't use them by default.

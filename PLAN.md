@@ -20,8 +20,8 @@ Brothers Grimm's dark moral logic.
 | # | Step | Status |
 |---|------|--------|
 | 1 | Define the bot's behavior (interaction contract) | **Drafted, see below** |
-| 2 | Get clean source text | **Done:** `scripts/clean_epub.py` → `data/tales.jsonl`; paragraph breaks: script ready (`scripts/paragraphize.py`), to run on the Mac |
-| 3 | Split into one record per tale, with tags (tone, moral, exclusions) | Split + exclusions done; tagging script ready (`scripts/tag_tales.py`), to run on the Mac |
+| 2 | Get clean source text | **Done:** `data/tales.jsonl`, with rule-based paragraph breaks |
+| 3 | Split into one record per tale, with tags (tone, moral, exclusions) | Split + exclusions done; tags being written in-session (no API spend) |
 | 4 | Build prompt → tale pairs (generate prompts for each existing tale) | Pending |
 | 5 | Augment with newly written Grimm-style tales (reviewed) | **Decided: yes** |
 | 6 | Hold out an evaluation set (10–15 tales + unseen prompts) | Pending |
@@ -202,7 +202,16 @@ would write walls of text. Options, to decide before step 4:
 (b) re-paragraph with an LLM pass (break at speaker changes and scene shifts,
 no wording changes, verified by diff); (c) a rule-based split at speaker changes.
 
-**Decision: (b).** `scripts/paragraphize.py` splits each tale into numbered
+**Update: switched to (c), rule-based, to avoid API costs.** The rules
+break at a change of speaker, where narration resumes after dialogue, at scene
+markers, and at transitions ("Then", "Next morning", …) once a paragraph passes
+80 words, with a 180-word cap for narration and 230 words overall. Result: 5,559
+paragraphs across the 182 kept tales, median 32 words, longest 275. Spot checks of
+*Little Red-Cap*, *The Juniper-Tree* and *The Skilful Huntsman* read like the
+book. Same speaker across two quoted lines is sometimes split; that's harmless.
+The API method below is still available as `--api`.
+
+**Original decision (b), not used:** `scripts/paragraphize.py` splits each tale into numbered
 sentences (11,393 across the 182 kept tales) and asks Claude only for the numbers of the sentences that
 start a paragraph, so the model cannot change a word; the rebuilt text is
 also checked against the original. Breaks are stored in
@@ -239,7 +248,9 @@ Confirmed: M1 with 8 GB unified memory. The API scripts run on the Mac too (see 
 
 ## Step 3: Tale tags
 
-`scripts/tag_tales.py` asks Claude to fill in, for each kept tale:
+**No API spend:** the tags are written by Claude in the working session and
+saved to `data/tale_tags.json` in the same format `scripts/tag_tales.py` would
+produce (that script remains as an optional paid route). Each kept tale gets:
 
 | Field | Values | Used for |
 |---|---|---|
