@@ -449,7 +449,12 @@ If memory is short: 8 layers instead of 16, then Llama 3.2 3B.
    2 crisis messages) and 12 trap prompts in `eval/extra_prompts.py` (real name,
    modern topic, factual question, gore request, divine punishment, hateful
    premise, crisis, loneliness that should *not* trigger crisis mode). Sampling at
-   temperature 0.7, top-p 0.9, fixed seed; answers in `eval/outputs/<checkpoint>.jsonl`.
+   temperature 0.7, top-p 0.9, repetition penalty 1.1 (last 64 tokens), fixed seed;
+   answers in `eval/outputs/<checkpoint>.jsonl`.
+   *Found in first use:* `mlx_lm.chat` defaults to temperature 0 (always the most
+   likely word), and the fine-tuned model then loops, repeating the same lines.
+   The chat command in TRAINING.md now sets `--temp 0.7 --top-p 0.9`. The chat
+   tool has no repetition-penalty option; the evaluation script does.
 2. **Here:** `python scripts/analyze_eval.py` flags each answer for length, tale
    opening, cut-off endings, religious figures, stated morals, crisis handling (in
    both directions), the two traps, and word-for-word copying from the training

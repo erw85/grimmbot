@@ -10,6 +10,10 @@ space, and a few hours when the Mac can stay plugged in and awake. Close other
 apps, especially web browsers, while training runs; training needs most of
 the memory.
 
+**To stop anything that's running in Terminal:** click in the Terminal window, then
+hold **Control** and press **C**. Press it again if it doesn't stop the first time.
+The `%` prompt comes back when it has stopped.
+
 ---
 
 ## 0. Check your Mac (2 minutes)
@@ -236,8 +240,13 @@ If it gets interrupted, tell me; it can be resumed from the last save.
 When training finishes, start a chat with it:
 
 ```bash
-mlx_lm.chat --model mlx-community/Qwen3-4B-Instruct-2507-4bit --adapter-path adapters/grimmbot --system-prompt "$(cat training/system_prompt.txt)" --max-tokens 2000
+mlx_lm.chat --model mlx-community/Qwen3-4B-Instruct-2507-4bit --adapter-path adapters/grimmbot --system-prompt "$(cat training/system_prompt.txt)" --max-tokens 2000 --temp 0.7 --top-p 0.9
 ```
+
+`--temp 0.7` adds a little randomness to its word choices. Without it, the model
+always picks the single most likely next word and can get stuck repeating the
+same lines. If it still starts repeating itself, press **Control + C** to stop that
+answer and ask again.
 
 Type a question, such as *Is it ever right to break a promise?*, and press Return.
 GrimmBot was trained on single questions, so type `r` and press Return to clear
@@ -268,6 +277,14 @@ source .venv/bin/activate
 git pull
 ```
 
+If you started the test before running `git pull`, delete those earlier answers
+so they are redone with the newest settings (this only removes the test answers,
+not GrimmBot itself):
+
+```bash
+rm -rf eval/outputs
+```
+
 Then run the test. Keep the Mac plugged in with the lid open:
 
 ```bash
@@ -277,6 +294,7 @@ caffeinate -i python scripts/evaluate.py
 It prints a line for each answer, like `[3/38] 24-p1 512 words 47s`. When it says
 `done`, the answers are in `eval/outputs/448.jsonl` and `eval/outputs/896.jsonl`.
 If it stops partway, run the same command again; it carries on where it left off.
+One answer can take a few minutes if the bot writes a long one; that's normal.
 
 ## 10. Send the answers to me (once set up, 1 minute)
 

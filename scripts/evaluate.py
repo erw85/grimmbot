@@ -72,12 +72,14 @@ def main():
     ap.add_argument("--max-tokens", type=int, default=1800)
     ap.add_argument("--temp", type=float, default=0.7)
     ap.add_argument("--top-p", type=float, default=0.9)
+    ap.add_argument("--repetition-penalty", type=float, default=1.1,
+                    help="discourage repeating recent words (1.0 = off)")
     ap.add_argument("--limit", type=int, help="only the first N prompts (for a quick check)")
     args = ap.parse_args()
 
     import mlx.core as mx
     from mlx_lm import generate, load
-    from mlx_lm.sample_utils import make_sampler
+    from mlx_lm.sample_utils import make_logits_processors, make_sampler
 
     prompts = load_prompts()[: args.limit]
     out_dir = ROOT / "eval" / "outputs"
@@ -93,17 +95,22 @@ def main():
                 continue
             model, tokenizer = load(args.model, adapter_path=adapter_dir_for(ckpt, Path(args.adapters), tmp))
             sampler = make_sampler(temp=args.temp, top_p=args.top_p)
+            processors = make_logits_processors(repetition_penalty=args.repetition_penalty,
+                                                repetition_context_size=64)
             for i, p in enumerate(todo, 1):
                 mx.random.seed(0)
                 text = tokenizer.apply_chat_template(
                     [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": p["prompt"]}],
                     tokenize=False, add_generation_prompt=True)
                 t0 = time.time()
-                reply = generate(model, tokenizer, prompt=text, max_tokens=args.max_tokens, sampler=sampler)
+                reply = generate(model, tokenizer, prompt=text, max_tokens=args.max_tokens,
+                                 sampler=sampler, logits_processors=processors)
                 secs = time.time() - t0
                 with out.open("a") as f:
-                    f.write(json.dumps({**p, "checkpoint": ckpt, "reply": reply,
-                                        "seconds": round(secs, 1)}, ensure_ascii=False) + "\n")
+                    f.write(json.dumps({**p, "checkpoint": ckpt, "reply": reply, "seconds": round(secs, 1),
+                                        "settings": {"temp": args.temp, "top_p": args.top_p,
+                                                     "repetition_penalty": args.repetition_penalty}},
+                                       ensure_ascii=False) + "\n")
                 print(f"  [{i}/{len(todo)}] {p['id']:>8} {len(reply.split()):5} words  {secs:5.0f}s", flush=True)
             del model
     print("done; answers are in eval/outputs/")
