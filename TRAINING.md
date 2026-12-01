@@ -12,33 +12,124 @@ the memory.
 
 ---
 
+## 0. Check your Mac (2 minutes)
+
+Click the **Apple menu** (top-left corner of the screen) and choose **About This Mac**.
+Check two things:
+
+- **Chip:** it should say **Apple M1** (or M2, M3 and so on). If it says *Intel*,
+  stop here and tell me; this guide won't work on an Intel Mac.
+- **macOS:** it must be **macOS 14 (Sonoma) or newer**: Sonoma 14, Sequoia 15, or
+  later. If yours is older (for example Ventura 13), update first: Apple menu →
+  **System Settings** → **General** → **Software Update**.
+
+Also check free disk space: Apple menu → **System Settings** → **General** →
+**Storage**. You need at least **8 GB available**.
+
 ## 1. Open Terminal
 
-Press **Command + Space**, type **Terminal**, and press Return.
+Terminal is the Mac's built-in app for typing commands.
 
-## 2. Install the tools (once)
+1. Press **Command + Space** to open Spotlight search.
+2. Type **Terminal** and press **Return**.
 
-If you have never installed Homebrew, install it first. It will ask for your Mac
-password (nothing appears as you type; that's normal):
+A window opens with a line ending in `%` and a blinking cursor. That's where you
+paste commands.
+
+**How to run a command from this guide:** hover over a grey box, click the copy
+button (or select the text and press **Command + C**), click in the Terminal window,
+press **Command + V** to paste, then press **Return**. Wait until the `%` prompt
+comes back before running the next command. Some commands take a while and print
+a lot of text; that's normal.
+
+## 2. Install Homebrew (once, about 5–15 minutes)
+
+Homebrew is a free, widely used tool for installing software from Terminal. First
+check whether you already have it:
+
+```bash
+brew --version
+```
+
+- If it prints something like `Homebrew 4.x.x`, you already have it. **Skip to step 3.**
+- If it says `command not found: brew`, install it:
 
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-When it finishes, it may print two or three lines under **Next steps** to add
-Homebrew to your path. Copy and run those lines, then continue.
+What to expect while it installs:
 
-Install Python and Git:
+1. **It asks for your password.** Type the password you use to log in to your Mac
+   and press **Return**. *Nothing appears on screen while you type, not even dots.*
+   That's normal; just type it and press Return. (Your Mac account must be an
+   administrator account. Most personal Macs are.)
+2. **It says `Press RETURN/ENTER to continue`.** Press **Return**.
+3. **It may install the "Command Line Tools for Xcode".** These are Apple's own
+   developer tools, and this part can take 5–10 minutes. If a window pops up asking
+   to install them, click **Install** and agree. Let it finish.
+4. **When it's done, it prints `==> Next steps:`** followed by a few commands. On
+   an Apple Silicon Mac they are these three. Run them one at a time (they tell
+   Terminal where Homebrew lives):
+
+```bash
+echo >> ~/.zprofile
+```
+```bash
+echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
+```
+```bash
+eval "$(/opt/homebrew/bin/brew shellenv)"
+```
+
+If the commands Homebrew printed for you look different from these, run the ones it
+printed instead.
+
+Now check it worked:
+
+```bash
+brew --version
+```
+
+It should print `Homebrew` followed by a version number.
+
+## 3. Install Python and Git (once, about 5 minutes)
+
+**Python** is the programming language the training tools are written in. **Git**
+downloads the GrimmBot project from GitHub.
 
 ```bash
 brew install python@3.12 git
 ```
 
-## 3. Get the project (once)
+This prints many lines and ends with the `%` prompt. Check both are there:
 
+```bash
+python3.12 --version
+```
+
+It should print `Python 3.12.` followed by a number.
+
+```bash
+git --version
+```
+
+It should print `git version` followed by a number.
+
+## 4. Download the GrimmBot project (once)
+
+This copies the project into a folder called `grimmbot` in your home folder:
+
+```bash
+cd ~
+```
 ```bash
 git clone https://github.com/erw85/grimmbot.git
 ```
+
+It prints a few lines ending in `done.` Now go into the folder and switch to the
+version with the training data:
+
 ```bash
 cd grimmbot
 ```
@@ -46,19 +137,57 @@ cd grimmbot
 git checkout claude/modest-albattani-lybf9d
 ```
 
-Create a private Python space for the project and install MLX:
+It should say `Switched to a new branch 'claude/modest-albattani-lybf9d'`.
+
+## 5. Set up the training tools (once, about 5 minutes)
+
+First create a private Python space for the project, so nothing here affects the
+rest of your Mac. This makes a hidden folder called `.venv` inside `grimmbot`:
 
 ```bash
 python3.12 -m venv .venv
 ```
+
+Turn it on:
+
 ```bash
 source .venv/bin/activate
 ```
+
+Your prompt now starts with `(.venv)`. That means it's on. **Whenever you come
+back to work on GrimmBot in a new Terminal window, you need to turn it on again**
+(see "Next time" at the end of this guide).
+
+Install Apple's MLX training tools into it:
+
 ```bash
 pip install mlx-lm==0.32.2
 ```
 
-## 4. Trial run (about 10–20 minutes)
+This downloads several packages and ends with a line starting
+`Successfully installed`. Check it worked:
+
+```bash
+mlx_lm.lora --help
+```
+
+It should print a long list of options starting with `usage: mlx_lm.lora`. If it
+does, the tools are ready.
+
+### If something goes wrong during installation
+
+| You see | What to do |
+|---|---|
+| `command not found: brew` after installing Homebrew | Run the three "Next steps" commands from step 2 again, then try `brew --version`. |
+| `xcrun: error: invalid active developer path` | Run `xcode-select --install`, click **Install** in the window that appears, wait for it to finish, then retry. |
+| `command not found: python3.12` | Run `brew install python@3.12` again and read the last lines for errors. |
+| `fatal: destination path 'grimmbot' already exists` | You already downloaded it. Run `cd ~/grimmbot` and continue with `git checkout` in step 4. |
+| `command not found: mlx_lm.lora` | The private space isn't on. Run `cd ~/grimmbot` then `source .venv/bin/activate` and try again. |
+| `ERROR: No matching distribution found for mlx` | Your macOS is older than 14, or the Mac isn't Apple Silicon. Check step 0. |
+
+For anything else, copy the last 10 lines Terminal printed and paste them to me.
+
+## 6. Trial run (about 10–20 minutes)
 
 This downloads the base model (about 2.3 GB, the first time only) and trains for
 just 20 steps, to check that everything works and how much memory it needs:
@@ -80,7 +209,7 @@ how long it will take.
 If instead the Mac freezes, or you see an error mentioning memory, tell me; the
 fix is to train fewer layers (see the end of this guide).
 
-## 5. Full training run (a few hours)
+## 7. Full training run (a few hours)
 
 Plug in the charger. This command keeps the Mac awake while it trains
 (`caffeinate`) and runs the full training:
@@ -93,7 +222,7 @@ Every 112 steps it prints a **Val loss** line and saves progress in
 `adapters/grimmbot`. If it gets interrupted, tell me; it can be resumed from the
 last save.
 
-## 6. Talk to GrimmBot
+## 8. Talk to GrimmBot
 
 When training finishes, start a chat with it:
 
@@ -106,11 +235,11 @@ Type `q` and press Return to quit.
 
 ## Next time
 
-After closing Terminal, you need to go back into the project before running
-anything again:
+After closing Terminal, open a new Terminal window and go back into the project,
+with its private Python space turned on, before running anything again:
 
 ```bash
-cd grimmbot
+cd ~/grimmbot
 ```
 ```bash
 source .venv/bin/activate
