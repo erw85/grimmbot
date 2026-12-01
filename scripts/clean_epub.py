@@ -405,6 +405,25 @@ def main():
         t["text"] = apply_fixes(t["text"], auto)
         t["words"] = len(t["text"].split())
 
+    # Paragraph breaks restored by scripts/paragraphize.py, if available. Each
+    # entry carries a hash of the text it was made for; stale entries are skipped.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from paragraphize import BREAKS, apply_breaks, text_hash
+    para = json.loads(BREAKS.read_text())["tales"] if BREAKS.exists() else {}
+    n_para, stale = 0, []
+    for t in tales:
+        entry = para.get(t["id"])
+        if not entry:
+            continue
+        if entry["sha"] != text_hash(t["text"]):
+            stale.append(t["id"])
+            continue
+        t["text"] = apply_breaks(t["text"], entry["starts"])
+        n_para += 1
+    if stale:
+        report.append(f"- paragraph breaks out of date (text changed) for: {', '.join(stale)}; "
+                      "re-run scripts/paragraphize.py")
+
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     with open(args.out, "w") as f:
         for t in tales:
@@ -420,6 +439,8 @@ def main():
         f"- Tales written: **{len(tales)}** ({sum(not t['excluded'] for t in tales)} kept, "
         f"{sum(t['excluded'] for t in tales)} excluded)",
         f"- Words: total {sum(words):,}, median {words[len(words)//2]:,}, max {words[-1]:,}",
+        f"- Paragraph breaks applied: {n_para} tales"
+        + ("" if n_para else " (run `scripts/paragraphize.py`)"),
         "- Shortest: " + ", ".join(f"{t['id']} {t['title']} ({t['words']})" for t in shortest),
         "",
         "## Structural problems",

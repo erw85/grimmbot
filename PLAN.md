@@ -20,12 +20,12 @@ Brothers Grimm's dark moral logic.
 | # | Step | Status |
 |---|------|--------|
 | 1 | Define the bot's behavior (interaction contract) | **Drafted, see below** |
-| 2 | Get clean source text | **Done:** `scripts/clean_epub.py` → `data/tales.jsonl`; see below |
+| 2 | Get clean source text | **Done:** `scripts/clean_epub.py` → `data/tales.jsonl`; paragraph breaks: script ready (`scripts/paragraphize.py`), waiting on an API key |
 | 3 | Split into one record per tale, with tags (tone, moral, exclusions) | Split + exclusions done; tone/moral tags pending |
 | 4 | Build prompt → tale pairs (generate prompts for each existing tale) | Pending |
-| 5 | Augment with newly written Grimm-style tales (reviewed) | Pending: decision needed |
+| 5 | Augment with newly written Grimm-style tales (reviewed) | **Decided: yes** |
 | 6 | Hold out an evaluation set (10–15 tales + unseen prompts) | Pending |
-| 7 | Choose base model + LoRA/QLoRA setup to fit the hardware | Pending: hardware decision needed |
+| 7 | Choose base model + LoRA/QLoRA setup to fit the hardware | **Hardware: MacBook, 8 GB RAM**; see Step 7 notes |
 | 8 | Train | Pending |
 | 9 | Evaluate (voice, moral logic, memorization, safety) | Pending |
 | 10 | Publish (HF Hub; Gradio Space and/or GGUF for Ollama) | Pending |
@@ -106,7 +106,7 @@ Full list with reasons: [`data/exclusions.json`](data/exclusions.json).
 
 - **Antisemitic, 3 tales:** No. 7 *The Good Bargain*, No. 110 *The Jew among
   Thorns*, No. 115 *The Bright Sun Brings It to Light*.
-- **Overtly Christian, 15 tales + all 10 Children's Legends:** God, Christ,
+- **Overtly Christian, 16 tales + all 10 Children's Legends:** God, Christ,
   Mary, saints or angels act in the plot, the tale is set in Heaven, or the
   tale is religious instruction.
 - **Kept:** tales that only *mention* religion in passing (prayers, christenings,
@@ -116,7 +116,8 @@ Full list with reasons: [`data/exclusions.json`](data/exclusions.json).
   *Godfather Death*, 76 *The Pink*, 107 *The Two Travellers*, 112 *The Flail from
   Heaven*, 175 *The Moon*. These are training data only; the bot's own tales still
   follow 1.4 (no divine characters).
-- **Cost:** about 25k words (about 9% of the corpus) excluded.
+- **Added after review:** No. 117 *The Wilful Child* (God is the actor).
+- **Cost:** about 25k words (about 9% of the corpus) excluded; 182 tales kept.
 - Crisis prompts break the storyteller voice (see 1.1). The training set
   includes a small number of these examples so the fine-tuned model keeps the
   behavior.
@@ -200,3 +201,36 @@ would write walls of text. Options, to decide before step 4:
 (a) when Gutenberg is back, copy its paragraph breaks onto our cleaned text;
 (b) re-paragraph with an LLM pass (break at speaker changes and scene shifts,
 no wording changes, verified by diff); (c) a rule-based split at speaker changes.
+
+**Decision: (b).** `scripts/paragraphize.py` splits each tale into numbered
+sentences (11,393 across the 182 kept tales) and asks Claude only for the numbers of the sentences that
+start a paragraph, so the model cannot change a word; the rebuilt text is
+also checked against the original. Breaks are stored in
+`data/paragraph_breaks.json` with a hash of the text they belong to, and
+`clean_epub.py` applies them. Estimated cost: a few dollars for all 182 tales.
+Needs `ANTHROPIC_API_KEY`.
+
+---
+
+## Step 7 notes: training on an 8 GB MacBook
+
+Assumes Apple Silicon (M1 or later); an Intel Mac cannot do this practically.
+
+- **Framework:** Apple's MLX (`mlx-lm`), which does LoRA fine-tuning on a 4-bit
+  quantized model in unified memory. The Hugging Face/PEFT/bitsandbytes stack is
+  built for NVIDIA GPUs and is not the right tool on a Mac.
+- **Model size:** with macOS using 2–3 GB, a realistic ceiling is a **1–4B
+  parameter instruct model in 4-bit** (about 1–2.5 GB of weights). 7–8B models don't
+  fit for training. Candidates to compare at step 7 (check the current Hugging Face/MLX
+  community versions and licenses then): Qwen3 1.7B/4B, Llama 3.2 3B,
+  Gemma 3 4B, SmolLM3 3B.
+- **Sequence length:** about **2,048 tokens per training example**, batch size 1,
+  gradient checkpointing. After the system prompt and user prompt, a response
+  can be about **1,350 words**. This tightens step 1.2's cap (from about 3,000 words).
+- **Impact on the corpus:** only 105 of the 182 kept tales (about 75k of 257k words)
+  fit whole at 1,350 words. Options for the long tales, to decide at step 4:
+  abridge them to under 1,200 words with an LLM (reviewed, like the new tales), split them into
+  "continue the tale" examples, or leave them out.
+- **Speed:** expect a few hours for a full run of 2–3 passes over the data (overnight is fine).
+  If quality at this size disappoints, the fallback is to train a 7–8B model on a free
+  cloud GPU (Colab/Kaggle) and only *run* it on the Mac.
