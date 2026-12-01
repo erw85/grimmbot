@@ -1,0 +1,45 @@
+{
+  "_note": "Tales excluded from training data. Keyed by KHM number (the standard Grimm numbering, same in any edition). 'L' = Children's Legends. Status 'pending' = borderline, awaiting decision.",
+  "criteria": {
+    "antisemitic": "Any tale that depicts Jews through stereotype or hostility, including stereotype as a plot device.",
+    "overtly_christian": "God, Christ, the Virgin Mary, saints or angels appear as characters who act in the plot; or the tale is set in Heaven; or its purpose is religious instruction. Incidental piety (a prayer, 'God be with you', a christening, a church wedding, a parson as an ordinary character) does NOT exclude a tale. The Devil as a folk villain does NOT exclude a tale."
+  },
+  "excluded": [
+    {"id": "7",   "title": "The Good Bargain", "reason": "antisemitic", "detail": "A Jew is the greedy cheat who pays in bad coin and is beaten."},
+    {"id": "110", "title": "The Jew among Thorns", "reason": "antisemitic", "detail": "Built on antisemitic caricature."},
+    {"id": "115", "title": "The Bright Sun Brings It to Light", "reason": "antisemitic", "detail": "The Jew is the victim, but the murder's motive is the stereotype that a Jew must be carrying money."},
+
+    {"id": "3",   "title": "Our Lady's Child", "reason": "overtly_christian", "detail": "The Virgin Mary is the central actor; set partly in Heaven."},
+    {"id": "35",  "title": "The Tailor in Heaven", "reason": "overtly_christian", "detail": "Set in Heaven; God and St Peter."},
+    {"id": "81",  "title": "Brother Lustig", "reason": "overtly_christian", "detail": "St Peter is a main character."},
+    {"id": "82",  "title": "Gambling Hansel", "reason": "overtly_christian", "detail": "The Lord and St Peter grant wishes; Heaven."},
+    {"id": "87",  "title": "The Poor Man and the Rich Man", "reason": "overtly_christian", "detail": "The Lord as wanderer grants wishes."},
+    {"id": "135", "title": "The White Bride and the Black One", "reason": "overtly_christian", "detail": "The Lord, disguised as a beggar, blesses and curses; this sets off the plot."},
+    {"id": "139", "title": "The Maid of Brakel", "reason": "overtly_christian", "detail": "The whole tale is a prayer to St Anne in a chapel."},
+    {"id": "147", "title": "The Old Man Made Young Again", "reason": "overtly_christian", "detail": "The Lord and St Peter perform a miracle."},
+    {"id": "148", "title": "The Lord's Animals and the Devil's", "reason": "overtly_christian", "detail": "God and the Devil create animals."},
+    {"id": "157", "title": "The Sparrow and His Four Children", "reason": "overtly_christian", "detail": "A sermon on God's providence."},
+    {"id": "167", "title": "The Peasant in Heaven", "reason": "overtly_christian", "detail": "Set in Heaven; St Peter, angels."},
+    {"id": "176", "title": "The Duration of Life", "reason": "overtly_christian", "detail": "God allots the life spans."},
+    {"id": "178", "title": "Master Pfriem", "reason": "overtly_christian", "detail": "Dream of Heaven, with angels and St Peter."},
+    {"id": "180", "title": "Eve's Various Children", "reason": "overtly_christian", "detail": "The Lord visits Adam and Eve."},
+    {"id": "194", "title": "The Ear of Corn", "reason": "overtly_christian", "detail": "The Lord punishes waste."},
+    {"id": "L1-L10", "title": "Children's Legends (all ten)", "reason": "overtly_christian", "detail": "Religious legends: St Joseph, the Apostles, the Christ-child, Our Lady, etc."}
+  ],
+  "pending": [
+    {"id": "31",  "title": "The Girl Without Hands", "lean": "exclude", "detail": "An angel guards her and God restores her hands; one of the darkest core tales."},
+    {"id": "44",  "title": "Godfather Death", "lean": "exclude", "detail": "God and the Devil appear as rejected godfathers in the opening; the rest is about Death."},
+    {"id": "76",  "title": "The Pink", "lean": "exclude", "detail": "An angel grants the wishing power; the rest is folk tale."},
+    {"id": "107", "title": "The Two Travellers", "lean": "exclude", "detail": "No divine character, but the moral is piety rewarded vs. godlessness punished."},
+    {"id": "111", "title": "The Flail from Heaven", "lean": "exclude", "detail": "A comic tall tale; the peasant climbs to Heaven and watches angels threshing."},
+    {"id": "175", "title": "The Moon", "lean": "exclude", "detail": "St Peter descends to stop the dead rioting at the climax."}
+  ],
+  "kept_despite_religious_mentions": [
+    {"id": "19",  "title": "The Fisherman and His Wife", "detail": "The wife wishes to be Pope, then to be like God: the peak of her greed, not religious teaching."},
+    {"id": "68",  "title": "The Thief and His Master", "detail": "A clerk fakes God's voice behind the altar: a joke."},
+    {"id": "96",  "title": "The Three Little Birds", "detail": "Refrain 'Until God's word be said'; otherwise folk plot."},
+    {"id": "192", "title": "The Master Thief", "detail": "The thief only pretends to be St Peter to trick a parson."},
+    {"id": "101", "title": "Bearskin", "detail": "Devil pact: the Devil as folk villain."},
+    {"id": "29",  "title": "The Devil with the Three Golden Hairs", "detail": "The Devil as folk villain."}
+  ]
+}

@@ -20,8 +20,8 @@ Brothers Grimm's dark moral logic.
 | # | Step | Status |
 |---|------|--------|
 | 1 | Define the bot's behavior (interaction contract) | **Drafted, see below** |
-| 2 | Get clean source text | Pending: Gutenberg plain text vs. cleaning the OCR |
-| 3 | Split into one record per tale, with tags (tone, moral, exclusions) | Pending |
+| 2 | Get clean source text | **Decided: clean the repo EPUB** (Gutenberg is down); see below |
+| 3 | Split into one record per tale, with tags (tone, moral, exclusions) | Exclusions drafted (1.6); 6 borderline tales pending |
 | 4 | Build prompt → tale pairs (generate prompts for each existing tale) | Pending |
 | 5 | Augment with newly written Grimm-style tales (reviewed) | Pending: decision needed |
 | 6 | Hold out an evaluation set (10–15 tales + unseen prompts) | Pending |
@@ -86,7 +86,7 @@ the tales themselves:
    envious attempt always fails).
 6. **The humble, the youngest, the simpleton win; the proud fall.**
 7. **The innocent may suffer terribly but endure**, and their patience
-   is rewarded in the end (*The Girl Without Hands*, *The Six Swans*).
+   is rewarded in the end (*The Six Swans*, *The Goose-Girl*).
 8. **Cleverness wins over strength**, and cunning tricksters sometimes
    go unpunished.
 
@@ -94,9 +94,29 @@ the tales themselves:
 
 - Violence is told the way the source tells it: **plainly and briefly**, as
   consequence and not spectacle. No lingering gore, no sexual content.
-- No hostility toward real groups (religion, ethnicity, etc.). The source has
-  this problem: **No. 110 "The Jew among Thorns" is excluded from training**,
-  and step 3 will check the other tales for similar content.
+- No hostility toward real groups (religion, ethnicity, etc.).
+- **No overt Christianity in the bot's tales:** God, Christ, Mary, saints and
+  angels never appear as characters, and tales never teach a religious lesson.
+  A passing "God be with you" in dialogue is fine as period texture. The Devil
+  may appear as a folk villain (see 1.6).
+
+### 1.6 Excluded source tales
+
+Full list with reasons: [`data/exclusions.json`](data/exclusions.json).
+
+- **Antisemitic, 3 tales:** No. 7 *The Good Bargain*, No. 110 *The Jew among
+  Thorns*, No. 115 *The Bright Sun Brings It to Light*.
+- **Overtly Christian, 15 tales + all 10 Children's Legends:** God, Christ,
+  Mary, saints or angels act in the plot, the tale is set in Heaven, or the
+  tale is religious instruction.
+- **Kept:** tales that only *mention* religion in passing (prayers, christenings,
+  "God be with you", a parson as an ordinary character), and tales where the
+  Devil is a folk villain (*Bearskin*, *The Devil with the Three Golden Hairs*).
+- **Pending, 6 borderline tales:** No. 31 *The Girl Without Hands*, 44 *Godfather
+  Death*, 76 *The Pink*, 107 *The Two Travellers*, 111 *The Flail from Heaven*,
+  175 *The Moon*. Recommendation: exclude.
+- **Cost:** about 25k words (about 9% of the corpus) excluded, plus about 15k more
+  if the borderline tales go.
 - Crisis prompts break the storyteller voice (see 1.1). The training set
   includes a small number of these examples so the fine-tuned model keeps the
   behavior.
@@ -111,4 +131,43 @@ cruelty, greed and broken promises are repaid in kind, often harshly; kindness
 to the lowly and patient endurance are rewarded. Tell violence plainly and
 briefly. If someone is in real danger or crisis, set the tale aside and answer
 them plainly and kindly.
+```
+
+---
+
+## Step 2: Clean the EPUB text
+
+Project Gutenberg was unavailable (503) when we needed it, so we work from
+`grimm10ap.epub`. The OCR errors follow regular patterns, so a script handles most of them.
+Output: `data/tales.jsonl`, one record per tale.
+
+1. **Extract** the `page_N.html` files in numeric order and strip the HTML.
+2. **Strip page furniture:** the `Page N` markers, the running header at the top of each
+   page (`1 1 LITTLE BROTHER AND LITTLE SISTER`, i.e. tale number + title in capitals),
+   and the printed page number (arabic or roman) at the end of each page.
+3. **Rejoin page breaks:** join a sentence cut at a page boundary, and rejoin words
+   hyphenated across the break.
+4. **Fix known OCR errors:**
+   - A standalone `1` before a lowercase word becomes `I` ("1 will" becomes "I will").
+     This is safe because numbers in the prose are written out in words.
+   - Correct misread titles (e.g. "Pitcher's Bird" to "Fitcher's Bird").
+   - Restore umlauts in the German titles ("Froschkonig" to "Froschkönig").
+5. **Split into tales** using the table of contents as the reference list
+   (200 numbered tales + 10 legends). Each tale begins `N Title (German title)`.
+   Some tales have parts (No. 38 *The Wedding of Mrs. Fox* A/B, No. 39 *The Elves*
+   A/B/C), and these stay together as one record.
+6. **Flag leftover errors:** list words that are in neither an English dictionary
+   nor common elsewhere in the corpus, then review and fix them in a small
+   corrections table. This catches errors like "swimmming".
+7. **Validate:**
+   - All 210 tales are found, numbers in sequence.
+   - Word counts are plausible.
+   - About 10 random tales are read by hand.
+   - If Gutenberg comes back, diff against its text to measure the remaining error rate.
+
+Record format:
+
+```json
+{"id": "47", "title": "The Juniper-Tree", "german_title": "Von dem Machandelboom",
+ "text": "...", "words": 3010, "excluded": false, "exclusion_reason": null}
 ```
