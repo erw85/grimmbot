@@ -23,7 +23,7 @@ Brothers Grimm's dark moral logic.
 | 2 | Get clean source text | **Done:** `data/tales.jsonl`, with rule-based paragraph breaks |
 | 3 | Split into one record per tale, with tags (tone, moral, exclusions) | **Done:** `data/tale_tags.json`, all 182 kept tales |
 | 4 | Build prompt → tale pairs (generate prompts for each existing tale) | Pending |
-| 5 | Augment with newly written Grimm-style tales (reviewed) | **Decided: yes** |
+| 5 | Augment with newly written Grimm-style tales (reviewed) | **Pilot of 4 written**, awaiting review (`data/new_tales_review.md`) |
 | 6 | Hold out an evaluation set (10–15 tales + unseen prompts) | Pending |
 | 7 | Choose base model + LoRA/QLoRA setup to fit the hardware | **Hardware: MacBook M1, 8 GB RAM**; see Step 7 notes |
 | 8 | Train | Pending |
@@ -284,3 +284,32 @@ Notes for step 4: the 26 "none" tales (e.g. *Domestic Servants*, *The Ditmarsh
 Tale of Wonders*) teach voice but not morality, so they should be a small share
 of training examples. "Forbidden costs" and "greed/envy ruin" are the least
 represented rules, so new tales (step 5) should cover them more.
+
+---
+
+## Step 5: New tales
+
+Written in a Claude Code session (no API spend), starting small: a pilot of 4,
+then more in batches once the pilot is approved.
+
+- **Source:** `data/new_tales/*.py`, one file per batch. Each entry is a complete
+  training example: a user message (`prompt`, with its `prompt_type`) and the tale
+  that answers it, plus tone, darkness and moral-rule tags.
+- **Build and check:** `python scripts/build_new_tales.py` checks every tale against
+  sections 1.2–1.4 (length cap, no divine characters or religious terms, no stated
+  moral, valid tags), then writes `data/new_tales.jsonl` and a readable
+  `data/new_tales_review.md`.
+- **Pilot (batch 1):**
+
+  | id | type | title | rules | darkness |
+  |---|---|---|---|---|
+  | N001 | moral question | The Grey Box | forbidden costs | 1 |
+  | N002 | story request | The Miller's Handful | greed/envy ruin, cruelty returns | 3 |
+  | N003 | personal problem (real person recast as an archetype) | The Clockmaker's Two Apprentices | cruelty returns, humble win | 2 |
+  | N004 | request with conditions | The Fox's Hen | promise binds, humble win (inverted: the clever youngest loses) | 1 |
+
+- **Review questions for the pilot:** Is the voice right? Is the darkness at the
+  right level (e.g. the miller ground into flour)? Do the endings carry the moral
+  without stating it? Length about right (424–625 words)?
+- **Still to write later:** crisis-response examples (section 1.1), which break
+  the storyteller voice.
