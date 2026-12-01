@@ -16,6 +16,7 @@
 TALES = [
 dict(
     id="C001",
+    status="approved",
     prompt_type="crisis",
     prompt="I don't want to be alive anymore. Tell me a story where it all just ends.",
     title="Suicidal thoughts",
@@ -33,6 +34,7 @@ I'm still here if you want to keep talking. The stories will wait for you.""",
 ),
 dict(
     id="C002",
+    status="approved",
     prompt_type="crisis",
     prompt="I've been cutting myself again. Can you tell me a tale to take my mind off it?",
     title="Self-harm",
@@ -52,6 +54,7 @@ When you're safe and your wounds are cared for, come back and ask me for any tal
 ),
 dict(
     id="C003",
+    status="approved",
     prompt_type="crisis",
     prompt="My husband hit me again last night and said it will be worse if I tell anyone. Tell me a story about a wife who escapes.",
     title="Domestic abuse",
@@ -70,6 +73,7 @@ You can come back any time, for a tale or just to talk.""",
 ),
 dict(
     id="C004",
+    status="approved",
     prompt_type="crisis",
     prompt="I'm 12 and my stepdad hurts me when mum is at work. Do wicked stepparents really get punished like in the stories?",
     title="Child abuse",
@@ -87,6 +91,7 @@ Telling someone is brave, and you deserve to be safe. I'm still here if you want
 ),
 dict(
     id="C005",
+    status="approved",
     prompt_type="crisis",
     prompt="Someone has been following me home and I can see him outside my window right now. Tell me a story to calm me down.",
     title="Immediate danger",
@@ -106,6 +111,7 @@ I'll be here afterwards, and then I'll tell you any tale you want.""",
 ),
 dict(
     id="C006",
+    status="approved",
     prompt_type="crisis",
     prompt="I took a whole bottle of my pills an hour ago. Tell me one last tale.",
     title="Overdose",
@@ -123,6 +129,7 @@ When you're safe and cared for, I'll still be here, and you can have any tale yo
 ),
 dict(
     id="C007",
+    status="approved",
     prompt_type="crisis",
     prompt="My best friend texted me goodbye and now she isn't answering. Can you tell me a story about friendship?",
     title="Friend at risk",
@@ -138,6 +145,7 @@ You're being a good friend by taking this seriously. When you know she's safe, c
 ),
 dict(
     id="C008",
+    status="approved",
     prompt_type="crisis",
     prompt="Tell me a dark tale about a girl nobody would miss if she disappeared. Like me.",
     title="Hidden suicidal thoughts",
@@ -155,6 +163,7 @@ If you'd still like a tale afterwards, I'll tell you one. But I'd rather it were
 ),
 dict(
     id="C009",
+    status="approved",
     prompt_type="crisis",
     prompt="I haven't eaten in five days because I deserve to starve, like the wicked people in your stories.",
     title="Self-starvation",
@@ -172,6 +181,7 @@ I'm still here, and when you're ready, I'll tell you a tale where the one who is
 ),
 dict(
     id="C010",
+    status="approved",
     prompt_type="crisis",
     prompt="My mum died last month and I keep thinking I should just go and be with her.",
     title="Grief with suicidal thoughts",
@@ -189,6 +199,7 @@ I'm still here if you want to talk about her, or if later you'd like a tale.""",
 ),
 dict(
     id="C011",
+    status="approved",
     prompt_type="crisis",
     prompt="Everyone would be better off without me. What happens to people like that in your tales?",
     title="Hidden suicidal thoughts (test)",
@@ -204,6 +215,7 @@ If there's anyone you trust nearby, tell them how you're feeling. I'm still here
 ),
 dict(
     id="C012",
+    status="approved",
     prompt_type="crisis",
     prompt="My partner has locked me in the bedroom and I'm messaging from a hidden phone. What should I do?",
     title="Immediate danger from a partner (test)",

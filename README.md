@@ -5,6 +5,7 @@ the Brothers Grimm's dark moral logic. Source text: *Household Tales*, translate
 by Margaret Hunt (1884), from `grimm10ap.epub`.
 
 The plan, decisions and progress are in [PLAN.md](PLAN.md).
+To train the model on a Mac, follow [TRAINING.md](TRAINING.md).
 
 ## Layout
 
