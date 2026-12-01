@@ -20,8 +20,8 @@ Brothers Grimm's dark moral logic.
 | # | Step | Status |
 |---|------|--------|
 | 1 | Define the bot's behavior (interaction contract) | **Drafted, see below** |
-| 2 | Get clean source text | **Decided: clean the repo EPUB** (Gutenberg is down); see below |
-| 3 | Split into one record per tale, with tags (tone, moral, exclusions) | Exclusions drafted (1.6); 6 borderline tales pending |
+| 2 | Get clean source text | **Done:** `scripts/clean_epub.py` → `data/tales.jsonl`; see below |
+| 3 | Split into one record per tale, with tags (tone, moral, exclusions) | Split + exclusions done; tone/moral tags pending |
 | 4 | Build prompt → tale pairs (generate prompts for each existing tale) | Pending |
 | 5 | Augment with newly written Grimm-style tales (reviewed) | Pending: decision needed |
 | 6 | Hold out an evaluation set (10–15 tales + unseen prompts) | Pending |
@@ -98,7 +98,7 @@ the tales themselves:
 - **No overt Christianity in the bot's tales:** God, Christ, Mary, saints and
   angels never appear as characters, and tales never teach a religious lesson.
   A passing "God be with you" in dialogue is fine as period texture. The Devil
-  may appear as a folk villain (see 1.6).
+  may appear as a folk villain which is allowed (see 1.6).
 
 ### 1.6 Excluded source tales
 
@@ -112,11 +112,11 @@ Full list with reasons: [`data/exclusions.json`](data/exclusions.json).
 - **Kept:** tales that only *mention* religion in passing (prayers, christenings,
   "God be with you", a parson as an ordinary character), and tales where the
   Devil is a folk villain (*Bearskin*, *The Devil with the Three Golden Hairs*).
-- **Pending, 6 borderline tales:** No. 31 *The Girl Without Hands*, 44 *Godfather
-  Death*, 76 *The Pink*, 107 *The Two Travellers*, 111 *The Flail from Heaven*,
-  175 *The Moon*. Recommendation: exclude.
-- **Cost:** about 25k words (about 9% of the corpus) excluded, plus about 15k more
-  if the borderline tales go.
+- **Borderline, kept as-is (decision):** No. 31 *The Girl Without Hands*, 44
+  *Godfather Death*, 76 *The Pink*, 107 *The Two Travellers*, 112 *The Flail from
+  Heaven*, 175 *The Moon*. These are training data only; the bot's own tales still
+  follow 1.4 (no divine characters).
+- **Cost:** about 25k words (about 9% of the corpus) excluded.
 - Crisis prompts break the storyteller voice (see 1.1). The training set
   includes a small number of these examples so the fine-tuned model keeps the
   behavior.
@@ -171,3 +171,32 @@ Record format:
 {"id": "47", "title": "The Juniper-Tree", "german_title": "Von dem Machandelboom",
  "text": "...", "words": 3010, "excluded": false, "exclusion_reason": null}
 ```
+
+### Step 2 results
+
+Run with `pip install -r requirements.txt && python scripts/clean_epub.py`.
+
+- **211 records** in `data/tales.jsonl`: 200 numbered tales, 151a *The Twelve
+  Idle Servants* (the book prints it under No. 151 with an asterisk), and 10 legends.
+  **183 kept, 28 excluded**, 257k words in the kept tales (median 1,165 per tale; 16 kept
+  tales are over 3,000 words).
+- **Header and page-number stripping:** all pages handled. Three headings had
+  garbled numbers and were placed by sequence (reported in `data/ocr_report.md`).
+- **Automatic fixes (dictionary-checked, corpus-wide):** "li"→"H"
+  (Httle→little), "ll"→"U" (wiUingly→willingly), "'ll"→"Tl" (weTl→we'll), lost
+  hyphens restored where the hyphenated form appears elsewhere in the text
+  (weddingfeast→wedding-feast), 71 error types in all. Also: standalone "1"→"I", scene-break
+  junk→`* * *`, comma-read-as-full-stop before a name being addressed.
+- **Manual fixes:** `data/ocr_corrections.json` holds about 60 word fixes, 5 English
+  title fixes (*Fitcher's Bird*, *The Valiant Little Tailor*, …) and about 60 German
+  titles with their umlauts/ß restored. The book mislabels No. 171 as "The
+  Willow-Wren and the Bear"; it is *The Willow-Wren* (Der Zaunkönig).
+- **Remaining suspects:** the report's suspicious-word list is down to about 50 entries,
+  all genuine archaic or rare words (aileth, befooled, runagates, scorzonera).
+
+**Known limitation: no paragraph breaks.** The OCR stored each printed page
+as a single paragraph, so every tale is one block of text. A model trained on this
+would write walls of text. Options, to decide before step 4:
+(a) when Gutenberg is back, copy its paragraph breaks onto our cleaned text;
+(b) re-paragraph with an LLM pass (break at speaker changes and scene shifts,
+no wording changes, verified by diff); (c) a rule-based split at speaker changes.
