@@ -13,11 +13,14 @@ The plan, decisions and progress are in [PLAN.md](PLAN.md).
 | `grimm10ap.epub` | Source scan (Internet Archive OCR of Project Gutenberg #5314) |
 | `scripts/clean_epub.py` | EPUB → `data/tales.jsonl`, one record per tale, OCR fixed |
 | `scripts/paragraphize.py` | Restores paragraph breaks (rule-based; optional Claude API mode) → `data/paragraph_breaks.json` |
-| `scripts/tag_tales.py` | Optional: tags tales with the Claude API (paid). The project's tags in `data/tale_tags.json` were written by hand instead |
-| `scripts/llm.py` | Shared Claude API helper |
+| `scripts/tag_tales.py` | Optional: tags tales with the Claude API (paid). The project's tags in `data/tale_tags.json` were written by Claude in a working session instead (`scripts/save_tags.py`) |
+| `scripts/save_tags.py` | Validates hand-written tags and saves them to `data/tale_tags.json` |
+| `scripts/llm.py` | Shared Claude API helper (optional paid route) |
 | `data/exclusions.json` | Tales left out of training, with reasons |
 | `data/ocr_corrections.json` | Hand-made OCR fixes |
 | `data/ocr_report.md` | Generated cleaning report |
+| `data/paragraph_breaks.json` | Paragraph breaks per tale |
+| `data/tale_tags.json` | Tone, darkness, moral and summary per tale |
 
 ## Setup on a Mac (Apple Silicon)
 

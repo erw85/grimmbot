@@ -21,7 +21,7 @@ Brothers Grimm's dark moral logic.
 |---|------|--------|
 | 1 | Define the bot's behavior (interaction contract) | **Drafted, see below** |
 | 2 | Get clean source text | **Done:** `data/tales.jsonl`, with rule-based paragraph breaks |
-| 3 | Split into one record per tale, with tags (tone, moral, exclusions) | Split + exclusions done; tags being written in-session (no API spend) |
+| 3 | Split into one record per tale, with tags (tone, moral, exclusions) | **Done:** `data/tale_tags.json`, all 182 kept tales |
 | 4 | Build prompt → tale pairs (generate prompts for each existing tale) | Pending |
 | 5 | Augment with newly written Grimm-style tales (reviewed) | **Decided: yes** |
 | 6 | Hold out an evaluation set (10–15 tales + unseen prompts) | Pending |
@@ -264,3 +264,23 @@ produce (that script remains as an optional paid route). Each kept tale gets:
 | `divine_actor` | true/false | second check on the exclusion rule (1.6) |
 
 `python scripts/tag_tales.py --stats` prints the distribution once tagging has run.
+
+### Step 3 results
+
+All 182 kept tales tagged, written from each tale's opening and ending plus
+knowledge of the tales (method `manual` in the file).
+
+- **Tone:** wonder 55, comic 37, dark 37, trickster 21, fable 18, cautionary 14.
+- **Darkness:** 0 → 41, 1 → 66, 2 → 44, 3 → 31.
+- **Moral rules:** cleverness wins 56, cruelty returns 45, innocent endure 36,
+  kindness repaid 29, promise binds 21, humble win 21, greed/envy ruin 15,
+  forbidden costs 11; other 22; **none 26** (nonsense rhymes, jokes, riddles).
+- **`divine_actor`:** the five borderline tales kept by decision (31, 44, 76, 112,
+  175), plus No. 113 *The Two Kings' Children*, where a stone image of
+  St. Christopher answers in the prince's place. Kept, consistent with the
+  borderline decision.
+
+Notes for step 4: the 26 "none" tales (e.g. *Domestic Servants*, *The Ditmarsh
+Tale of Wonders*) teach voice but not morality, so they should be a small share
+of training examples. "Forbidden costs" and "greed/envy ruin" are the least
+represented rules, so new tales (step 5) should cover them more.
