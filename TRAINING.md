@@ -500,7 +500,33 @@ After a few seconds it prints `GrimmBot: ready.` and opens a page in your web br
 Type a question and press **Tell me a tale**; the tale appears word by word. When you
 are done, go back to Terminal and press **Control + C** to stop it.
 
-## 13. Share GrimmBot on Hugging Face (free)
+## 13. Share GrimmBot on GitHub Pages (free, easiest)
+
+The browser version of GrimmBot (the storyteller runs inside each visitor's own browser) is
+also published on GitHub Pages, from the `gh-pages` branch of this repository. Its address
+is **https://erw85.github.io/grimmbot/**. It costs nothing, stays up without your Mac, and
+nothing visitors type is sent anywhere. What visitors need is the same as for the Hugging
+Face version below (a recent Chrome or Edge, or Safari on a recent Mac; a 2.3 GB or 1 GB
+download the first time).
+
+### Turn it on (once, in your web browser)
+
+1. Open your **grimmbot** repository on GitHub.
+2. Click **Settings**, then **Pages** in the left menu.
+3. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
+4. Under **Branch**, choose **gh-pages** and **/ (root)**, then click **Save**.
+5. Wait a minute or two, then open https://erw85.github.io/grimmbot/ .
+
+### Updating it
+
+Nothing to do in Terminal: when the page changes, `bash scripts/publish_pages.sh` copies
+`static/` to the `gh-pages` branch, and pushing that branch updates the site within a few
+minutes. (Press **Cmd + Shift + R** to reload if you still see the old page.)
+
+**Before you share it publicly, check that the helpline numbers in
+`space/grimm_safety.py` are current.**
+
+## 14. Share GrimmBot on Hugging Face (free)
 
 This puts GrimmBot on Hugging Face as a free **static Space**: a web page where the
 storyteller runs inside each visitor's own browser. It costs nothing, stays up without

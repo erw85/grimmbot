@@ -966,3 +966,12 @@ gave the girl a name despite the rule.
 - `fixCasing()` now also capitalises names the tale gives ("named lily" → Lily throughout)
   and speech after a speech verb (`said, “thou` → `said, “Thou`), but not `said he, "and…`,
   which continues a sentence. Still changes none of the 244 real and new tales.
+
+**GitHub Pages (2026-12-02).** The repository is public, so GitHub Pages is free. The
+browser version is published from a `gh-pages` branch holding only `index.html`, `grimm.js`,
+`grimm_data.js`, `.nojekyll` and a README, built by `scripts/publish_pages.sh` from
+`static/`. Address: https://erw85.github.io/grimmbot/ (once Pages is switched on in the
+repository's Settings). The page uses relative paths, so it works under `/grimmbot/`
+(page tests re-run at that path: all pass). The model files still come from WebLLM's
+official Hugging Face repositories, so no Hugging Face account is involved. Advantage over
+the Space: updates need no Terminal steps from the user.
