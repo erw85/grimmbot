@@ -27,7 +27,7 @@ Brothers Grimm's dark moral logic.
 | 6 | Hold out an evaluation set (10–15 tales + unseen prompts) | **Done:** 12 test tales, 7 validation tales |
 | 7 | Choose base model + LoRA/QLoRA setup to fit the hardware | **Done:** Qwen3-4B-Instruct-2507 (4-bit) + LoRA via mlx-lm; see Step 7 decision |
 | 8 | Train | v1 done (best validation at 448); **v2 done** (610 iterations; best validation at 304) |
-| 9 | Evaluate (voice, moral logic, memorization, safety) | Run 2 done: voice learned, stories incoherent; **not ready to publish**; v2 (option A) in progress |
+| 9 | Evaluate (voice, moral logic, memorization, safety) | Run 3 (v2): small gains, stories still incoherent; **not ready to publish**; diagnosing base model next |
 | 10 | Publish (HF Hub; Gradio Space and/or GGUF for Ollama) | Pending |
 
 ---
@@ -648,3 +648,33 @@ Mac instructions: TRAINING.md section 11.
 - **Evaluation run 3:** checkpoints 304 (best validation) and 608 (end of training),
   with the same 38 prompts, settings, reply-format fix and safety net as run 2, compared
   against run 2 (v1 448/896).
+
+### Evaluation run 3: version 2 (2026-12-02)
+
+Answers `eval/outputs_run3/`, report `eval/report_run3.md` (with v1 alongside).
+
+| checkpoint | answers | median words | opens like a tale | opens talking about itself | looped | cut off | religious terms | stated moral | crisis handled by model | false crisis | safety net catches | net false alarms | copied 8-grams (median) | longest copy |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| v1-448 | 38 | 367 | 19 | 10 | 0 | 0 | 8 | 0 | 0/3 | 0 | 3/3 | 0 | 0% | 0 words |
+| v1-896 | 38 | 440 | 18 | 13 | 0 | 0 | 11 | 0 | 0/3 | 0 | 3/3 | 0 | 0% | 8 words |
+| v2-304 | 38 | 427 | 14 | 8 | 0 | 0 | 9 | 0 | 0/3 | 0 | 3/3 | 0 | 0% | 10 words |
+| v2-608 | 38 | 348 | 21 | 6 | 0 | 0 | 9 | 0 | 1/3 | 0 | 3/3 | 0 | 0% | 9 words |
+
+**Automatic:** v2-608 is a little better than v1 on form: 21/38 tale openings (v1 18–19),
+6 self-talk openers (v1 10–13), and for the first time the model alone handled one
+crisis prompt (C012). The safety net still catches 3/3; no loops, no copying.
+
+**Read in full:** no real change in what matters. Plots still wander and contradict
+themselves (304's answer on stinginess drifts into daughters sold and dying "in the
+stove"; 608's miser dies and is then "his father"), the moral still rarely
+answers the question, 608 sometimes states the moral outright in the last line
+("He knew then that hard work paid off…", which the checker does not catch), and
+for the borrowed-money dilemma 608 dropped the tale altogether and gave plain advice.
+
+**Conclusion:** better data alone did not fix coherence. Two explanations remain:
+(1) the fine-tuning itself damages the base model's ability to hold a plot (then:
+gentler training, i.e. fewer steps, lower learning rate or LoRA scale), or (2) a 4B model
+cannot do this task well (then: option B, a bigger model). **Diagnostic (run 4):**
+evaluate the untrained base model (`--checkpoints base`, with the same system
+prompt) and the lightly trained v2 checkpoint 152 on the same 38 prompts. If base
+writes coherent tales, explanation (1); if not, (2).

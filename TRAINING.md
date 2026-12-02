@@ -416,6 +416,16 @@ git commit -m "Add evaluation answers, version 2"
 git push
 ```
 
+**Diagnostic test** (about an hour): the untrained original model, and an early,
+lightly trained save of version 2, answering the same 38 questions:
+
+```bash
+caffeinate -i python scripts/evaluate.py --adapters adapters/grimmbot-v2 --checkpoints base 152
+```
+
+Send the answers the same way (`git add eval/outputs`, `git commit -m "..."`,
+`git push`).
+
 To chat with version 2:
 
 ```bash
