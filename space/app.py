@@ -2,6 +2,7 @@
 
 Runs in two places with the same behaviour (grimm_core.py):
 - on an Apple Silicon Mac, with Apple's MLX:   python space/app.py
+  (add --share for a temporary public link others can use while it runs)
 - on Hugging Face Spaces (or any other computer), with llama.cpp.
 The engine is chosen automatically; set GRIMMBOT_ENGINE=mlx or llama to force one.
 
@@ -140,5 +141,9 @@ with gr.Blocks(title="GrimmBot") as demo:
     question.submit(answer, inputs=question, outputs=tale)
 
 if __name__ == "__main__":
+    # --share: also give the page a temporary public address (*.gradio.live), so
+    # others can use GrimmBot running on this computer. It lasts up to a week, as
+    # long as this program keeps running.
     on_space = bool(os.environ.get("SPACE_ID"))
-    demo.queue(default_concurrency_limit=1).launch(inbrowser=not on_space)
+    share = "--share" in sys.argv[1:]
+    demo.queue(default_concurrency_limit=1).launch(inbrowser=not on_space, share=share)

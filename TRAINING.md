@@ -500,51 +500,52 @@ After a few seconds it prints `GrimmBot: ready.` and opens a page in your web br
 Type a question and press **Tell me a tale**; the tale appears word by word. When you
 are done, go back to Terminal and press **Control + C** to stop it.
 
-## 13. Share GrimmBot on Hugging Face
+## 13. Share GrimmBot with classmates (free, from your Mac)
 
-This puts GrimmBot on Hugging Face's free hosting ("a Space"), so classmates can use it
-from a link in their web browser. It costs nothing. On the free hardware each tale
-takes a few minutes, appearing word by word.
+Hugging Face now charges for Spaces that run Python apps like GrimmBot (only static web
+pages are free), so the free way to share it is a **share link**: a temporary public web
+address for GrimmBot running on your Mac. Classmates open the link in their browser;
+your Mac writes the tales, so they are quick.
 
-**Before you share it publicly, check that the helpline numbers in
-`space/grimm_safety.py` are current** (I chose long-established ones, but numbers change).
+**Before you share it, check that the helpline numbers in `space/grimm_safety.py`
+are current.**
 
-### One-time setup (about 10 minutes)
-
-1. **Create an account** at huggingface.co (click **Sign Up**), and confirm your email.
-2. **Create an access token:** click your profile picture (top right) → **Settings** →
-   **Access Tokens** → **Create new token**. Choose the **Write** type, name it
-   `grimmbot`, click **Create token**, and copy it (it starts with `hf_`). Treat it like
-   a password: don't paste it into chats or share it.
-3. **Log in from Terminal** (in the grimmbot folder, with `.venv` on):
-
-   ```bash
-   hf auth login
-   ```
-
-   Paste the token when asked (nothing appears as you paste; that's normal) and press
-   Return. If it asks *Add token as git credential?*, type `n` and press Return. It
-   should say you are logged in.
-
-### Upload (every time you want to update it)
-
-Replace `YOUR-USERNAME` with your Hugging Face username:
+Plug in your Mac, keep the lid open, and close other apps. Then, in Terminal:
 
 ```bash
-python scripts/publish_space.py --repo YOUR-USERNAME/grimmbot
+cd ~/grimmbot
+```
+```bash
+source .venv/bin/activate
+```
+```bash
+git pull
+```
+```bash
+caffeinate -i python space/app.py --share
 ```
 
-It prints the address of your Space, for example
-`https://huggingface.co/spaces/YOUR-USERNAME/grimmbot`. Open it: the first time, Hugging
-Face spends **about 15–30 minutes** building it (the page shows *Building*, then
-*Starting*). When the GrimmBot page appears, it's ready. Send that address to your
-classmates.
+After a few seconds Terminal prints two addresses:
 
-To keep it to yourself and people you invite, add `--private` to the upload command.
+- `Running on local URL:  http://127.0.0.1:7860`: just for you, on this Mac.
+- `Running on public URL: https://….gradio.live`: **this is the one to send to your
+  classmates.**
 
-**Good to know:** a free Space goes to sleep after two days with no visitors. The next
-visitor wakes it up, which takes a few minutes. While one person's tale is being
-written, others wait in a queue.
+Good to know:
+
+- The link works **only while that command is running** and your Mac is awake and online.
+  Leave the Terminal window open. Press **Control + C** to stop sharing.
+- It lasts **up to a week**. Each time you run the command, you get a new link.
+- Anyone with the link can use it, so share it only with your class. One tale is written
+  at a time; others wait their turn.
+- The first time, Gradio downloads a small helper program for the share link. If your Mac
+  asks whether to allow it, or a security warning appears, tell me what it says.
+
+### Hugging Face (needs a paid PRO account)
+
+If you get Hugging Face PRO, the `space/` folder is ready to run as a Space (it uses
+llama.cpp on Hugging Face's processors, about 3–4 minutes per tale). Upload it with
+`python scripts/publish_space.py --repo YOUR-USERNAME/grimmbot`.
 
 ## Next time
 

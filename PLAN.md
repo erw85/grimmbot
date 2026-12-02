@@ -876,3 +876,12 @@ animals ("Fluff", "Twinkle") and ended on a small stated moral: the known limits
 **Status:** ready for the user to run on the Mac (TRAINING.md section 12) and publish
 (section 13). The upload needs the user's own Hugging Face account and token, so the user
 runs `scripts/publish_space.py`. Remaining before sharing publicly: re-check helpline numbers.
+
+**Hugging Face Spaces now need PRO for Gradio apps (2026-12-02).** Creating the Space
+failed with HTTP 402: "Static Spaces are free for everyone, but hosting Gradio and Docker
+Spaces on free cpu-basic requires a PRO subscription." Nothing was created or charged.
+Options given to the user: (1) **Gradio share link from the Mac** (free, fast,
+temporary: up to a week, only while the app runs): implemented as
+`python space/app.py --share`, TRAINING.md section 13; (2) a free static Space with the
+model running in each visitor's browser (big build, heavy download for visitors; needs a
+browser-ready model); (3) Hugging Face PRO (about $9/month), with which `space/` works as built.
