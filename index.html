@@ -324,13 +324,13 @@ $("loadBtn").onclick = async () => {
       },
     });
     stream = async function* (messages, s) {
-      // No repetition penalty here: WebLLM applies it to every word written so far in the
-      // reply (no look-back limit), so over a whole tale it pushes the model away from
-      // "The", "There", "I"… and the text drifts into lowercase. The loop guard in
-      // grimm.js still stops real loops.
+      // A gentle repetition penalty (1.05, not the Mac's 1.1): WebLLM applies it to every
+      // word written so far in the reply, with no look-back limit. Tested with this model
+      // and prompt on 8 questions (PLAN.md): loops fell from 3 of 8 tales to 0, wording grew
+      // more varied, and capitals were unaffected. The loop guard in grimm.js still applies.
       const chunks = await engine.chat.completions.create({
         messages, stream: true, max_tokens: s.max_tokens,
-        temperature: s.temp, top_p: s.top_p,
+        temperature: s.temp, top_p: s.top_p, repetition_penalty: 1.05,
         extra_body: { enable_thinking: false },   // Qwen3: answer directly, no hidden reasoning
       });
       async function* pieces() {
