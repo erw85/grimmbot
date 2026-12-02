@@ -323,3 +323,13 @@
 {"id": "N028", "tale": "N028", "source": "new", "type": "moral_question", "words": 430, "est_tokens": 750, "split": "train"}
 {"id": "N029", "tale": "N029", "source": "new", "type": "constrained_request", "words": 450, "est_tokens": 780, "split": "train"}
 {"id": "N030", "tale": "N030", "source": "new", "type": "dilemma", "words": 397, "est_tokens": 713, "split": "train"}
+{"id": "N031", "tale": "N031", "source": "new", "type": "moral_question", "words": 398, "est_tokens": 706, "split": "train"}
+{"id": "N032", "tale": "N032", "source": "new", "type": "constrained_request", "words": 288, "est_tokens": 554, "split": "train"}
+{"id": "N033", "tale": "N033", "source": "new", "type": "dilemma", "words": 380, "est_tokens": 690, "split": "train"}
+{"id": "N034", "tale": "N034", "source": "new", "type": "story_request", "words": 383, "est_tokens": 682, "split": "train"}
+{"id": "N035", "tale": "N035", "source": "new", "type": "moral_question", "words": 403, "est_tokens": 711, "split": "train"}
+{"id": "N036", "tale": "N036", "source": "new", "type": "constrained_request", "words": 525, "est_tokens": 890, "split": "train"}
+{"id": "N037", "tale": "N037", "source": "new", "type": "dilemma", "words": 397, "est_tokens": 715, "split": "train"}
+{"id": "N038", "tale": "N038", "source": "new", "type": "story_request", "words": 384, "est_tokens": 689, "split": "train"}
+{"id": "N039", "tale": "N039", "source": "new", "type": "moral_question", "words": 348, "est_tokens": 637, "split": "train"}
+{"id": "N040", "tale": "N040", "source": "new", "type": "constrained_request", "words": 230, "est_tokens": 470, "split": "train"}

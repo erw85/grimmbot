@@ -602,10 +602,26 @@ girl's true bills, a betrayed secret name, a hero who wins without fighting (a
 giant who could not sleep), and a grandmother's rhyme ignored (the bog). The new-tale
 checker's lower length target is now 200 words (user: shorter tales are fine).
 
-**Batch 5 (N031–N040), awaiting review:** adds tone control and short forms:
+**Batch 5 (N031–N040), approved:** adds tone control and short forms:
 a gentle bedtime tale for a five-year-old (darkness 0, no villain), and a very short
 fable (230 words). Also: ingratitude (gifts that fly home), a small boy bullied
 (he alone fits through the mine to save his tormentors), a wishing stone (richest
 man in an empty village), helping someone cruel (she saves him; his ingratitude
 drowns him), a dragon tale on request (about 600 words; 525), cheating at dice,
 a girl who understands birds, and reading others' letters.
+
+**Batch 6 (N041–N050), awaiting review; completes the 50:** a broken promise to
+a child (she won't believe him when the flood comes), a landlord who never mends
+(the roof comes down on him), a kind witch (blamed, she leaves the cure and
+vanishes), animals only with a harsh ending (the magpie crushed by her hoard),
+wasting food (the baker's wife eats her own thrown-away crusts), feuding brothers
+(reconciled one step too late), a truth-telling mirror, a funny short fable (the
+lazy cat), stealing to feed one's family (a grey case: the thief pays, the miser
+pays more), and a sad winter tale where nobody dies (the lantern on the hill).
+*Caught on reading:* "Michaelmas" (a saint's feast day) slipped past the checker;
+replaced, and the checker's word list now also covers feast days, "chapel",
+"soul", "bless", "sin", "altar" and similar. All 62 new examples pass.
+
+**v2 training set once batch 6 is approved:** about 305 examples (247 original-tale
+examples incl. 81 endings, about 58 new: 50 tales + 9 crisis replies in train).
+Mac instructions: TRAINING.md section 11.

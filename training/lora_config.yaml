@@ -21,16 +21,16 @@ lora_parameters:
   scale: 20.0
   dropout: 0.05
 
-iters: 570               # 2 passes over 285 training examples
+iters: 590               # 2 passes over 295 training examples
 learning_rate: 2.0e-05
 lr_schedule:
   name: cosine_decay
   warmup: 10
   warmup_init: 1.0e-7
-  arguments: [2.0e-05, 132, 2.0e-06]   # 142 optimizer updates in all
+  arguments: [2.0e-05, 137, 2.0e-06]   # 147 optimizer updates in all
 
 steps_per_report: 10
-steps_per_eval: 71
+steps_per_eval: 73
 val_batches: -1             # use the whole validation set
-save_every: 71
+save_every: 73
 adapter_path: adapters/grimmbot-v2

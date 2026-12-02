@@ -36,7 +36,8 @@ MAX_WORDS = 1350
 TARGET = (200, 1200)
 RELIGIOUS = re.compile(
     r"\b(God|God's|the Lord|our Lord|Lord God|Christ|Jesus|Virgin|Mary|angels?|saints?|St\.|"
-    r"heaven|Heaven|pray|prayed|prayers?|church|priest|parson|holy)\b")
+    r"heaven|Heaven|pray|prayed|prayers?|church|priest|parson|holy|chapel|bishop|monk|nuns?|sin|sinners?|"
+    r"souls?|bless|blessed|Michaelmas|Christmas|Easter|Whitsun|Sunday|altar)\b")
 STATED_MORAL = re.compile(r"\bmoral of (?:this|the) (?:story|tale)\b", re.I)
 
 

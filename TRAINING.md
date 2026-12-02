@@ -364,6 +364,37 @@ git push
 The last command ends with a line containing `claude/modest-albattani-lybf9d`.
 Then tell me they're up, and I'll read and analyse them.
 
+## 11. Version 2: retrain with the improved data (about 3 hours)
+
+Version 2 trains from the original model again, on the improved data: the 50 new
+tales, and the endings of the long tales instead of their middle pieces. It saves
+to its own folder, `adapters/grimmbot-v2`, so version 1 is kept.
+
+Get the newest data, then train. Keep the Mac plugged in with the lid open, and
+close other apps:
+
+```bash
+cd ~/grimmbot
+```
+```bash
+source .venv/bin/activate
+```
+```bash
+git pull
+```
+```bash
+caffeinate -i mlx_lm.lora -c training/lora_config.yaml
+```
+
+When it finishes, **send me all the lines with `val` in them**, as before. I'll use
+them to pick the two best saves to test, and send you the test command.
+
+To chat with version 2 afterwards (replace `NNN` with the step number I give you):
+
+```bash
+python scripts/chat.py --adapters adapters/grimmbot-v2 --checkpoint NNN
+```
+
 ## Next time
 
 After closing Terminal, open a new Terminal window and go back into the project,

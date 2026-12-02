@@ -7,6 +7,7 @@
 TALES = [
 dict(
     id="N031",
+    status="approved",
     prompt_type="moral_question",
     prompt="Is it really so bad to never say thank you?",
     title="The Boy Who Never Said Thank You",
@@ -35,6 +36,7 @@ The crust stayed in his hand. And from that day the things he was given stayed w
 ),
 dict(
     id="N032",
+    status="approved",
     prompt_type="constrained_request",
     prompt="Tell me a gentle bedtime tale for a five-year-old. Nothing scary, please.",
     title="The Little Hedgehog's Blanket",
@@ -61,6 +63,7 @@ And the hedgehog curled up into a ball, and the oak-tree closed his eyes, and th
 ),
 dict(
     id="N033",
+    status="approved",
     prompt_type="dilemma",
     prompt="Kids at school are mean to my son because he's small. How do things like that end?",
     title="The Charcoal-Burner's Smallest Son",
@@ -81,6 +84,7 @@ After that nobody in the village pushed Thimble into the ditch. The miller's son
 ),
 dict(
     id="N034",
+    status="approved",
     prompt_type="story_request",
     prompt="Tell me a tale about a wishing stone.",
     title="The Richest Man in the Village",
@@ -103,6 +107,7 @@ He lived there alone in the finest house for the rest of his life. And on still 
 ),
 dict(
     id="N035",
+    status="approved",
     prompt_type="moral_question",
     prompt="Should you help someone who was cruel to you?",
     title="The Neighbour on the Ice",
@@ -127,6 +132,7 @@ The fisherman's daughter heard of it and was sorry, though she did not weep. Her
 ),
 dict(
     id="N036",
+    status="approved",
     prompt_type="constrained_request",
     prompt="Tell me a dragon tale in the style of the Brothers Grimm, about 600 words.",
     title="The Dragon's Three Questions",
@@ -165,6 +171,7 @@ So the swineherd married the princess and got half the kingdom, and he ruled it 
 ),
 dict(
     id="N037",
+    status="approved",
     prompt_type="dilemma",
     prompt="My friend cheated at a board game to win. Is it worth calling him out over a game?",
     title="The Loaded Dice",
@@ -189,6 +196,7 @@ But the people in the inn had watched the whole night, and seen whose dice alway
 ),
 dict(
     id="N038",
+    status="approved",
     prompt_type="story_request",
     prompt="Tell me a tale about a girl who could understand the birds.",
     title="What the Sparrows Said",
@@ -217,6 +225,7 @@ When he came back, she said no, and told him why, and he rode away so fast that 
 ),
 dict(
     id="N039",
+    status="approved",
     prompt_type="moral_question",
     prompt="Is it wrong to read someone else's letters if you're curious?",
     title="The Sealed Letters",
@@ -241,6 +250,7 @@ He lost his place that same day, and got neither the farm nor the mill. And it h
 ),
 dict(
     id="N040",
+    status="approved",
     prompt_type="constrained_request",
     prompt="A very short fable about a snail and a swallow.",
     title="The Snail and the Swallow",
