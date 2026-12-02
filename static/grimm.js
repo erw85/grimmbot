@@ -97,3 +97,33 @@ export async function tell(userMessage, stream, settings = {}, onText = null) {
   if (onText) onText(text);
   return { text, kind: "tale", looped: r.looped, renamed: names };
 }
+
+// Qwen3 in WebLLM: with thinking switched off, WebLLM still streams the empty
+// "<think>\n\n</think>\n\n" block it adds at the start of the reply. This wrapper drops a
+// leading <think>…</think> block (however the pieces are split) and passes everything
+// else through unchanged.
+export async function* withoutThinking(pieces) {
+  let buf = "";
+  let started = false;
+  for await (const piece of pieces) {
+    if (started) { yield piece; continue; }
+    buf += piece;
+    const lead = buf.replace(/^\s+/, "");
+    if (lead.startsWith("<think>")) {
+      const end = lead.indexOf("</think>");
+      if (end === -1) continue;                      // still inside the block
+      const rest = lead.slice(end + "</think>".length).replace(/^\s+/, "");
+      started = true;
+      if (rest) yield rest;
+    } else if ("<think>".startsWith(lead)) {
+      continue;                                      // maybe the start of "<think>", wait
+    } else {
+      started = true;
+      yield lead;
+    }
+  }
+  if (!started) {
+    const rest = buf.replace(/^\s*<think>[\s\S]*?(<\/think>|$)\s*/, "");
+    if (rest) yield rest;
+  }
+}

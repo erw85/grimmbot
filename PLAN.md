@@ -912,3 +912,17 @@ browser-ready model); (3) Hugging Face PRO (about $9/month), with which `space/`
   crafted link cannot load other code into the Space.
 - **Publishing:** `scripts/publish_space.py` uploads `static/` as a static Space by default
   (free); `--gradio` uploads `space/` (needs PRO).
+
+**First live run of the static Space (user, 2026-12-02): two bugs, fixed.**
+1. The reply began with `<think>` `</think>`: with `enable_thinking: false`, WebLLM adds the
+   empty think block to the output and streams it back. `withoutThinking()` in `grimm.js`
+   now drops a leading think block, however the stream splits it (tested in Node and in the
+   page's test mode, which now imitates WebLLM's output).
+2. The whole tale came out in lowercase. Cause, from WebLLM's source: its repetition
+   penalty covers every token generated so far in the reply, with no look-back window (on the
+   Mac and in llama.cpp the window is 256 tokens). Over a whole tale it pushes the model off
+   "The", "There", "I"…, whose lowercase forms are different tokens. The browser version now
+   sends no repetition penalty; the loop guard still stops real loops.
+The tale itself was coherent but soft, and mentioned "the gods", "priests" and "heaven":
+the browser model is Qwen3-4B, not the Instruct-2507 version tested on the Mac, and follows
+the no-religion rule less reliably.

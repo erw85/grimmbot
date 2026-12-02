@@ -99,7 +99,7 @@
 </main>
 
 <script type="module">
-import { tell, crisisReply } from "./grimm.js";
+import { tell, crisisReply, withoutThinking } from "./grimm.js";
 
 const MODELS = {
   full:  { f16: "Qwen3-4B-q4f16_1-MLC",   f32: "Qwen3-4B-q4f32_1-MLC" },
@@ -146,8 +146,12 @@ function setReady() {
 $("loadBtn").onclick = async () => {
   if (testMode) {
     stream = async function* (messages) {
-      const t = "There was once a test tale, and it ended well.";
-      for (const w of t.split(" ")) { await new Promise((r) => setTimeout(r, 5)); yield w + " "; }
+      async function* fake() {
+        for (const p of ["<thi", "nk>\n\n</th", "ink>\n\n", "There ", "was ", "once ", "a ", "test ", "tale, ", "and ", "it ", "ended ", "well."]) {
+          await new Promise((r) => setTimeout(r, 5)); yield p;
+        }
+      }
+      yield* withoutThinking(fake());
     };
     return setReady();
   }
@@ -167,15 +171,22 @@ $("loadBtn").onclick = async () => {
       },
     });
     stream = async function* (messages, s) {
+      // No repetition penalty here: WebLLM applies it to every word written so far in the
+      // reply (no look-back limit), so over a whole tale it pushes the model away from
+      // "The", "There", "I"… and the text drifts into lowercase. The loop guard in
+      // grimm.js still stops real loops.
       const chunks = await engine.chat.completions.create({
         messages, stream: true, max_tokens: s.max_tokens,
-        temperature: s.temp, top_p: s.top_p, repetition_penalty: s.repetition_penalty,
+        temperature: s.temp, top_p: s.top_p,
         extra_body: { enable_thinking: false },   // Qwen3: answer directly, no hidden reasoning
       });
-      for await (const c of chunks) {
-        const t = c.choices[0]?.delta?.content;
-        if (t) yield t;
+      async function* pieces() {
+        for await (const c of chunks) {
+          const t = c.choices[0]?.delta?.content;
+          if (t) yield t;
+        }
       }
+      yield* withoutThinking(pieces());           // hide the empty <think></think> block
     };
     $("progressText").textContent = "Ready.";
     setReady();
