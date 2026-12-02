@@ -975,3 +975,12 @@ repository's Settings). The page uses relative paths, so it works under `/grimmb
 (page tests re-run at that path: all pass). The model files still come from WebLLM's
 official Hugging Face repositories, so no Hugging Face account is involved. Advantage over
 the Space: updates need no Terminal steps from the user.
+
+**New look (2026-12-02): Black Forest and folk magic.** Dark fir and moss greens, layered
+fir-tree silhouettes under a crescent moon, candle-gold headings, Bollenhut-red buttons, a
+hexafoil (the six-petal hex sign carved over Black Forest doors) as the emblem, embroidered
+dashed borders, a few drifting will-o'-the-wisps (off for people who ask for reduced
+motion), and old-book type (IM Fell English, EB Garamond, from Google Fonts) with a drop
+capital. Straight quotes are shown as curly ones, because the old-book typeface draws a
+straight " like a closing quote. Behaviour unchanged; page tests pass; checked at laptop and
+phone widths.
