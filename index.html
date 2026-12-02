@@ -202,9 +202,9 @@
       anywhere. The first time, your browser downloads the model once and keeps it for next time.</div>
     <div class="choice">
       <label><input type="radio" name="size" value="full" checked> Full
-        <small>The best tales · 2.3 GB download</small></label>
+        <small>The best tales · 2.3 GB download · needs about 4.5 GB of memory</small></label>
       <label><input type="radio" name="size" value="light"> Light
-        <small>For less powerful computers · 1 GB</small></label>
+        <small>For less powerful computers · 1 GB download</small></label>
     </div>
     <button id="loadBtn">Load GrimmBot</button>
     <div id="progressBox" hidden>
@@ -264,9 +264,10 @@ const EXAMPLES = [
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const testMode = params.has("test");   // fake model, for automated tests
-// ?f32: use the higher-precision build even when the GPU offers 16-bit numbers (needs more
-// memory). For computers where the 16-bit build writes tales without capital letters.
-const forceF32 = params.has("f32");
+// The 32-bit build is the default: with the 16-bit build (q4f16) Qwen3 wrote whole tales
+// without capital letters (tested on an M1 Mac in Chrome; the 32-bit build fixed it). Same
+// download size; it needs more memory while running. ?f16 tries the 16-bit build.
+const useF16 = params.has("f16");
 // Where WebLLM's code comes from. Overridable only when the page is opened on this same
 // computer (for testing offline); a public override would let a link load anyone's code.
 const local = ["localhost", "127.0.0.1"].includes(location.hostname);
@@ -310,7 +311,7 @@ $("loadBtn").onclick = async () => {
   const gpu = await webgpuInfo();
   if (!gpu) { $("nogpu").hidden = false; return; }
   const size = document.querySelector('input[name="size"]:checked').value;
-  const modelId = MODELS[size][gpu.f16 && !forceF32 ? "f16" : "f32"];
+  const modelId = MODELS[size][gpu.f16 && useF16 ? "f16" : "f32"];
   $("loadBtn").disabled = true;
   $("progressBox").hidden = false;
   $("progressText").textContent = "Starting…";
