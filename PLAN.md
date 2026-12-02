@@ -994,3 +994,14 @@ about 4.3 GB of GPU memory for Full instead of 3.4 GB, 2.6 GB for Light); `?f16`
 ("the miller's wife had a miller's wife", "um"): the browser's Qwen3-4B is weaker than the
 Mac app's Qwen3-4B-Instruct-2507. Experiment running: repetition settings as WebLLM applies
 them, with the same model in llama.cpp.
+
+**Hugging Face retired (2026-12-02).** The user deleted their Hugging Face account. GitHub
+Pages is now the only public home of the browser version. Kept as a record: everything
+above about the Gradio Space (402 Payment Required: needs PRO) and the static Space
+(`webreck/grimmbot`, where the think-tag, lowercase and loop bugs were found). Removed from
+the project: `scripts/publish_space.py` and the two Space cards (`space/README.md`,
+`static/README.md`); they remain in the git history at commit `eb6f0db`. The TRAINING.md
+sharing section now covers GitHub Pages and the Mac share link, with a short "What we tried
+first" note. The Mac app no longer has Space-specific code; on a computer without an Apple
+chip it still runs with llama.cpp (`space/requirements.txt`, which now includes Gradio).
+Models still download from public Hugging Face repositories, which needs no account.

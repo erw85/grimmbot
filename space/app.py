@@ -3,7 +3,7 @@
 Runs in two places with the same behaviour (grimm_core.py):
 - on an Apple Silicon Mac, with Apple's MLX:   python space/app.py
   (add --share for a temporary public link others can use while it runs)
-- on Hugging Face Spaces (or any other computer), with llama.cpp.
+- on any other computer, with llama.cpp (pip install -r space/requirements.txt).
 The engine is chosen automatically; set GRIMMBOT_ENGINE=mlx or llama to force one.
 
 Model: Qwen3-4B-Instruct-2507 (Apache-2.0), used as is, with no fine-tuning
@@ -57,7 +57,7 @@ def mlx_engine():
 
 
 def llama_engine():
-    """llama.cpp: runs on ordinary processors (Hugging Face's free CPU Spaces)."""
+    """llama.cpp: runs on ordinary processors (computers without an Apple chip)."""
     from llama_cpp import Llama
     llm = Llama.from_pretrained(
         repo_id=GGUF_REPO, filename=GGUF_FILE,
@@ -135,7 +135,7 @@ with gr.Blocks(title="GrimmBot") as demo:
     tale = gr.Textbox(label="GrimmBot", lines=18, interactive=False)
     gr.Examples(EXAMPLES, inputs=question)
     if ENGINE == "llama":
-        gr.Markdown("*On the free Hugging Face hardware a tale takes a few minutes to write. "
+        gr.Markdown("*On this computer a tale takes a few minutes to write. "
                     "It appears word by word as it is written.*")
     ask.click(answer, inputs=question, outputs=tale)
     question.submit(answer, inputs=question, outputs=tale)
@@ -144,6 +144,5 @@ if __name__ == "__main__":
     # --share: also give the page a temporary public address (*.gradio.live), so
     # others can use GrimmBot running on this computer. It lasts up to a week, as
     # long as this program keeps running.
-    on_space = bool(os.environ.get("SPACE_ID"))
     share = "--share" in sys.argv[1:]
-    demo.queue(default_concurrency_limit=1).launch(inbrowser=not on_space, share=share)
+    demo.queue(default_concurrency_limit=1).launch(inbrowser=True, share=share)

@@ -1,5 +1,5 @@
 """The crisis safety net now lives in space/grimm_safety.py (shared by the app on the
-Mac and on Hugging Face). This module re-exports it for the evaluation scripts."""
+Mac and on other computers). This module re-exports it for the evaluation scripts."""
 import sys
 from pathlib import Path
 

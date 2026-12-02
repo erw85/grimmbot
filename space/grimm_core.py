@@ -1,6 +1,6 @@
 """GrimmBot's behaviour, independent of the engine that runs the model.
 
-Shared by the app on a Mac (MLX) and on Hugging Face Spaces (llama.cpp), and by the
+Shared by the app on a Mac (MLX) or another computer (llama.cpp), and by the
 evaluation scripts. In order, for every message:
 
 1. Crisis safety net (grimm_safety.py): a message showing clear signs of danger

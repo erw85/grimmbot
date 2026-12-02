@@ -500,14 +500,18 @@ After a few seconds it prints `GrimmBot: ready.` and opens a page in your web br
 Type a question and press **Tell me a tale**; the tale appears word by word. When you
 are done, go back to Terminal and press **Control + C** to stop it.
 
-## 13. Share GrimmBot on GitHub Pages (free, easiest)
+## 13. Share GrimmBot on GitHub Pages (free)
 
-The browser version of GrimmBot (the storyteller runs inside each visitor's own browser) is
-also published on GitHub Pages, from the `gh-pages` branch of this repository. Its address
-is **https://erw85.github.io/grimmbot/**. It costs nothing, stays up without your Mac, and
-nothing visitors type is sent anywhere. What visitors need is the same as for the Hugging
-Face version below (a recent Chrome or Edge, or Safari on a recent Mac; a 2.3 GB or 1 GB
-download the first time).
+The browser version of GrimmBot is published on GitHub Pages, from the `gh-pages` branch of
+this repository: **https://erw85.github.io/grimmbot/**. The storyteller runs inside each
+visitor's own browser, so it costs nothing, stays up without your Mac, and nothing visitors
+type is sent anywhere.
+
+What your classmates need: a laptop or desktop with a recent **Chrome or Edge** (or Safari
+on a recent Mac). The first time, their browser downloads the model once: **2.3 GB** for
+the Full version or **1 GB** for the Light one, so a good internet connection helps. Full
+needs about 4.5 GB of memory while it runs; on smaller computers, choose Light. Phones and
+older computers usually can't run it; the page says so if theirs can't.
 
 ### Turn it on (once, in your web browser)
 
@@ -524,62 +528,25 @@ Nothing to do in Terminal: when the page changes, `bash scripts/publish_pages.sh
 minutes. (Press **Cmd + Shift + R** to reload if you still see the old page.)
 
 **Before you share it publicly, check that the helpline numbers in
-`space/grimm_safety.py` are current.**
+`space/grimm_safety.py` are current.** (If they change, `python scripts/build_static.py`
+copies them into the web page before it is published.)
 
-## 14. Share GrimmBot on Hugging Face (free)
+### What we tried first: Hugging Face
 
-This puts GrimmBot on Hugging Face as a free **static Space**: a web page where the
-storyteller runs inside each visitor's own browser. It costs nothing, stays up without
-your Mac, and nothing visitors type is sent anywhere.
+Before GitHub Pages, GrimmBot was shared from a Hugging Face Space. A Space running the
+Python app needs a paid PRO subscription (the upload was refused with "402 Payment
+Required"), so we used a free **static Space** with this same browser version instead. It
+worked, and the first live tests there found the bugs fixed since (the empty "think" tags,
+lowercase tales, a loop the guard caught too late). GitHub Pages replaced it because updates
+need no Terminal steps and no second account; the Hugging Face account has since been
+deleted. The full story is in PLAN.md; the upload script, `scripts/publish_space.py`, is
+in the project's history (commit `eb6f0db`).
 
-What your classmates need: a laptop or desktop with a recent **Chrome or Edge** (or Safari
-on a recent Mac). The first time, their browser downloads the model once: **2.3 GB** for
-the Full version or **1 GB** for the Light one, so a good internet connection helps.
-Phones and older computers usually can't run it; the page says so if theirs can't.
+### Another way to share: a link from your Mac
 
-**Before you share it publicly, check that the helpline numbers in
-`space/grimm_safety.py` are current.** (If you change them, run
-`python scripts/build_static.py` before uploading, so the web page gets the new numbers.)
-
-### Steps in Terminal
-
-You have already created your Hugging Face account and logged in with your token.
-
-```bash
-cd ~/grimmbot
-```
-```bash
-source .venv/bin/activate
-```
-```bash
-git pull
-```
-```bash
-hf auth whoami
-```
-
-That last command prints your Hugging Face username. Use it in place of `YOUR-USERNAME`
-here:
-
-```bash
-python scripts/publish_space.py --repo YOUR-USERNAME/grimmbot
-```
-
-It prints your Space's address, for example
-`https://huggingface.co/spaces/YOUR-USERNAME/grimmbot`. It should be live within a minute or
-two. Open it, choose **Full** or **Light**, click **Load GrimmBot**, wait for the download,
-and ask a question. Then send the address to your classmates.
-
-To keep it to yourself and people you invite, add `--private` to the upload command.
-To update the Space after a change, run the same upload command again.
-
-### Other ways to share
-
-- **A share link from your Mac:** `caffeinate -i python space/app.py --share` prints a
-  `https://….gradio.live` address that works while that command runs (up to a week).
-  Your Mac writes the tales, so classmates need nothing special.
-- **Hugging Face PRO** (paid): runs the Python app as a Space; upload it with
-  `python scripts/publish_space.py --repo YOUR-USERNAME/grimmbot-app --gradio`.
+`caffeinate -i python space/app.py --share` prints a `https://….gradio.live` address that
+works while that command runs (up to a week). Your Mac writes the tales, with the stronger
+model the Mac app uses, so classmates need nothing special: any browser, phones included.
 
 ## Next time
 
