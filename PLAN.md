@@ -27,7 +27,7 @@ Brothers Grimm's dark moral logic.
 | 6 | Hold out an evaluation set (10–15 tales + unseen prompts) | **Done:** 12 test tales, 7 validation tales |
 | 7 | Choose base model + LoRA/QLoRA setup to fit the hardware | **Done:** Qwen3-4B-Instruct-2507 (4-bit) + LoRA via mlx-lm; see Step 7 decision |
 | 8 | Train | v1 done (best validation at 448); **v2 done** (610 iterations; best validation at 304) |
-| 9 | Evaluate (voice, moral logic, memorization, safety) | Run 5: **base model + few-shot prompt is the best so far** (coherent). Prompt v2 + name guard next |
+| 9 | Evaluate (voice, moral logic, memorization, safety) | Run 6: 4B can be coherent *or* Grimm-dark, not both. **Testing Qwen3-8B (3-bit, no training) next** |
 | 10 | Publish (HF Hub; Gradio Space and/or GGUF for Ollama) | Pending |
 
 ---
@@ -748,3 +748,34 @@ gets a sentimental tale. Crisis: told tales to 2 of 3 (the safety net catches 3/
   titles and places ("Rumpelstiltskin", "Bremen") are never blocked.
 - Analysis now also counts invented names ("named X", "called X") and catches
   "And so the saying grew…" endings.
+
+### Evaluation run 6: base 4B, few-shot prompt v2 + name guard (2026-12-02)
+
+Answers `eval/outputs_run6/`, report `eval/report_run6.md`.
+
+| | tale openings | invents names | religious | stated moral (checker) | cut off | median words |
+|---|---|---|---|---|---|---|
+| few-shot v1 (run 5) | 36/38 | 13 | 1 | 2 | 1 | 402 |
+| few-shot v2 (run 6) | 36/38 | 5 | 0 | 0 | 0 | 455 |
+
+**Read in full:** the rules now hold better (no names in most tales; "Dave" became
+"the dustman" thanks to the name guard; no religious terms; darker, harsher endings;
+a more old-fashioned voice), but **coherence fell back**: several tales are eerie
+nonsense (a faceless man at a crossroads, a coin given to a hawk, a girl scratching
+walls until the house falls), and some still end on a saying put in a character's
+mouth ("all who passed by… said: 'If thou taketh food not given…'"), which the checker
+misses. Crisis: model told tales to 2/3 (net catches 3/3).
+
+**Conclusion:** at 4B, pushing towards Grimm's voice and harsh morality costs the plot;
+easing off gives coherent but soft modern tales. The model is the limit.
+
+**Next (run 7): a bigger model, still without training.** Since prompting beats
+fine-tuning here, a bigger model needs no cloud GPU, only enough memory to run.
+Candidates (mlx-community, 2026-12-02): Qwen3.5-9B 5.95 GB and Gemma 4 e4b 5.15 GB
+(too big for 8 GB), Qwen3-8B 4-bit 4.61 GB and Llama 3.1 8B 4.52 GB (very tight),
+**Qwen3-8B 3-bit 3.58 GB (chosen: fits, Apache-2.0, same family)**. Qwen3-8B is a
+hybrid "thinking" model; `grimm_generate` now passes `enable_thinking=False`, which
+makes its template add an empty think block so the reply is the tale itself
+(verified on the real template; ignored by templates without the switch). Same
+few-shot prompt v2 and name guard. Expected: about 4.3 GB in use while answering, roughly
+1–1.5 minutes per tale on the M1.

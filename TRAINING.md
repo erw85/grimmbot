@@ -440,6 +440,20 @@ To chat with it:
 python scripts/chat.py --checkpoint base --style fewshot
 ```
 
+**Bigger-model test** (about 1½–2 hours; the first run also downloads the model,
+about 3.6 GB). A model twice the size, Qwen3 8B, with the same instructions, no
+training. Close other apps first; it needs most of the Mac's memory:
+
+```bash
+caffeinate -i python scripts/evaluate.py --model mlx-community/Qwen3-8B-3bit --checkpoints base --style fewshot --label qwen8b
+```
+
+To chat with it:
+
+```bash
+python scripts/chat.py --model mlx-community/Qwen3-8B-3bit --checkpoint base --style fewshot
+```
+
 To chat with version 2:
 
 ```bash

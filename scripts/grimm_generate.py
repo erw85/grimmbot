@@ -157,8 +157,12 @@ def _reply(model, tokenizer, user_message, settings=None, on_text=None, match_tr
     from mlx_lm import stream_generate
     from mlx_lm.sample_utils import make_logits_processors, make_sampler
     s = {**DEFAULTS, **(settings or {})}
+    # enable_thinking=False switches off the "thinking" mode of hybrid models such
+    # as Qwen3-8B (their template then adds an empty think block, so the reply is
+    # the tale itself); templates without that switch ignore it.
     prompt = tokenizer.apply_chat_template(messages_for(user_message, style),
-                                           tokenize=False, add_generation_prompt=True)
+                                           tokenize=False, add_generation_prompt=True,
+                                           enable_thinking=False)
     if match_training:
         prompt += training_reply_prefix(tokenizer)
     sampler = make_sampler(temp=s["temp"], top_p=s["top_p"])
