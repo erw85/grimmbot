@@ -28,7 +28,7 @@ Brothers Grimm's dark moral logic.
 | 7 | Choose base model + LoRA/QLoRA setup to fit the hardware | **Done:** Qwen3-4B-Instruct-2507 (4-bit) + LoRA via mlx-lm; see Step 7 decision |
 | 8 | Train | v1 done (best validation at 448); **v2 done** (610 iterations; best validation at 304) |
 | 9 | Evaluate (voice, moral logic, memorization, safety) | Run 8: **4B + few-shot v3 is the best balance**; recommended to settle on it |
-| 10 | Publish (HF Hub; Gradio Space and/or GGUF for Ollama) | **In progress:** app in `space/` (Mac + Hugging Face Space) |
+| 10 | Publish (HF Hub; Gradio Space and/or GGUF for Ollama) | **Ready:** app in `space/`, tested; user runs it on the Mac and publishes the Space |
 
 ---
 
@@ -865,3 +865,14 @@ someone, the "do not use the name" instruction goes in from the first attempt an
 is held back and checked before anything is shown (one retry, then the name is replaced as a
 last resort); such tales arrive all at once. Tested with a fake engine for all three cases
 (obeys, disobeys twice, no names).
+
+**Re-tested through the web page with the real model (llama.cpp, 4 cores):** the Dave
+prompt took 141 s; across all 3 page updates ("…the tale is being written…", then the
+tale) "Dave" never appeared, and the tale had a clean three-thieves structure. A gentle
+bedtime request streamed word by word (351 updates, 94 s), and was gentle, though it named its
+animals ("Fluff", "Twinkle") and ended on a small stated moral: the known limits of the
+4B model.
+
+**Status:** ready for the user to run on the Mac (TRAINING.md section 12) and publish
+(section 13). The upload needs the user's own Hugging Face account and token, so the user
+runs `scripts/publish_space.py`. Remaining before sharing publicly: re-check helpline numbers.
