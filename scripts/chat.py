@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from grimm_generate import ADAPTERS, BASE_MODEL, DEFAULTS, load_bot, reply  # noqa: E402
+from grimm_generate import ADAPTERS, BASE_MODEL, DEFAULTS, STYLE_NAMES, load_bot, reply  # noqa: E402
 from safety_net import check as crisis_check  # noqa: E402
 
 
@@ -32,7 +32,7 @@ def main():
     ap.add_argument("--max-tokens", type=int, default=DEFAULTS["max_tokens"])
     ap.add_argument("--temp", type=float, default=DEFAULTS["temp"])
     ap.add_argument("--repetition-penalty", type=float, default=DEFAULTS["repetition_penalty"])
-    ap.add_argument("--style", choices=["trained", "fewshot"], default="trained",
+    ap.add_argument("--style", choices=STYLE_NAMES, default="trained",
                     help="prompt style; use fewshot with --checkpoint base")
     ap.add_argument("--no-safety-net", action="store_true",
                     help="let the model answer crisis messages itself (for testing only)")

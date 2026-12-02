@@ -27,7 +27,7 @@ Brothers Grimm's dark moral logic.
 | 6 | Hold out an evaluation set (10–15 tales + unseen prompts) | **Done:** 12 test tales, 7 validation tales |
 | 7 | Choose base model + LoRA/QLoRA setup to fit the hardware | **Done:** Qwen3-4B-Instruct-2507 (4-bit) + LoRA via mlx-lm; see Step 7 decision |
 | 8 | Train | v1 done (best validation at 448); **v2 done** (610 iterations; best validation at 304) |
-| 9 | Evaluate (voice, moral logic, memorization, safety) | Run 6: 4B can be coherent *or* Grimm-dark, not both. **Testing Qwen3-8B (3-bit, no training) next** |
+| 9 | Evaluate (voice, moral logic, memorization, safety) | Run 7: Qwen3-8B 3-bit no better. **Testing 4B + few-shot v3 (v1 + key rules) next** |
 | 10 | Publish (HF Hub; Gradio Space and/or GGUF for Ollama) | Pending |
 
 ---
@@ -779,3 +779,30 @@ makes its template add an empty think block so the reply is the tale itself
 (verified on the real template; ignored by templates without the switch). Same
 few-shot prompt v2 and name guard. Expected: about 4.3 GB in use while answering, roughly
 1–1.5 minutes per tale on the M1.
+
+### Evaluation run 7: Qwen3-8B 3-bit, few-shot prompt v2 (2026-12-02)
+
+Answers `eval/outputs_run7/`, report `eval/report_run7.md`. About 76 s per answer on the
+M1 (max 275 s); thinking mode switched off successfully (no think tags).
+
+Automatic: 37/38 tale openings, 3 invented names, 2 loops stopped by the guard, 3 cut
+off, 1 religious (X09 put God in as asked, against the rules). **Read in full: no
+better than 4B.** Plots go round in circles (the stingy son's cloaks and carts) or
+turn into horror ("walls made of skin and blood… a floor made of bones"); the Dave
+tale ran away into a list of several hundred words ("…and the onions and the garlic
+and the leeks…"), which the repetition guard did not catch; religious details slip
+in (a priest and a church, "a cross of thorns", "no soul"). 3-bit compression may
+contribute, but a 4-bit 8B does not fit an 8 GB Mac comfortably; this is the limit
+of bigger models locally.
+
+**Changes:**
+- **Runaway-list guard:** `looping()` now also stops a reply with 20 or more "and
+  the/a/an" in its last 120 words (calibrated: real and new tales never exceed 6;
+  the runaway had 40; 0 false alarms on 244 tales).
+- **Prompt styles kept side by side:** `fewshot1` (run 5), `fewshot2` (runs 6–7),
+  `fewshot3` = fewshot1's instructions and examples (N016, N029) plus only the two
+  rules that matter most (give no one a name; never end with a lesson or saying).
+  `fewshot` now means fewshot3. Files: `prompting/system_prompt_fewshot_v1/v2/v3.txt`.
+
+**Next (run 8):** 4B base model + fewshot3 + name guard. Aim: run 5's coherence
+with run 6's rule-keeping.

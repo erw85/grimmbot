@@ -440,6 +440,13 @@ To chat with it:
 python scripts/chat.py --checkpoint base --style fewshot
 ```
 
+**Few-shot version 3 test** (about an hour): the untrained 4B model with the
+first instructions plus two key rules:
+
+```bash
+caffeinate -i python scripts/evaluate.py --checkpoints base --style fewshot3 --label base-fewshot3
+```
+
 **Bigger-model test** (about 1½–2 hours; the first run also downloads the model,
 about 3.6 GB). A model twice the size, Qwen3 8B, with the same instructions, no
 training. Close other apps first; it needs most of the Mac's memory:

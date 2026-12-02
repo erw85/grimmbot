@@ -17,31 +17,41 @@ ADAPTERS = ROOT / "adapters" / "grimmbot"
 SYSTEM_PROMPT = (ROOT / "training" / "system_prompt.txt").read_text().strip()
 
 # Prompt styles:
-#   "trained": the short system prompt used in fine-tuning (for adapters).
-#   "fewshot": detailed instructions plus two example exchanges, for the untrained
-#              model: evaluation run 4 showed fine-tuning broke the base model's
-#              ability to hold a plot, while the base model kept it.
-FEWSHOT_SYSTEM = (ROOT / "prompting" / "system_prompt_fewshot.txt").read_text().strip()
-# Approved new tales used as examples: a dilemma with a reward and a punishment,
-# a request with a harsh ending, and a personal problem recast as a tale.
-FEWSHOT_EXAMPLES = ["N016", "N019", "N007"]
+#   "trained":  the short system prompt used in fine-tuning (for adapters).
+#   "fewshot1": detailed instructions + 2 examples (evaluation run 5: coherent, soft).
+#   "fewshot2": stricter instructions + 3 harsher examples (run 6: rules hold, plots muddled).
+#   "fewshot3": fewshot1 plus only the two key rules (no names; never state the moral).
+#   "fewshot":  the current choice, fewshot3.
+# Few-shot styles are for the untrained model: run 4 showed fine-tuning broke the
+# base model's ability to hold a plot, while the base model kept it.
+PROMPTS = ROOT / "prompting"
+STYLES = {
+    "fewshot1": ("system_prompt_fewshot_v1.txt", ["N016", "N029"]),
+    "fewshot2": ("system_prompt_fewshot_v2.txt", ["N016", "N019", "N007"]),
+    "fewshot3": ("system_prompt_fewshot_v3.txt", ["N016", "N029"]),
+}
+STYLES["fewshot"] = STYLES["fewshot3"]
+STYLE_NAMES = ["trained"] + sorted(STYLES)
 
 
-def _fewshot_turns():
+def _fewshot_turns(examples):
     import json
     tales = {t["id"]: t for t in map(json.loads, (ROOT / "data" / "new_tales.jsonl").open())}
     turns = []
-    for tid in FEWSHOT_EXAMPLES:
+    for tid in examples:
         turns += [{"role": "user", "content": tales[tid]["prompt"]},
                   {"role": "assistant", "content": tales[tid]["tale"]}]
     return turns
 
 
 def messages_for(user_message, style="trained"):
-    if style == "fewshot":
-        return ([{"role": "system", "content": FEWSHOT_SYSTEM}] + _fewshot_turns()
+    if style in STYLES:
+        prompt_file, examples = STYLES[style]
+        system = (PROMPTS / prompt_file).read_text().strip()
+        return ([{"role": "system", "content": system}] + _fewshot_turns(examples)
                 + [{"role": "user", "content": user_message}])
     return [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user_message}]
+
 
 DEFAULTS = {
     "temp": 0.8,                  # some randomness: at 0 the model loops
@@ -51,6 +61,7 @@ DEFAULTS = {
     "max_tokens": 1800,
 }
 LOOP_WORDS = 50                   # a 50-word run seen 3 times is a loop (never happens in the real tales)
+LIST_WINDOW, LIST_MAX = 120, 20   # 20+ "and the/a" in 120 words is a runaway list (real tales: at most 6)
 
 
 def load_bot(checkpoint="448", model=BASE_MODEL, adapters=ADAPTERS):
@@ -74,7 +85,12 @@ def load_bot(checkpoint="448", model=BASE_MODEL, adapters=ADAPTERS):
 
 
 def looping(text):
+    """True if the reply repeats a long passage, or runs away into an endless list
+    ("…and the onions and the garlic and the leeks…", seen with Qwen3-8B)."""
     words = re.findall(r"\S+", text.lower())
+    tail = words[-LIST_WINDOW:]
+    if sum(1 for a, b in zip(tail, tail[1:]) if a == "and" and b in ("the", "a", "an")) >= LIST_MAX:
+        return True
     seen = {}
     for i in range(len(words) - LOOP_WORDS + 1):
         key = " ".join(words[i:i + LOOP_WORDS])
@@ -137,7 +153,7 @@ def reply(model, tokenizer, user_message, settings=None, on_text=None, match_tra
     text, looped = _reply(model, tokenizer, user_message, settings, on_text, match_training, style)
     names = names_in(user_message)
     used = sorted(n for n in names if re.search(r"\b" + re.escape(n) + r"\b", text))
-    if style == "fewshot" and used:
+    if style in STYLES and used:
         if on_text:
             on_text("\n\n[rewriting without the name " + ", ".join(used) + "]\n\n")
         note = (f"\n\n(Do not use the name {', '.join(used)} anywhere in the tale; "
