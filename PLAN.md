@@ -950,3 +950,19 @@ the no-religion rule less reliably.
   in both the Mac app and the browser. It would have stopped this tale one copy sooner.
 - Re-checked: parity with Python on 286 messages and 220 loop texts (0 mismatches), the page
   tests, and the name guard.
+
+**Third live run (user: Full, Chrome, M1 Mac, 2026-12-02).** Capitals were back after
+sentences, but names ("lily") and speech after `said, “` stayed lowercase, and the model
+gave the girl a name despite the rule.
+- **The cause is not the prompt:** WebLLM's prompt, rebuilt from its own code, is
+  character-for-character the official Qwen3 chat format (`<think>\n\n</think>\n\n` included).
+- **The cause is not the model:** the same Qwen3-4B (llama.cpp, Q4_K_M) with the exact browser
+  prompt wrote 3/3 properly capitalised tales, one very like the user's (a girl, a little grey
+  man, the stars, named "Lila"). So the lowercase comes from running the 16-bit build
+  (q4f16) on the Mac's GPU in Chrome, most likely a loss of numerical precision.
+- **Test option:** adding `?f32` to the page address loads the 32-bit build (q4f32, about
+  4.3 GB of GPU memory for Full, 2.6 GB for Light). "Ready (…)" now shows which build loaded.
+  If it fixes the capitals, it becomes the default on Macs.
+- `fixCasing()` now also capitalises names the tale gives ("named lily" → Lily throughout)
+  and speech after a speech verb (`said, “thou` → `said, “Thou`), but not `said he, "and…`,
+  which continues a sentence. Still changes none of the 244 real and new tales.

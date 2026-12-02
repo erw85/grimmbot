@@ -143,13 +143,25 @@ export async function* withoutThinking(pieces) {
 }
 
 // Display repair for tales written in lowercase: capitalise the start of the tale, of each
-// paragraph and of each sentence, and "i" on its own. A tale that has its capitals is left
+// paragraph, of each sentence and of speech after 'said, "', names the tale gives
+// ("named lily"), and "i" on its own. A tale that has its capitals is left
 // exactly as it is (the old translation writes "Ah! thou…" mid-sentence). After '!"' or '?"'
 // the next word is left alone, because in these tales it is usually "said he".
+const NOT_NAMES = new Set(["the", "a", "an", "him", "her", "his", "them", "it", "out", "to", "for",
+  "upon", "on", "after", "back", "forth", "up", "down", "and", "in", "by", "so", "me", "us", "you",
+  "thee", "thou", "aloud", "again", "together", "from", "at", "with", "into", "over", "away"]);
+
 export function fixCasing(text) {
   if (!allLowercase(text)) return text;
   const up = (_, pre, ch) => pre + ch.toUpperCase();
+  // Names the tale gives ("a girl named lily") are capitalised wherever they appear.
+  for (const m of text.matchAll(/\b(?:named|called)\s+([a-z][a-z'-]{1,})/g)) {
+    if (NOT_NAMES.has(m[1])) continue;
+    const name = m[1][0].toUpperCase() + m[1].slice(1);
+    text = text.replace(new RegExp("\\b" + m[1] + "\\b", "g"), name);
+  }
   return text
+    .replace(/(\b(?:said|says|saying|cried|crying|answered|asked|replied|called|shouted|whispered|whispering|spoke|sang|singing|thought)[,:]\s*["“])([a-z])/g, up)  // said, "Thou art…
     .replace(/^(\s*["'“‘(]*)([a-z])/, up)                         // start of the tale
     .replace(/(\n\s*["'“‘(]*)([a-z])/g, up)                       // start of a paragraph
     .replace(/((?<!\.)[.!?]\s+["'“‘(]*)([a-z])/g, up)               // after . ! ? (not "...")

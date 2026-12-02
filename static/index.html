@@ -115,6 +115,9 @@ const EXAMPLES = [
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const testMode = params.has("test");   // fake model, for automated tests
+// ?f32: use the higher-precision build even when the GPU offers 16-bit numbers (needs more
+// memory). For computers where the 16-bit build writes tales without capital letters.
+const forceF32 = params.has("f32");
 // Where WebLLM's code comes from. Overridable only when the page is opened on this same
 // computer (for testing offline); a public override would let a link load anyone's code.
 const local = ["localhost", "127.0.0.1"].includes(location.hostname);
@@ -158,7 +161,7 @@ $("loadBtn").onclick = async () => {
   const gpu = await webgpuInfo();
   if (!gpu) { $("nogpu").hidden = false; return; }
   const size = document.querySelector('input[name="size"]:checked').value;
-  const modelId = MODELS[size][gpu.f16 ? "f16" : "f32"];
+  const modelId = MODELS[size][gpu.f16 && !forceF32 ? "f16" : "f32"];
   $("loadBtn").disabled = true;
   $("progressBox").hidden = false;
   $("progressText").textContent = "Starting…";
@@ -188,7 +191,7 @@ $("loadBtn").onclick = async () => {
       }
       yield* withoutThinking(pieces());           // hide the empty <think></think> block
     };
-    $("progressText").textContent = "Ready.";
+    $("progressText").textContent = "Ready (" + modelId + ").";
     setReady();
   } catch (err) {
     $("loadBtn").disabled = false;
