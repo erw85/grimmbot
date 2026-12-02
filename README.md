@@ -8,7 +8,8 @@ Margaret Hunt (1884), from `grimm10ap.epub`.
 **https://erw85.github.io/grimmbot/** (GitHub Pages; the model runs in each visitor's
 browser). **Share it** with that address, or with a temporary share link from the Mac.
 Step-by-step instructions: [TRAINING.md](TRAINING.md), sections 12 and 13. (It was first
-shared as a Hugging Face Space; PLAN.md records that attempt and why it was replaced.)
+shared as a Hugging Face Space; we decided GitHub Pages was the better option, and PLAN.md
+records why.)
 
 **How it ended up working:** the original Qwen3-4B-Instruct-2507 model, *not*
 fine-tuned, with detailed storytelling instructions and two example tales, plus a crisis

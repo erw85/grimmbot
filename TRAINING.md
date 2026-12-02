@@ -537,9 +537,9 @@ Before GitHub Pages, GrimmBot was shared from a Hugging Face Space. A Space runn
 Python app needs a paid PRO subscription (the upload was refused with "402 Payment
 Required"), so we used a free **static Space** with this same browser version instead. It
 worked, and the first live tests there found the bugs fixed since (the empty "think" tags,
-lowercase tales, a loop the guard caught too late). GitHub Pages replaced it because updates
-need no Terminal steps and no second account; the Hugging Face account has since been
-deleted. The full story is in PLAN.md; the upload script, `scripts/publish_space.py`, is
+lowercase tales, a loop the guard caught too late). We then decided GitHub Pages was the better
+option: the code and the website live in one place, updates need no Terminal steps, and
+there is no second account to keep. The Hugging Face account has since been deleted. The full story is in PLAN.md; the upload script, `scripts/publish_space.py`, is
 in the project's history (commit `eb6f0db`).
 
 ### Another way to share: a link from your Mac

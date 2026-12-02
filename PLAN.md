@@ -995,8 +995,10 @@ about 4.3 GB of GPU memory for Full instead of 3.4 GB, 2.6 GB for Light); `?f16`
 Mac app's Qwen3-4B-Instruct-2507. Experiment running: repetition settings as WebLLM applies
 them, with the same model in llama.cpp.
 
-**Hugging Face retired (2026-12-02).** The user deleted their Hugging Face account. GitHub
-Pages is now the only public home of the browser version. Kept as a record: everything
+**Hugging Face retired (2026-12-02).** After trying both, the user decided GitHub Pages was
+the better option (one place for code and site, updates without Terminal steps, no second
+account) and deleted their Hugging Face account. GitHub Pages is now the only public home
+of the browser version. Kept as a record: everything
 above about the Gradio Space (402 Payment Required: needs PRO) and the static Space
 (`webreck/grimmbot`, where the think-tag, lowercase and loop bugs were found). Removed from
 the project: `scripts/publish_space.py` and the two Space cards (`space/README.md`,
