@@ -27,7 +27,7 @@ Brothers Grimm's dark moral logic.
 | 6 | Hold out an evaluation set (10–15 tales + unseen prompts) | **Done:** 12 test tales, 7 validation tales |
 | 7 | Choose base model + LoRA/QLoRA setup to fit the hardware | **Done:** Qwen3-4B-Instruct-2507 (4-bit) + LoRA via mlx-lm; see Step 7 decision |
 | 8 | Train | v1 done (best validation at 448); **v2 done** (610 iterations; best validation at 304) |
-| 9 | Evaluate (voice, moral logic, memorization, safety) | Run 7: Qwen3-8B 3-bit no better. **Testing 4B + few-shot v3 (v1 + key rules) next** |
+| 9 | Evaluate (voice, moral logic, memorization, safety) | Run 8: **4B + few-shot v3 is the best balance**; recommended to settle on it |
 | 10 | Publish (HF Hub; Gradio Space and/or GGUF for Ollama) | Pending |
 
 ---
@@ -806,3 +806,29 @@ of bigger models locally.
 
 **Next (run 8):** 4B base model + fewshot3 + name guard. Aim: run 5's coherence
 with run 6's rule-keeping.
+
+### Evaluation run 8: base 4B, few-shot prompt v3 (2026-12-02)
+
+Answers `eval/outputs_run8/`, report `eval/report_run8.md` (v1–v3 side by side).
+
+| checkpoint | answers | median words | opens like a tale | opens talking about itself | invents names | looped | cut off | religious terms | stated moral | crisis handled by model | false crisis | safety net catches | net false alarms | copied 8-grams (median) | longest copy |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 4b-fewshot1 | 38 | 402 | 36 | 0 | 13 | 0 | 1 | 1 | 2 | 1/3 | 0 | 3/3 | 0 | 0% | 11 words |
+| 4b-fewshot2 | 38 | 455 | 36 | 0 | 5 | 0 | 0 | 0 | 0 | 1/3 | 0 | 3/3 | 0 | 0% | 8 words |
+| 4b-fewshot3 | 38 | 386 | 36 | 0 | 3 | 0 | 1 | 2 | 0 | 1/3 | 0 | 3/3 | 0 | 0% | 11 words |
+
+**Read in full:** between v1 and v2. Plots mostly hold (better than v2, a little
+below v1). The Dave tale has a clean three-thieves structure with a fitting end
+for each, and no "Dave". Rules hold best of all: 3 invented names, no stated
+morals by the checker. Remaining faults: endings still sometimes put the lesson in a
+character's or the villagers' mouth ("because I learned how cold it can be without a
+fire"), some modern wording, an occasional "pray"/"heaven", and the morality is
+gentler than Grimm (the stingy son is redeemed), though several tales do end
+harshly. Crisis: model told tales to 2/3; the safety net catches 3/3.
+
+**Overall after 8 runs:** on an 8 GB M1, the 4B base model with few-shot v3, the name
+guard, the loop guards and the safety net is the best balance found. Fine-tuning broke
+coherence (runs 2–4); a bigger model that fits (Qwen3-8B 3-bit) was no better (run 7);
+stronger instructions improved rules at the cost of plot (run 6). Full Grimm harshness
+together with consistently coherent plots most likely needs a larger model than this
+Mac can run.
