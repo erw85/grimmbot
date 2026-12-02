@@ -26,7 +26,7 @@ Brothers Grimm's dark moral logic.
 | 5 | Augment with newly written Grimm-style tales (reviewed) | 10 written and **approved**; more to come |
 | 6 | Hold out an evaluation set (10–15 tales + unseen prompts) | **Done:** 12 test tales, 7 validation tales |
 | 7 | Choose base model + LoRA/QLoRA setup to fit the hardware | **Done:** Qwen3-4B-Instruct-2507 (4-bit) + LoRA via mlx-lm; see Step 7 decision |
-| 8 | Train | v1 done (896 iterations; best validation at 448). **v2 data ready; v2 training next** |
+| 8 | Train | v1 done (best validation at 448); **v2 done** (610 iterations; best validation at 304) |
 | 9 | Evaluate (voice, moral logic, memorization, safety) | Run 2 done: voice learned, stories incoherent; **not ready to publish**; v2 (option A) in progress |
 | 10 | Publish (HF Hub; Gradio Space and/or GGUF for Ollama) | Pending |
 
@@ -630,3 +630,21 @@ about 286k training tokens per pass. Config: 610 iterations (2 passes), 152 opti
 updates, validation and checkpoint every 76 iterations, saved to
 `adapters/grimmbot-v2`. Expected time on the M1: about 3–3.5 hours.
 Mac instructions: TRAINING.md section 11.
+
+### v2 training results (M1, 2026-12-02)
+
+| iteration | 1 | 76 | 152 | 228 | **304** | 380 | 456 | 532 | 608 |
+|---|---|---|---|---|---|---|---|---|---|
+| validation loss | 2.662 | 2.180 | 2.133 | 2.109 | **2.103** | 2.111 | 2.119 | 2.121 | 2.118 |
+
+- Same pattern as v1: best at the end of the first pass (304 ≈ 305 examples), then flat
+  and slightly up while training loss falls to about 1.7–2.0 (memorising begins).
+- Best v2 validation loss (2.103) is a little higher than v1's (2.075) on the same 14
+  validation examples. Expected: validation measures prediction of Hunt's exact
+  text, and v2 trained on less of it (the long tales' middle pieces were removed) and
+  on more newly written tales. It does not measure what v2 is for: complete tales
+  whose endings answer the question.
+- Speed 41–59 tokens/s; about 459k tokens processed.
+- **Evaluation run 3:** checkpoints 304 (best validation) and 608 (end of training),
+  with the same 38 prompts, settings, reply-format fix and safety net as run 2, compared
+  against run 2 (v1 448/896).

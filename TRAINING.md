@@ -386,14 +386,43 @@ git pull
 caffeinate -i mlx_lm.lora -c training/lora_config.yaml
 ```
 
-When it finishes, **send me all the lines with `val` in them**, as before. I'll use
-them to pick the two best saves to test, and send you the test command.
+When it finishes, **send me all the lines with `val` in them**, as before.
 
-To chat with version 2 afterwards (replace `NNN` with the step number I give you):
+**Test version 2** (about an hour). This asks the saves from steps 304 and 608 the
+same 38 test questions as before:
 
 ```bash
-python scripts/chat.py --adapters adapters/grimmbot-v2 --checkpoint NNN
+cd ~/grimmbot
 ```
+```bash
+source .venv/bin/activate
+```
+```bash
+git pull
+```
+```bash
+caffeinate -i python scripts/evaluate.py --adapters adapters/grimmbot-v2 --checkpoints 304 608
+```
+
+Then send the answers as in section 10:
+
+```bash
+git add eval/outputs
+```
+```bash
+git commit -m "Add evaluation answers, version 2"
+```
+```bash
+git push
+```
+
+To chat with version 2:
+
+```bash
+python scripts/chat.py --adapters adapters/grimmbot-v2 --checkpoint 304
+```
+
+(or `--checkpoint 608` for the final save).
 
 ## Next time
 
