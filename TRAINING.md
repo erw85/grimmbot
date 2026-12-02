@@ -431,7 +431,7 @@ longer): the untrained model with detailed instructions and two example tales,
 no fine-tuning:
 
 ```bash
-caffeinate -i python scripts/evaluate.py --checkpoints base --style fewshot --label base-fewshot
+caffeinate -i python scripts/evaluate.py --checkpoints base --style fewshot --label base-fewshot2
 ```
 
 To chat with it:

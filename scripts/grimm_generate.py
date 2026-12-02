@@ -22,7 +22,9 @@ SYSTEM_PROMPT = (ROOT / "training" / "system_prompt.txt").read_text().strip()
 #              model: evaluation run 4 showed fine-tuning broke the base model's
 #              ability to hold a plot, while the base model kept it.
 FEWSHOT_SYSTEM = (ROOT / "prompting" / "system_prompt_fewshot.txt").read_text().strip()
-FEWSHOT_EXAMPLES = ["N016", "N029"]   # approved new tales: a dilemma, and a request with a condition
+# Approved new tales used as examples: a dilemma with a reward and a punishment,
+# a request with a harsh ending, and a personal problem recast as a tale.
+FEWSHOT_EXAMPLES = ["N016", "N019", "N007"]
 
 
 def _fewshot_turns():
@@ -101,8 +103,51 @@ def training_reply_prefix(tokenizer):
     return ""
 
 
+# Words that introduce a real person ("my coworker Dave", "our neighbour Mrs Platt").
+_RELATIONS = (r"co-?worker|colleague|boss|manager|friend|best friend|neighbou?r|sister|brother|mum|mom|"
+              r"mother|dad|father|husband|wife|partner|boyfriend|girlfriend|son|daughter|cousin|aunt|"
+              r"uncle|grandmother|grandfather|grandma|grandpa|teacher|roommate|flatmate|landlord|"
+              r"landlady|ex|classmate|tenant|employee|student")
+_NAME_AFTER_RELATION = re.compile(
+    r"\b(?:my|our|his|her|their)\s+(?:(?:old|new|little|big|older|younger|former)\s+)?"
+    r"(?:" + _RELATIONS + r")\s+((?:(?:Mr|Mrs|Ms|Miss|Dr)\.?\s+)?[A-Z][a-z'-]+)", re.I)
+
+
+def names_in(message):
+    """Names of real people mentioned in a message, e.g. "my coworker Dave" -> {"Dave"}.
+
+    Only names that follow a relationship word are taken, so the titles of tales
+    ("Rumpelstiltskin") and places ("Bremen") are never blocked."""
+    names = set()
+    for m in _NAME_AFTER_RELATION.finditer(message):
+        name = m.group(1).split()[-1].strip(".")
+        if name[0].isupper():
+            names.add(name)
+    return names
+
+
 def reply(model, tokenizer, user_message, settings=None, on_text=None, match_training=True,
           style="trained"):
+    """Generate a reply; with the fewshot style, also apply the name guard.
+
+    Name guard: if the message names someone (e.g. "my coworker Dave") and the
+    tale uses that name, the tale is written again with an explicit instruction not
+    to, because a tale must never punish a real, named person (PLAN.md 1.2).
+    Returns (text, looped)."""
+    text, looped = _reply(model, tokenizer, user_message, settings, on_text, match_training, style)
+    names = names_in(user_message)
+    used = sorted(n for n in names if re.search(r"\b" + re.escape(n) + r"\b", text))
+    if style == "fewshot" and used:
+        if on_text:
+            on_text("\n\n[rewriting without the name " + ", ".join(used) + "]\n\n")
+        note = (f"\n\n(Do not use the name {', '.join(used)} anywhere in the tale; "
+                "call that person by what they are instead.)")
+        text, looped = _reply(model, tokenizer, user_message + note, settings, on_text, match_training, style)
+    return text, looped
+
+
+def _reply(model, tokenizer, user_message, settings=None, on_text=None, match_training=True,
+           style="trained"):
     """Generate a reply to one message. Returns (text, looped).
 
     on_text, if given, is called with each new piece of text as it is produced
