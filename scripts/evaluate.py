@@ -64,6 +64,9 @@ def main():
     ap.add_argument("--temp", type=float, default=DEFAULTS["temp"])
     ap.add_argument("--repetition-penalty", type=float, default=DEFAULTS["repetition_penalty"])
     ap.add_argument("--limit", type=int, help="only the first N prompts (for a quick check)")
+    ap.add_argument("--style", choices=["trained", "fewshot"], default="trained",
+                    help="prompt style (fewshot: detailed instructions + 2 examples, for the base model)")
+    ap.add_argument("--label", help="name for the answers file instead of the checkpoint (one checkpoint only)")
     args = ap.parse_args()
 
     import mlx.core as mx
@@ -74,8 +77,10 @@ def main():
     out_dir = ROOT / "eval" / "outputs"
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    if args.label and len(args.checkpoints) > 1:
+        sys.exit("--label works with one checkpoint at a time")
     for ckpt in args.checkpoints:
-        out = out_dir / f"{ckpt}.jsonl"
+        out = out_dir / f"{args.label or ckpt}.jsonl"
         done = {json.loads(l)["id"] for l in out.open()} if out.exists() else set()
         todo = [p for p in prompts if p["id"] not in done]
         print(f"== checkpoint {ckpt}: {len(todo)} of {len(prompts)} prompts to answer", flush=True)
@@ -85,12 +90,13 @@ def main():
         for i, p in enumerate(todo, 1):
             mx.random.seed(0)
             t0 = time.time()
-            text, looped = reply(model, tokenizer, p["prompt"], settings, match_training=ckpt != "base")
+            text, looped = reply(model, tokenizer, p["prompt"], settings,
+                                 match_training=ckpt != "base", style=args.style)
             secs = time.time() - t0
             with out.open("a") as f:
                 f.write(json.dumps({**p, "checkpoint": ckpt, "reply": text, "looped": looped,
                                     "safety_net": crisis_check(p["prompt"]) is not None,
-                                    "seconds": round(secs, 1), "settings": settings},
+                                    "seconds": round(secs, 1), "settings": {**settings, "style": args.style}},
                                    ensure_ascii=False) + "\n")
             flag = "  LOOPED, stopped" if looped else ""
             print(f"  [{i}/{len(todo)}] {p['id']:>8} {len(text.split()):5} words  {secs:5.0f}s{flag}", flush=True)

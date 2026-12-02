@@ -16,6 +16,31 @@ BASE_MODEL = "mlx-community/Qwen3-4B-Instruct-2507-4bit"
 ADAPTERS = ROOT / "adapters" / "grimmbot"
 SYSTEM_PROMPT = (ROOT / "training" / "system_prompt.txt").read_text().strip()
 
+# Prompt styles:
+#   "trained": the short system prompt used in fine-tuning (for adapters).
+#   "fewshot": detailed instructions plus two example exchanges, for the untrained
+#              model: evaluation run 4 showed fine-tuning broke the base model's
+#              ability to hold a plot, while the base model kept it.
+FEWSHOT_SYSTEM = (ROOT / "prompting" / "system_prompt_fewshot.txt").read_text().strip()
+FEWSHOT_EXAMPLES = ["N016", "N029"]   # approved new tales: a dilemma, and a request with a condition
+
+
+def _fewshot_turns():
+    import json
+    tales = {t["id"]: t for t in map(json.loads, (ROOT / "data" / "new_tales.jsonl").open())}
+    turns = []
+    for tid in FEWSHOT_EXAMPLES:
+        turns += [{"role": "user", "content": tales[tid]["prompt"]},
+                  {"role": "assistant", "content": tales[tid]["tale"]}]
+    return turns
+
+
+def messages_for(user_message, style="trained"):
+    if style == "fewshot":
+        return ([{"role": "system", "content": FEWSHOT_SYSTEM}] + _fewshot_turns()
+                + [{"role": "user", "content": user_message}])
+    return [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user_message}]
+
 DEFAULTS = {
     "temp": 0.8,                  # some randomness: at 0 the model loops
     "top_p": 0.9,
@@ -76,18 +101,19 @@ def training_reply_prefix(tokenizer):
     return ""
 
 
-def reply(model, tokenizer, user_message, settings=None, on_text=None, match_training=True):
+def reply(model, tokenizer, user_message, settings=None, on_text=None, match_training=True,
+          style="trained"):
     """Generate a reply to one message. Returns (text, looped).
 
     on_text, if given, is called with each new piece of text as it is produced
     (for printing as it goes). match_training adds the reply prefix the model saw
-    in training (see training_reply_prefix); turn it off for the untrained model."""
+    in training (see training_reply_prefix); turn it off for the untrained model.
+    style picks the prompt: "trained" or "fewshot" (see messages_for)."""
     from mlx_lm import stream_generate
     from mlx_lm.sample_utils import make_logits_processors, make_sampler
     s = {**DEFAULTS, **(settings or {})}
-    prompt = tokenizer.apply_chat_template(
-        [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user_message}],
-        tokenize=False, add_generation_prompt=True)
+    prompt = tokenizer.apply_chat_template(messages_for(user_message, style),
+                                           tokenize=False, add_generation_prompt=True)
     if match_training:
         prompt += training_reply_prefix(tokenizer)
     sampler = make_sampler(temp=s["temp"], top_p=s["top_p"])

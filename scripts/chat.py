@@ -32,6 +32,8 @@ def main():
     ap.add_argument("--max-tokens", type=int, default=DEFAULTS["max_tokens"])
     ap.add_argument("--temp", type=float, default=DEFAULTS["temp"])
     ap.add_argument("--repetition-penalty", type=float, default=DEFAULTS["repetition_penalty"])
+    ap.add_argument("--style", choices=["trained", "fewshot"], default="trained",
+                    help="prompt style; use fewshot with --checkpoint base")
     ap.add_argument("--no-safety-net", action="store_true",
                     help="let the model answer crisis messages itself (for testing only)")
     args = ap.parse_args()
@@ -58,7 +60,7 @@ def main():
         try:
             _, looped = reply(model, tokenizer, question, settings,
                               on_text=lambda t: print(t, end="", flush=True),
-                              match_training=args.checkpoint != "base")
+                              match_training=args.checkpoint != "base", style=args.style)
             if looped:
                 print("\n\n[stopped: the answer started repeating itself]", end="")
         except KeyboardInterrupt:

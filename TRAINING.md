@@ -426,6 +426,20 @@ caffeinate -i python scripts/evaluate.py --adapters adapters/grimmbot-v2 --check
 Send the answers the same way (`git add eval/outputs`, `git commit -m "..."`,
 `git push`).
 
+**Few-shot test** (about an hour, maybe a bit more because the instructions are
+longer): the untrained model with detailed instructions and two example tales,
+no fine-tuning:
+
+```bash
+caffeinate -i python scripts/evaluate.py --checkpoints base --style fewshot --label base-fewshot
+```
+
+To chat with it:
+
+```bash
+python scripts/chat.py --checkpoint base --style fewshot
+```
+
 To chat with version 2:
 
 ```bash

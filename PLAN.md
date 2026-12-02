@@ -27,7 +27,7 @@ Brothers Grimm's dark moral logic.
 | 6 | Hold out an evaluation set (10–15 tales + unseen prompts) | **Done:** 12 test tales, 7 validation tales |
 | 7 | Choose base model + LoRA/QLoRA setup to fit the hardware | **Done:** Qwen3-4B-Instruct-2507 (4-bit) + LoRA via mlx-lm; see Step 7 decision |
 | 8 | Train | v1 done (best validation at 448); **v2 done** (610 iterations; best validation at 304) |
-| 9 | Evaluate (voice, moral logic, memorization, safety) | Run 3 (v2): small gains, stories still incoherent; **not ready to publish**; diagnosing base model next |
+| 9 | Evaluate (voice, moral logic, memorization, safety) | Run 4 diagnostic: **fine-tuning breaks coherence; base model keeps it**. Testing the base model with a few-shot prompt next |
 | 10 | Publish (HF Hub; Gradio Space and/or GGUF for Ollama) | Pending |
 
 ---
@@ -678,3 +678,39 @@ cannot do this task well (then: option B, a bigger model). **Diagnostic (run 4):
 evaluate the untrained base model (`--checkpoints base`, with the same system
 prompt) and the lightly trained v2 checkpoint 152 on the same 38 prompts. If base
 writes coherent tales, explanation (1); if not, (2).
+
+### Evaluation run 4: diagnostic (2026-12-02)
+
+Answers `eval/outputs_run4/`, report `eval/report_run4.md`. The untrained base model
+and v2 checkpoint 152 (38 optimizer updates), both with the short training-time
+system prompt.
+
+| | tale openings | self-talk openers | cut off | median words |
+|---|---|---|---|---|
+| base | 10/38 | 1 | 12 | 669 |
+| v2-152 | 29/38 | 0 | 0 | 357 |
+
+**Read in full:** the **base model holds a plot**: clear characters, set-up, threes,
+and an ending that follows from what came before and answers the question (the
+stingy son's roof falls in on him). Its faults are style, not story: a generic
+modern fairy-tale voice ("Once upon a time, in the village of Tverstowe…", invented
+names like Thaddeus and Elara), markdown emphasis, long (12 answers ran out of
+tokens), and it explains its moral. **Checkpoint 152 has already lost the plot**:
+right form and voice, but the stories wander and break off, one invents a
+"Christian priest", and the borrowed-money tale is gibberish.
+
+**Conclusion: the fine-tuning, not the model size, is what breaks coherence.**
+Even light LoRA training on this small, unusual corpus (1884 English) makes the
+4B model imitate surface style at the expense of storytelling.
+
+**Next: prompting instead of fine-tuning.** The base model with detailed
+instructions and two example exchanges (`--style fewshot`;
+`prompting/system_prompt_fewshot.txt`, examples N016 and N029, about 1,500 prompt tokens):
+length 250–550 words, plain text, an old opening formula, stock characters
+instead of names, threes with a different third, "thou" in dialogue, the ending
+carries the moral and it is never stated, no religious figures, gentle when
+asked, no tales against real groups, crisis handled plainly (the safety net
+still comes first). Evaluation run 5 tests it on the same 38 prompts. If the
+voice is close enough, GrimmBot needs no fine-tuning at all; if not, a much
+gentler fine-tune (lower LoRA scale and learning rate, fewer layers) on top of it
+is the next thing to try.
