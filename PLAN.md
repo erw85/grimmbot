@@ -1007,3 +1007,21 @@ sharing section now covers GitHub Pages and the Mac share link, with a short "Wh
 first" note. The Mac app no longer has Space-specific code; on a computer without an Apple
 chip it still runs with llama.cpp (`space/requirements.txt`, which now includes Gradio).
 Models still download from public Hugging Face repositories, which needs no account.
+
+**Repetition test for the browser model (2026-12-02).** Same model as the website
+(Qwen3-4B, here in llama.cpp), the website's exact prompt, temperature 0.8, top_p 0.9, the
+loop guard on, 8 questions (greedy miller, breaking a promise, jealous neighbour, mocking
+the poor, liars, getting rich quickly, two sisters, a stranger's gift), the same random seed
+per question. Penalties applied as WebLLM applies them (to the reply's own words, no window):
+
+| Setting | Stopped by loop guard | Avg words | Distinct word pairs | Capitals |
+|---|---|---|---|---|
+| none (website until now) | 3 / 8 | 337 | 0.56 | normal |
+| presence penalty 0.5 | 1 / 8 | 399 | 0.58 | normal |
+| repetition penalty 1.05 | 0 / 8 | 351 | 0.68 | normal |
+
+The website now uses repetition penalty 1.05. It does not fix the model's weaker
+storytelling: tales still lean on repeated scenes (the same speech three or four times),
+lose track of who is who ("a woman named the stepmother"), and drift from the moral logic.
+That is the gap between Qwen3-4B and the Mac's Qwen3-4B-Instruct-2507. A small sample: 8
+tales per setting.
