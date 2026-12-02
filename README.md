@@ -1,11 +1,17 @@
 # GrimmBot
 
-A small language model fine-tuned to answer in the form of a fairy tale, carrying
-the Brothers Grimm's dark moral logic. Source text: *Household Tales*, translated
-by Margaret Hunt (1884), from `grimm10ap.epub`.
+Ask GrimmBot anything and it answers with a tale in the manner of the Brothers Grimm,
+carrying their dark moral logic. Source text: *Household Tales*, translated by
+Margaret Hunt (1884), from `grimm10ap.epub`.
 
-The plan, decisions and progress are in [PLAN.md](PLAN.md).
-To train the model on a Mac, follow [TRAINING.md](TRAINING.md).
+**Use it:** `python space/app.py` on an Apple Silicon Mac, or share it as a Hugging Face
+Space. Step-by-step instructions: [TRAINING.md](TRAINING.md), sections 12 and 13.
+
+**How it ended up working:** the original Qwen3-4B-Instruct-2507 model, *not*
+fine-tuned, with detailed storytelling instructions and two example tales, plus a crisis
+safety net, a name guard and loop guards (`space/`). Fine-tuning on the tales was tried
+twice and taught the voice but broke the storytelling; the full story, with eight
+evaluation runs, is in [PLAN.md](PLAN.md).
 
 ## Layout
 
@@ -17,6 +23,11 @@ To train the model on a Mac, follow [TRAINING.md](TRAINING.md).
 | `scripts/tag_tales.py` | Optional: tags tales with the Claude API (paid). The project's tags in `data/tale_tags.json` were written by Claude in a working session instead (`scripts/save_tags.py`) |
 | `scripts/save_tags.py` | Validates hand-written tags and saves them to `data/tale_tags.json` |
 | `scripts/llm.py` | Shared Claude API helper (optional paid route) |
+| `space/` | **The app**: `app.py` (web page; MLX on a Mac, llama.cpp on Hugging Face), `grimm_core.py` (behaviour and guards), `grimm_safety.py` (crisis safety net), `system_prompt.txt`, `examples.json` |
+| `scripts/publish_space.py` | Uploads `space/` to a Hugging Face Space |
+| `scripts/evaluate.py`, `scripts/analyze_eval.py`, `eval/` | Evaluation: answers to 38 test prompts per version, automatic checks, reports for runs 1–8 |
+| `scripts/build_new_tales.py`, `data/new_tales/` | The 50 newly written tales and 12 crisis replies, with checks |
+| `scripts/build_dataset.py`, `training/` | Fine-tuning data and config (versions 1 and 2) |
 | `data/exclusions.json` | Tales left out of training, with reasons |
 | `data/ocr_corrections.json` | Hand-made OCR fixes |
 | `data/ocr_report.md` | Generated cleaning report |

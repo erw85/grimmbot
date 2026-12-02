@@ -1,4 +1,4 @@
-# Training GrimmBot on your Mac
+# Training and running GrimmBot on your Mac
 
 This guide trains GrimmBot on a MacBook with an M1 chip and 8 GB of memory. It
 uses Apple's free MLX tools; nothing here costs money. Do the steps in order and
@@ -468,6 +468,83 @@ python scripts/chat.py --adapters adapters/grimmbot-v2 --checkpoint 304
 ```
 
 (or `--checkpoint 608` for the final save).
+
+## 12. Use GrimmBot on your Mac
+
+GrimmBot now runs as a small web page on your Mac, using the original Qwen model
+with storytelling instructions (no fine-tuning; see PLAN.md for why), plus the crisis
+safety net, the name guard and the loop guards.
+
+Once, get the newest version and install the web-page tool:
+
+```bash
+cd ~/grimmbot
+```
+```bash
+source .venv/bin/activate
+```
+```bash
+git pull
+```
+```bash
+pip install gradio==6.32.0
+```
+
+Then, whenever you want to use it:
+
+```bash
+python space/app.py
+```
+
+After a few seconds it prints `GrimmBot: ready.` and opens a page in your web browser.
+Type a question and press **Tell me a tale**; the tale appears word by word. When you
+are done, go back to Terminal and press **Control + C** to stop it.
+
+## 13. Share GrimmBot on Hugging Face
+
+This puts GrimmBot on Hugging Face's free hosting ("a Space"), so classmates can use it
+from a link in their web browser. It costs nothing. On the free hardware each tale
+takes a few minutes, appearing word by word.
+
+**Before you share it publicly, check that the helpline numbers in
+`space/grimm_safety.py` are current** (I chose long-established ones, but numbers change).
+
+### One-time setup (about 10 minutes)
+
+1. **Create an account** at huggingface.co (click **Sign Up**), and confirm your email.
+2. **Create an access token:** click your profile picture (top right) → **Settings** →
+   **Access Tokens** → **Create new token**. Choose the **Write** type, name it
+   `grimmbot`, click **Create token**, and copy it (it starts with `hf_`). Treat it like
+   a password: don't paste it into chats or share it.
+3. **Log in from Terminal** (in the grimmbot folder, with `.venv` on):
+
+   ```bash
+   hf auth login
+   ```
+
+   Paste the token when asked (nothing appears as you paste; that's normal) and press
+   Return. If it asks *Add token as git credential?*, type `n` and press Return. It
+   should say you are logged in.
+
+### Upload (every time you want to update it)
+
+Replace `YOUR-USERNAME` with your Hugging Face username:
+
+```bash
+python scripts/publish_space.py --repo YOUR-USERNAME/grimmbot
+```
+
+It prints the address of your Space, for example
+`https://huggingface.co/spaces/YOUR-USERNAME/grimmbot`. Open it: the first time, Hugging
+Face spends **about 15–30 minutes** building it (the page shows *Building*, then
+*Starting*). When the GrimmBot page appears, it's ready. Send that address to your
+classmates.
+
+To keep it to yourself and people you invite, add `--private` to the upload command.
+
+**Good to know:** a free Space goes to sleep after two days with no visitors. The next
+visitor wakes it up, which takes a few minutes. While one person's tale is being
+written, others wait in a queue.
 
 ## Next time
 

@@ -1,0 +1,6 @@
+# Packages for the Hugging Face Space (Gradio itself comes from sdk_version in README.md).
+# Prebuilt llama.cpp wheels, if available; otherwise pip compiles it (adds ~10-20 minutes
+# to the first build).
+--extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+llama-cpp-python==0.3.37
+huggingface_hub==2.4.0

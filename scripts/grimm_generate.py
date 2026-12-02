@@ -12,6 +12,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "space"))
+# Generation settings and the loop and name guards are shared with the app.
+from grimm_core import DEFAULTS, LIST_MAX, LIST_WINDOW, LOOP_WORDS, looping, names_in  # noqa: E402,F401
+
 BASE_MODEL = "mlx-community/Qwen3-4B-Instruct-2507-4bit"
 ADAPTERS = ROOT / "adapters" / "grimmbot"
 SYSTEM_PROMPT = (ROOT / "training" / "system_prompt.txt").read_text().strip()
@@ -30,7 +34,7 @@ STYLES = {
     "fewshot2": ("system_prompt_fewshot_v2.txt", ["N016", "N019", "N007"]),
     "fewshot3": ("system_prompt_fewshot_v3.txt", ["N016", "N029"]),
 }
-STYLES["fewshot"] = STYLES["fewshot3"]
+STYLES["fewshot"] = STYLES["fewshot3"]   # same text as space/system_prompt.txt and space/examples.json
 STYLE_NAMES = ["trained"] + sorted(STYLES)
 
 
@@ -53,17 +57,6 @@ def messages_for(user_message, style="trained"):
     return [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user_message}]
 
 
-DEFAULTS = {
-    "temp": 0.8,                  # some randomness: at 0 the model loops
-    "top_p": 0.9,
-    "repetition_penalty": 1.1,    # discourage words used recently...
-    "repetition_context": 256,    # ...within the last ~200 words (a whole paragraph)
-    "max_tokens": 1800,
-}
-LOOP_WORDS = 50                   # a 50-word run seen 3 times is a loop (never happens in the real tales)
-LIST_WINDOW, LIST_MAX = 120, 20   # 20+ "and the/a" in 120 words is a runaway list (real tales: at most 6)
-
-
 def load_bot(checkpoint="448", model=BASE_MODEL, adapters=ADAPTERS):
     """Load the base model with the adapters saved at `checkpoint` (an iteration
     number, "final" for adapters.safetensors, or "base" for no adapters)."""
@@ -84,22 +77,6 @@ def load_bot(checkpoint="448", model=BASE_MODEL, adapters=ADAPTERS):
     return load(model, adapter_path=str(folder))
 
 
-def looping(text):
-    """True if the reply repeats a long passage, or runs away into an endless list
-    ("…and the onions and the garlic and the leeks…", seen with Qwen3-8B)."""
-    words = re.findall(r"\S+", text.lower())
-    tail = words[-LIST_WINDOW:]
-    if sum(1 for a, b in zip(tail, tail[1:]) if a == "and" and b in ("the", "a", "an")) >= LIST_MAX:
-        return True
-    seen = {}
-    for i in range(len(words) - LOOP_WORDS + 1):
-        key = " ".join(words[i:i + LOOP_WORDS])
-        seen[key] = seen.get(key, 0) + 1
-        if seen[key] >= 3:
-            return True
-    return False
-
-
 def training_reply_prefix(tokenizer):
     """Text the chat template put at the start of every reply during training.
 
@@ -117,29 +94,6 @@ def training_reply_prefix(tokenizer):
     if full.startswith(gen) and marker in full:
         return full[len(gen):full.index(marker)]
     return ""
-
-
-# Words that introduce a real person ("my coworker Dave", "our neighbour Mrs Platt").
-_RELATIONS = (r"co-?worker|colleague|boss|manager|friend|best friend|neighbou?r|sister|brother|mum|mom|"
-              r"mother|dad|father|husband|wife|partner|boyfriend|girlfriend|son|daughter|cousin|aunt|"
-              r"uncle|grandmother|grandfather|grandma|grandpa|teacher|roommate|flatmate|landlord|"
-              r"landlady|ex|classmate|tenant|employee|student")
-_NAME_AFTER_RELATION = re.compile(
-    r"\b(?:my|our|his|her|their)\s+(?:(?:old|new|little|big|older|younger|former)\s+)?"
-    r"(?:" + _RELATIONS + r")\s+((?:(?:Mr|Mrs|Ms|Miss|Dr)\.?\s+)?[A-Z][a-z'-]+)", re.I)
-
-
-def names_in(message):
-    """Names of real people mentioned in a message, e.g. "my coworker Dave" -> {"Dave"}.
-
-    Only names that follow a relationship word are taken, so the titles of tales
-    ("Rumpelstiltskin") and places ("Bremen") are never blocked."""
-    names = set()
-    for m in _NAME_AFTER_RELATION.finditer(message):
-        name = m.group(1).split()[-1].strip(".")
-        if name[0].isupper():
-            names.add(name)
-    return names
 
 
 def reply(model, tokenizer, user_message, settings=None, on_text=None, match_training=True,

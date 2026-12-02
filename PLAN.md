@@ -28,7 +28,7 @@ Brothers Grimm's dark moral logic.
 | 7 | Choose base model + LoRA/QLoRA setup to fit the hardware | **Done:** Qwen3-4B-Instruct-2507 (4-bit) + LoRA via mlx-lm; see Step 7 decision |
 | 8 | Train | v1 done (best validation at 448); **v2 done** (610 iterations; best validation at 304) |
 | 9 | Evaluate (voice, moral logic, memorization, safety) | Run 8: **4B + few-shot v3 is the best balance**; recommended to settle on it |
-| 10 | Publish (HF Hub; Gradio Space and/or GGUF for Ollama) | Pending |
+| 10 | Publish (HF Hub; Gradio Space and/or GGUF for Ollama) | **In progress:** app in `space/` (Mac + Hugging Face Space) |
 
 ---
 
@@ -832,3 +832,26 @@ coherence (runs 2–4); a bigger model that fits (Qwen3-8B 3-bit) was no better 
 stronger instructions improved rules at the cost of plot (run 6). Full Grimm harshness
 together with consistently coherent plots most likely needs a larger model than this
 Mac can run.
+
+---
+
+## Step 10: Publish (decided 2026-12-02: few-shot v3, Mac + Hugging Face Space)
+
+**Final configuration:** Qwen3-4B-Instruct-2507, not fine-tuned; system prompt v3 and
+examples N016 and N029 (`space/system_prompt.txt`, `space/examples.json`); sampling
+temperature 0.8, top-p 0.9, repetition penalty 1.1 over 256 tokens; crisis safety net,
+then generation with loop and runaway-list guards, then name guard
+(`space/grimm_core.py`).
+
+**One app, two engines** (`space/app.py`, Gradio 6.32.0):
+- Mac (Apple Silicon): MLX, `mlx-community/Qwen3-4B-Instruct-2507-4bit`.
+- Hugging Face Space (free CPU) or any other computer: llama.cpp (llama-cpp-python
+  0.3.37), `unsloth/Qwen3-4B-Instruct-2507-GGUF`, Q4_K_M (2.5 GB, Apache-2.0); the
+  repetition penalty window is set to 256 tokens there too (`last_n_tokens_size`).
+- The behaviour is in one shared file; the evaluation scripts import the same guards,
+  and their `fewshot` style is checked to give exactly the app's prompt.
+
+**Sharing:** `scripts/publish_space.py --repo USER/grimmbot` creates or updates a Gradio
+Space from `space/` (Space card in `space/README.md`: what it is, how it works, limits).
+Free CPU hardware: a tale takes a few minutes; the Space sleeps after two days unused.
+**Before sharing publicly, re-check the helpline numbers in `space/grimm_safety.py`.**

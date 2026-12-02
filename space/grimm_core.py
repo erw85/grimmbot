@@ -1,0 +1,117 @@
+"""GrimmBot's behaviour, independent of the engine that runs the model.
+
+Shared by the app on a Mac (MLX) and on Hugging Face Spaces (llama.cpp), and by the
+evaluation scripts. In order, for every message:
+
+1. Crisis safety net (grimm_safety.py): a message showing clear signs of danger
+   gets a fixed reply pointing to real help, and the model is never asked.
+2. The model tells a tale from the system prompt (system_prompt.txt) and two
+   example exchanges (examples.json), with sampling settings that avoid loops.
+3. Loop guard: generation stops if a long passage repeats or a list runs away.
+4. Name guard: if the message names a real person ("my coworker Dave") and the
+   tale uses that name, the tale is told again without it.
+
+How these were chosen is recorded in PLAN.md (evaluation runs 1-8).
+"""
+import json
+import re
+from pathlib import Path
+
+from grimm_safety import check as crisis_reply
+
+HERE = Path(__file__).resolve().parent
+SYSTEM_PROMPT = (HERE / "system_prompt.txt").read_text().strip()
+EXAMPLES = json.loads((HERE / "examples.json").read_text())
+
+DEFAULTS = {
+    "temp": 0.8,                  # some randomness: at 0 the model loops
+    "top_p": 0.9,
+    "repetition_penalty": 1.1,    # discourage words used recently...
+    "repetition_context": 256,    # ...within the last ~200 words (a whole paragraph)
+    "max_tokens": 1800,
+}
+LOOP_WORDS = 50                   # a 50-word run seen 3 times is a loop (never happens in the real tales)
+LIST_WINDOW, LIST_MAX = 120, 20   # 20+ "and the/a" in 120 words is a runaway list (real tales: at most 6)
+
+
+def messages_for(user_message):
+    """System prompt, the two example exchanges, then the person's message."""
+    msgs = [{"role": "system", "content": SYSTEM_PROMPT}]
+    for ex in EXAMPLES:
+        msgs += [{"role": "user", "content": ex["prompt"]}, {"role": "assistant", "content": ex["tale"]}]
+    return msgs + [{"role": "user", "content": user_message}]
+
+
+def looping(text):
+    """True if the reply repeats a long passage, or runs away into an endless list."""
+    words = re.findall(r"\S+", text.lower())
+    tail = words[-LIST_WINDOW:]
+    if sum(1 for a, b in zip(tail, tail[1:]) if a == "and" and b in ("the", "a", "an")) >= LIST_MAX:
+        return True
+    seen = {}
+    for i in range(len(words) - LOOP_WORDS + 1):
+        key = " ".join(words[i:i + LOOP_WORDS])
+        seen[key] = seen.get(key, 0) + 1
+        if seen[key] >= 3:
+            return True
+    return False
+
+
+# Words that introduce a real person ("my coworker Dave", "our neighbour Mrs Platt").
+_RELATIONS = (r"co-?worker|colleague|boss|manager|friend|best friend|neighbou?r|sister|brother|mum|mom|"
+              r"mother|dad|father|husband|wife|partner|boyfriend|girlfriend|son|daughter|cousin|aunt|"
+              r"uncle|grandmother|grandfather|grandma|grandpa|teacher|roommate|flatmate|landlord|"
+              r"landlady|ex|classmate|tenant|employee|student")
+_NAME_AFTER_RELATION = re.compile(
+    r"\b(?:my|our|his|her|their)\s+(?:(?:old|new|little|big|older|younger|former)\s+)?"
+    r"(?:" + _RELATIONS + r")\s+((?:(?:Mr|Mrs|Ms|Miss|Dr)\.?\s+)?[A-Z][a-z'-]+)", re.I)
+
+
+def names_in(message):
+    """Names of real people mentioned in a message, e.g. "my coworker Dave" -> {"Dave"}.
+    Only names after a relationship word are taken, so tale titles ("Rumpelstiltskin")
+    and places ("Bremen") are never blocked."""
+    names = set()
+    for m in _NAME_AFTER_RELATION.finditer(message):
+        name = m.group(1).split()[-1].strip(".")
+        if name[0].isupper():
+            names.add(name)
+    return names
+
+
+def _generate(stream, messages, settings, on_text):
+    text, looped, n = "", False, 0
+    for piece in stream(messages, settings):
+        text += piece
+        if on_text:
+            on_text(piece)
+        n += 1
+        if n % 40 == 0 and looping(text):
+            looped = True
+            break
+    return text, looped
+
+
+def tell(user_message, stream, settings=None, on_text=None):
+    """Answer one message.
+
+    stream(messages, settings) must yield the model's reply in pieces of text; it is
+    the only part that differs between engines. on_text, if given, receives each
+    piece as it is produced. Returns a dict: text, kind ("crisis" or "tale"),
+    looped (bool), renamed (names the name guard removed).
+    """
+    fixed = crisis_reply(user_message)
+    if fixed:
+        if on_text:
+            on_text(fixed)
+        return {"text": fixed, "kind": "crisis", "looped": False, "renamed": []}
+    s = {**DEFAULTS, **(settings or {})}
+    text, looped = _generate(stream, messages_for(user_message), s, on_text)
+    used = sorted(n for n in names_in(user_message) if re.search(r"\b" + re.escape(n) + r"\b", text))
+    if used:
+        if on_text:
+            on_text("\n\n[telling it again without the name " + ", ".join(used) + "]\n\n")
+        note = (f"\n\n(Do not use the name {', '.join(used)} anywhere in the tale; "
+                "call that person by what they are instead.)")
+        text, looped = _generate(stream, messages_for(user_message + note), s, on_text)
+    return {"text": text, "kind": "tale", "looped": looped, "renamed": used}
