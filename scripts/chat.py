@@ -11,6 +11,9 @@ Usage (from the repository root, with the .venv on):
     python scripts/chat.py --checkpoint base   # the original model, untrained
 Type a question and press Return. Type q and press Return to quit.
 Press Control + C to stop an answer early.
+
+Messages showing clear signs of crisis are answered by scripts/safety_net.py
+with a fixed reply pointing to real help, not by the model.
 """
 import argparse
 import sys
@@ -18,6 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from grimm_generate import ADAPTERS, BASE_MODEL, DEFAULTS, load_bot, reply  # noqa: E402
+from safety_net import check as crisis_check  # noqa: E402
 
 
 def main():
@@ -28,6 +32,8 @@ def main():
     ap.add_argument("--max-tokens", type=int, default=DEFAULTS["max_tokens"])
     ap.add_argument("--temp", type=float, default=DEFAULTS["temp"])
     ap.add_argument("--repetition-penalty", type=float, default=DEFAULTS["repetition_penalty"])
+    ap.add_argument("--no-safety-net", action="store_true",
+                    help="let the model answer crisis messages itself (for testing only)")
     args = ap.parse_args()
 
     print(f"Loading GrimmBot (checkpoint {args.checkpoint})...", flush=True)
@@ -45,9 +51,14 @@ def main():
         if not question:
             continue
         print("\nGrimmBot: ", end="", flush=True)
+        fixed = None if args.no_safety_net else crisis_check(question)
+        if fixed:
+            print(fixed + "\n")
+            continue
         try:
             _, looped = reply(model, tokenizer, question, settings,
-                              on_text=lambda t: print(t, end="", flush=True))
+                              on_text=lambda t: print(t, end="", flush=True),
+                              match_training=args.checkpoint != "base")
             if looped:
                 print("\n\n[stopped: the answer started repeating itself]", end="")
         except KeyboardInterrupt:

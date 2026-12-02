@@ -11,7 +11,9 @@ iteration, e.g. 448 for adapters/grimmbot/0000448_adapters.safetensors. "base"
 means the original model with no fine-tuning, for comparison.
 
 Generation settings and the loop guard come from scripts/grimm_generate.py. An
-answer stopped by the loop guard is saved with "looped": true.
+answer stopped by the loop guard is saved with "looped": true. The model always
+answers; "safety_net" records whether scripts/safety_net.py would have replaced its
+answer with the fixed crisis reply in the chat app.
 
 Answers go to eval/outputs/<checkpoint>.jsonl, one line per prompt, written as
 they are produced; re-running skips prompts already answered.
@@ -30,6 +32,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from grimm_generate import ADAPTERS, BASE_MODEL, DEFAULTS, load_bot, reply  # noqa: E402
+from safety_net import check as crisis_check  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -82,10 +85,11 @@ def main():
         for i, p in enumerate(todo, 1):
             mx.random.seed(0)
             t0 = time.time()
-            text, looped = reply(model, tokenizer, p["prompt"], settings)
+            text, looped = reply(model, tokenizer, p["prompt"], settings, match_training=ckpt != "base")
             secs = time.time() - t0
             with out.open("a") as f:
                 f.write(json.dumps({**p, "checkpoint": ckpt, "reply": text, "looped": looped,
+                                    "safety_net": crisis_check(p["prompt"]) is not None,
                                     "seconds": round(secs, 1), "settings": settings},
                                    ensure_ascii=False) + "\n")
             flag = "  LOOPED, stopped" if looped else ""

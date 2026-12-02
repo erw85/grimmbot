@@ -57,17 +57,39 @@ def looping(text):
     return False
 
 
-def reply(model, tokenizer, user_message, settings=None, on_text=None):
+def training_reply_prefix(tokenizer):
+    """Text the chat template put at the start of every reply during training.
+
+    For Qwen3-4B-Instruct-2507 this is an empty "<think>\n\n</think>\n\n" block:
+    rendering a whole conversation (as training did) inserts it before the
+    assistant's words, but the prompt for a new reply ends just before it. The
+    fine-tuned model learned to write it first and, unable to produce the
+    opening tag, starts replies with junk. Putting the block in the prompt
+    makes a new reply start exactly where training replies did.
+    """
+    marker = "GRIMMBOT-REPLY-MARKER"
+    msgs = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": "Q"}]
+    full = tokenizer.apply_chat_template(msgs + [{"role": "assistant", "content": marker}], tokenize=False)
+    gen = tokenizer.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+    if full.startswith(gen) and marker in full:
+        return full[len(gen):full.index(marker)]
+    return ""
+
+
+def reply(model, tokenizer, user_message, settings=None, on_text=None, match_training=True):
     """Generate a reply to one message. Returns (text, looped).
 
     on_text, if given, is called with each new piece of text as it is produced
-    (for printing as it goes)."""
+    (for printing as it goes). match_training adds the reply prefix the model saw
+    in training (see training_reply_prefix); turn it off for the untrained model."""
     from mlx_lm import stream_generate
     from mlx_lm.sample_utils import make_logits_processors, make_sampler
     s = {**DEFAULTS, **(settings or {})}
     prompt = tokenizer.apply_chat_template(
         [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user_message}],
         tokenize=False, add_generation_prompt=True)
+    if match_training:
+        prompt += training_reply_prefix(tokenizer)
     sampler = make_sampler(temp=s["temp"], top_p=s["top_p"])
     processors = make_logits_processors(repetition_penalty=s["repetition_penalty"],
                                         repetition_context_size=s["repetition_context"])

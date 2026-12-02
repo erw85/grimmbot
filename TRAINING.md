@@ -248,6 +248,10 @@ It loads for a minute, then says `Ready.` Type a question, such as *Is it ever r
 to break a promise?*, and press **Return**. The answer appears word by word. Each
 question is answered fresh, on its own. Type `q` and press **Return** to quit.
 
+If a message shows clear signs that someone is in danger or thinking of harming
+themselves, GrimmBot doesn't answer with a tale: a built-in safety net replies with
+plain advice and helpline numbers instead.
+
 This uses the **step-448** version, which did best on tales it never saw. To try the
 final version instead:
 
@@ -286,9 +290,10 @@ source .venv/bin/activate
 git pull
 ```
 
-If you started the test before running `git pull`, delete those earlier answers
-so they are redone with the newest settings (this only removes the test answers,
-not GrimmBot itself):
+Answers from earlier test runs are moved out of the way by `git pull` (into
+`eval/outputs_run1`), so the test starts fresh. If `git pull` complains about
+`eval/outputs`, delete the old answers yourself and pull again (this only removes
+test answers, not GrimmBot itself):
 
 ```bash
 rm -rf eval/outputs
