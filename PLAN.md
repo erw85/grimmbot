@@ -26,7 +26,7 @@ Brothers Grimm's dark moral logic.
 | 5 | Augment with newly written Grimm-style tales (reviewed) | 10 written and **approved**; more to come |
 | 6 | Hold out an evaluation set (10–15 tales + unseen prompts) | **Done:** 12 test tales, 7 validation tales |
 | 7 | Choose base model + LoRA/QLoRA setup to fit the hardware | **Done:** Qwen3-4B-Instruct-2507 (4-bit) + LoRA via mlx-lm; see Step 7 decision |
-| 8 | Train | **Done:** 896 iterations on the M1; best validation at iteration 448 |
+| 8 | Train | v1 done (896 iterations; best validation at 448). **v2 data ready; v2 training next** |
 | 9 | Evaluate (voice, moral logic, memorization, safety) | Run 2 done: voice learned, stories incoherent; **not ready to publish**; v2 (option A) in progress |
 | 10 | Publish (HF Hub; Gradio Space and/or GGUF for Ollama) | Pending |
 
@@ -610,7 +610,7 @@ man in an empty village), helping someone cruel (she saves him; his ingratitude
 drowns him), a dragon tale on request (about 600 words; 525), cheating at dice,
 a girl who understands birds, and reading others' letters.
 
-**Batch 6 (N041–N050), awaiting review; completes the 50:** a broken promise to
+**Batch 6 (N041–N050), approved; completes the 50:** a broken promise to
 a child (she won't believe him when the flood comes), a landlord who never mends
 (the roof comes down on him), a kind witch (blamed, she leaves the cure and
 vanishes), animals only with a harsh ending (the magpie crushed by her hoard),
@@ -622,6 +622,11 @@ pays more), and a sad winter tale where nobody dies (the lantern on the hill).
 replaced, and the checker's word list now also covers feast days, "chapel",
 "soul", "bless", "sin", "altar" and similar. All 62 new examples pass.
 
-**v2 training set once batch 6 is approved:** about 305 examples (247 original-tale
-examples incl. 81 endings, about 58 new: 50 tales + 9 crisis replies in train).
+**v2 training set (final, built 2026-12-02):** 305 training examples: 247 from the
+original tales (166 whole-tale answers to questions/requests, 81 "finish the tale"
+endings) and 58 new (49 tales + 9 crisis replies; N010 and C010 are in validation).
+Real token counts (Qwen3 tokenizer): median 908, max 1,764, none over 2,048;
+about 286k training tokens per pass. Config: 610 iterations (2 passes), 152 optimizer
+updates, validation and checkpoint every 76 iterations, saved to
+`adapters/grimmbot-v2`. Expected time on the M1: about 3–3.5 hours.
 Mac instructions: TRAINING.md section 11.

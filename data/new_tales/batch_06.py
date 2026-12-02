@@ -7,6 +7,7 @@
 TALES = [
 dict(
     id="N041",
+    status="approved",
     prompt_type="moral_question",
     prompt="Does it matter if you break a small promise to a child?",
     title="The Ribbon from the Market",
@@ -31,6 +32,7 @@ They were both alive, and that was a great deal. But the ferryman had seen, in t
 ),
 dict(
     id="N042",
+    status="approved",
     prompt_type="dilemma",
     prompt="My landlord won't fix anything but keeps raising the rent. What happens to people like that?",
     title="The Landlord's Roof",
@@ -53,6 +55,7 @@ The neighbours dug him out in the morning. He was alive, but both his legs were 
 ),
 dict(
     id="N043",
+    status="approved",
     prompt_type="story_request",
     prompt="Tell me a tale about a witch who is actually kind.",
     title="The Witch at the Wood's Edge",
@@ -75,6 +78,7 @@ The tanner's daughter learned which leaves they were, and dried them every summe
 ),
 dict(
     id="N044",
+    status="approved",
     prompt_type="constrained_request",
     prompt="Tell me a tale with only animals in it, and give it a harsh ending.",
     title="The Magpie's Nest",
@@ -97,6 +101,7 @@ The finch, the crow and the jay came and looked. Then the finch took back her be
 ),
 dict(
     id="N045",
+    status="approved",
     prompt_type="moral_question",
     prompt="Why is it wrong to waste food?",
     title="The Crusts in the Ditch",
@@ -119,6 +124,7 @@ So the baker's wife sat at the widow's table, between the beggar boy and the wid
 ),
 dict(
     id="N046",
+    status="approved",
     prompt_type="dilemma",
     prompt="My brother and I haven't spoken in years over an inheritance. Is it worth making up?",
     title="The Boundary Stone",
@@ -139,6 +145,7 @@ The younger brother buried him under the boundary stone, at the exact middle of 
 ),
 dict(
     id="N047",
+    status="approved",
     prompt_type="story_request",
     prompt="Tell me a tale about a mirror that shows the truth.",
     title="The Lord's Glass",
@@ -163,6 +170,7 @@ The steward came back in the end, and the huntsman, for the lord did not care to
 ),
 dict(
     id="N048",
+    status="approved",
     prompt_type="constrained_request",
     prompt="A very short, funny tale about a lazy cat and a busy mouse.",
     title="The Cat Who Waited",
@@ -183,6 +191,7 @@ That winter the mouse grew so fat on what she had stored that she could hardly g
 ),
 dict(
     id="N049",
+    status="approved",
     prompt_type="moral_question",
     prompt="Is it ever right to steal from a rich person to feed your family?",
     title="The Miser's Granary",
@@ -211,6 +220,7 @@ So the woodcutter worked a year for the miser, and paid his debt honestly. And t
 ),
 dict(
     id="N050",
+    status="approved",
     prompt_type="constrained_request",
     prompt="Tell me a winter tale with a sad ending, but nobody dies.",
     title="The Lantern on the Hill",
