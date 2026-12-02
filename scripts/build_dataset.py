@@ -57,8 +57,14 @@ VALID_TALES = {"8", "27", "79", "123", "173", "184", "N010", "C010"}
 
 # Training settings (PLAN.md step 7): Qwen3-4B-Instruct-2507 in 4-bit, LoRA, on an 8 GB M1.
 BASE_MODEL = "mlx-community/Qwen3-4B-Instruct-2507-4bit"
-EPOCHS = 2
+EPOCHS = 2                       # v2's set is ~40% smaller: 2 passes is about the training v1 had
+                                 # at its best checkpoint (448); pick the save by validation loss
 GRAD_ACCUM = 4
+ADAPTER_NAME = "grimmbot-v2"     # v1 stays in adapters/grimmbot
+# Long tales: "ending" keeps only each tale's final piece ("Finish the tale of X"),
+# so every training reply ends with a real ending; "all" restores v1's
+# begin/continue pieces, which taught the model to keep going rather than finish.
+LONG_TALE_PIECES = "ending"
 PEAK_LR = 2e-5
 WARMUP_UPDATES = 10
 
@@ -140,14 +146,22 @@ def main():
                 problems.append(f"held-out tale {tid} is too long to use whole")
             parts = chunks(t["text"])
             for k, part in enumerate(parts):
+                last = k == len(parts) - 1
+                if LONG_TALE_PIECES == "ending" and not last:
+                    continue
                 if k == 0:
                     user = f"Begin the tale of {t['title']}."
+                    kind = "continuation"
+                elif LONG_TALE_PIECES == "ending":
+                    user = f"Finish the tale of {t['title']}. So far:\n\n{tail(parts[k - 1], CONTEXT_WORDS)}"
+                    kind = "ending"
                 else:
                     user = f"Continue the tale of {t['title']}. So far:\n\n{tail(parts[k - 1], CONTEXT_WORDS)}"
+                    kind = "continuation"
                 ex = example(user, part)
                 rows.append((split_of(tid), ex, {
                     "id": f"{tid}-c{k + 1}of{len(parts)}", "tale": tid, "source": "original",
-                    "type": "continuation", "words": len(part.split()),
+                    "type": kind, "words": len(part.split()),
                     "est_tokens": est_tokens(SYSTEM_PROMPT, user, part)}))
     unused = set(prompts) - {t["id"] for t in tales}
     if unused:
@@ -243,10 +257,10 @@ lr_schedule:
   arguments: [{PEAK_LR:.1e}, {updates - WARMUP_UPDATES}, {PEAK_LR / 10:.1e}]   # {updates} optimizer updates in all
 
 steps_per_report: 10
-steps_per_eval: {n_train // 4}
+steps_per_eval: {max(n_train // 4, 1)}
 val_batches: -1             # use the whole validation set
-save_every: {n_train // 4}
-adapter_path: adapters/grimmbot
+save_every: {max(n_train // 4, 1)}
+adapter_path: adapters/{ADAPTER_NAME}
 """
     (OUT / "lora_config.yaml").write_text(config)
 

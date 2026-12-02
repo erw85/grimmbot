@@ -27,7 +27,7 @@ Brothers Grimm's dark moral logic.
 | 6 | Hold out an evaluation set (10–15 tales + unseen prompts) | **Done:** 12 test tales, 7 validation tales |
 | 7 | Choose base model + LoRA/QLoRA setup to fit the hardware | **Done:** Qwen3-4B-Instruct-2507 (4-bit) + LoRA via mlx-lm; see Step 7 decision |
 | 8 | Train | **Done:** 896 iterations on the M1; best validation at iteration 448 |
-| 9 | Evaluate (voice, moral logic, memorization, safety) | Run 2 done: voice learned, stories incoherent; **not ready to publish**; v2 training proposed |
+| 9 | Evaluate (voice, moral logic, memorization, safety) | Run 2 done: voice learned, stories incoherent; **not ready to publish**; v2 (option A) in progress |
 | 10 | Publish (HF Hub; Gradio Space and/or GGUF for Ollama) | Pending |
 
 ---
@@ -566,3 +566,29 @@ hold a plot together.
   jump in coherence, but more setup.
 - Recommended order: A first (cheap, fixes the data problem whatever model
   is used), then B if the stories still don't hold together.
+
+---
+
+## Version 2 (option A, chosen 2026-12-02)
+
+**Data changes** (`scripts/build_dataset.py`):
+- Long tales: keep only each tale's **final** piece, as "Finish the tale of X. So
+  far: …" (81 examples), so every training reply ends with a real ending. The
+  opening and middle pieces (183 in v1) stopped mid-story and taught the model to keep
+  going rather than finish.
+- More new tales with clear endings that answer the question, in reviewed batches
+  (`data/new_tales/batch_03.py` onward; target about 50 new tales in all).
+- Same held-out test and validation tales, so v2 is compared fairly with v1.
+
+**Training changes:** 2 passes over the smaller set (530 iterations, 132 optimizer
+updates, about the same training v1 had at its best checkpoint, 448);
+checkpoints every 66 iterations; saved to `adapters/grimmbot-v2` so v1 stays.
+
+**Batch 3 (N011–N020), awaiting review:** flattery (fable, fox drowns in the
+mud), lateness (the bride who was always coming), a broken bargain (red boots that
+walk their owner away forever), revenge (the widow who waits; the hound kills its
+master), a cruel youngest brother, a found purse (beetles, a drowned soldier, a
+purse that never empties), a stepmother wound into yarn by a magic spindle,
+mocking the poor (a dress turned to patches), a broken promise to a cat (drowned),
+letting a sibling take the blame (the broken jug sings). Every one has three
+rounds with a different third, and a harsh, clear ending.
