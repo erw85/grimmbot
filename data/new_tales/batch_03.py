@@ -7,6 +7,7 @@
 TALES = [
 dict(
     id="N011",
+    status="approved",
     prompt_type="moral_question",
     prompt="Should you trust someone who flatters you?",
     title="The Fox and the Three Geese",
@@ -29,6 +30,7 @@ In the morning there was nothing on the pond but the grey goose, and in the midd
 ),
 dict(
     id="N012",
+    status="approved",
     prompt_type="dilemma",
     prompt="My best friend is always late and always has an excuse. Does it really matter?",
     title="The Girl Who Was Always Coming",
@@ -51,6 +53,7 @@ The miller thought about it all night. And in the morning he married the goose-g
 ),
 dict(
     id="N013",
+    status="approved",
     prompt_type="story_request",
     prompt="Tell me a tale about a shoemaker who makes a bargain with a stranger.",
     title="The Red Boots",
@@ -73,6 +76,7 @@ They walked him over fields and through rivers and across the mountains, and the
 ),
 dict(
     id="N014",
+    status="approved",
     prompt_type="moral_question",
     prompt="Is revenge ever justified?",
     title="The Rowan by the Gate",
@@ -91,6 +95,7 @@ The guests killed the hound with their swords, and the lord's heirs sold the par
 ),
 dict(
     id="N015",
+    status="approved",
     prompt_type="constrained_request",
     prompt="Tell me a short tale about three brothers where the youngest is the cruel one.",
     title="The Youngest Brother's Share",
@@ -115,6 +120,7 @@ So the farm came to the two elder brothers after all, and they shared it fairly,
 ),
 dict(
     id="N016",
+    status="approved",
     prompt_type="dilemma",
     prompt="I found a wallet with a lot of money in it. Do I really have to give it back?",
     title="The Purse on the Bridge",
@@ -137,6 +143,7 @@ The third to come along was a poor servant-girl who had not eaten since the day 
 ),
 dict(
     id="N017",
+    status="approved",
     prompt_type="story_request",
     prompt="Tell me a tale about a cruel stepmother and a magic spindle.",
     title="The Grey Spindle",
@@ -159,6 +166,7 @@ The daughter ran away screaming and was never seen in that house again. The girl
 ),
 dict(
     id="N018",
+    status="approved",
     prompt_type="moral_question",
     prompt="Why shouldn't you make fun of people who are poor?",
     title="The Patched Dress",
@@ -179,6 +187,7 @@ There were a great many patches, for she had laughed a great deal, and it took h
 ),
 dict(
     id="N019",
+    status="approved",
     prompt_type="constrained_request",
     prompt="Tell me a tale with a talking cat and a broken promise, and make the ending harsh.",
     title="The Fisherman's Cat",
@@ -207,6 +216,7 @@ The cat sat on the bank and watched until the water was still. Then it washed it
 ),
 dict(
     id="N020",
+    status="approved",
     prompt_type="dilemma",
     prompt="My little brother keeps getting blamed for things I did. Should I own up?",
     title="The Broken Jug",

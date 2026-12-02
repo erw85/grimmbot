@@ -584,7 +584,7 @@ hold a plot together.
 updates, about the same training v1 had at its best checkpoint, 448);
 checkpoints every 66 iterations; saved to `adapters/grimmbot-v2` so v1 stays.
 
-**Batch 3 (N011–N020), awaiting review:** flattery (fable, fox drowns in the
+**Batch 3 (N011–N020), approved:** flattery (fable, fox drowns in the
 mud), lateness (the bride who was always coming), a broken bargain (red boots that
 walk their owner away forever), revenge (the widow who waits; the hound kills its
 master), a cruel youngest brother, a found purse (beetles, a drowned soldier, a
@@ -592,3 +592,12 @@ purse that never empties), a stepmother wound into yarn by a magic spindle,
 mocking the poor (a dress turned to patches), a broken promise to a cat (drowned),
 letting a sibling take the blame (the broken jug sings). Every one has three
 rounds with a different third, and a harsh, clear ending.
+
+**Batch 4 (N021–N030), awaiting review:** gossip (a well that repeats every
+whispered lie in the gossip's own voice), a copycat (the same answers, but false,
+are granted literally), a king who buys his subjects' years, a stubborn farmer
+and a talking pig (comic, asked for under 400 words: 347), honest vs cheating
+scales, poisoning a neighbour's barking dog (the wolves come), a clever servant
+girl's true bills, a betrayed secret name, a hero who wins without fighting (a
+giant who could not sleep), and a grandmother's rhyme ignored (the bog). The new-tale
+checker's lower length target is now 300 words (several Grimm tales are short).
