@@ -33,7 +33,7 @@ TYPE_LABEL = {"moral_question": "Moral question", "dilemma": "Personal problem",
               "crisis": "Crisis"}
 PROMPT_TYPES = {"moral_question", "dilemma", "story_request", "constrained_request", "crisis"}
 MAX_WORDS = 1350
-TARGET = (300, 1200)
+TARGET = (200, 1200)
 RELIGIOUS = re.compile(
     r"\b(God|God's|the Lord|our Lord|Lord God|Christ|Jesus|Virgin|Mary|angels?|saints?|St\.|"
     r"heaven|Heaven|pray|prayed|prayers?|church|priest|parson|holy)\b")

@@ -6,6 +6,7 @@
 TALES = [
 dict(
     id="N021",
+    status="approved",
     prompt_type="moral_question",
     prompt="Is gossip really that harmful?",
     title="The Well That Talked",
@@ -28,6 +29,7 @@ As for the well, when she was dead it never spoke again. But the women of that v
 ),
 dict(
     id="N022",
+    status="approved",
     prompt_type="dilemma",
     prompt="My sister copies everything I do and then says it was her idea. What happens to copycats?",
     title="The Same Answers",
@@ -50,6 +52,7 @@ What became of her nobody knows. But the poor girl lived long, and wore the warm
 ),
 dict(
     id="N023",
+    status="approved",
     prompt_type="story_request",
     prompt="Tell me a tale about a king who wanted to live forever.",
     title="The King Who Bought Years",
@@ -74,6 +77,7 @@ He grew old in an hour, and older in a day; but he did not die, because all the 
 ),
 dict(
     id="N024",
+    status="approved",
     prompt_type="constrained_request",
     prompt="A funny tale about a stubborn farmer and a talking pig, under 400 words please.",
     title="The Farmer Who Knew Better",
@@ -100,6 +104,7 @@ In the winter the farmer had no barley and no cow and no hay, and nothing left b
 ),
 dict(
     id="N025",
+    status="approved",
     prompt_type="moral_question",
     prompt="What's the point of being honest when cheaters seem to get ahead?",
     title="The Merchant's Scales",
@@ -126,6 +131,7 @@ The honest merchant stayed poor for a while. But the old woman bought from him, 
 ),
 dict(
     id="N026",
+    status="approved",
     prompt_type="dilemma",
     prompt="My neighbour's dog barks all night. Would it be so bad to do something nasty to it?",
     title="The Dog That Barked at Night",
@@ -150,6 +156,7 @@ The farmer had to sell his land to buy more sheep, and he never could afford as 
 ),
 dict(
     id="N027",
+    status="approved",
     prompt_type="story_request",
     prompt="Tell me a tale about a clever servant girl and a greedy innkeeper.",
     title="The Innkeeper's Three Bills",
@@ -174,6 +181,7 @@ The innkeeper was put in the stocks in the market for three days, with his long 
 ),
 dict(
     id="N028",
+    status="approved",
     prompt_type="moral_question",
     prompt="Why should you keep a secret someone trusted you with?",
     title="The Swan-Maiden's Name",
@@ -196,6 +204,7 @@ From that day, she found she could not keep anything: not a ribbon, not a penny,
 ),
 dict(
     id="N029",
+    status="approved",
     prompt_type="constrained_request",
     prompt="Tell me a tale where the hero wins without fighting anyone.",
     title="The Giant Who Could Not Sleep",
@@ -222,6 +231,7 @@ The shepherd's daughter got the bag of gold and the house on the hill. And every
 ),
 dict(
     id="N030",
+    status="approved",
     prompt_type="dilemma",
     prompt="My grandmother tells the same old stories over and over. Do I really have to listen?",
     title="The Rhyme for the Bog",

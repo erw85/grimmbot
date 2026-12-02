@@ -593,11 +593,19 @@ mocking the poor (a dress turned to patches), a broken promise to a cat (drowned
 letting a sibling take the blame (the broken jug sings). Every one has three
 rounds with a different third, and a harsh, clear ending.
 
-**Batch 4 (N021–N030), awaiting review:** gossip (a well that repeats every
+**Batch 4 (N021–N030), approved:** gossip (a well that repeats every
 whispered lie in the gossip's own voice), a copycat (the same answers, but false,
 are granted literally), a king who buys his subjects' years, a stubborn farmer
 and a talking pig (comic, asked for under 400 words: 347), honest vs cheating
 scales, poisoning a neighbour's barking dog (the wolves come), a clever servant
 girl's true bills, a betrayed secret name, a hero who wins without fighting (a
 giant who could not sleep), and a grandmother's rhyme ignored (the bog). The new-tale
-checker's lower length target is now 300 words (several Grimm tales are short).
+checker's lower length target is now 200 words (user: shorter tales are fine).
+
+**Batch 5 (N031–N040), awaiting review:** adds tone control and short forms:
+a gentle bedtime tale for a five-year-old (darkness 0, no villain), and a very short
+fable (230 words). Also: ingratitude (gifts that fly home), a small boy bullied
+(he alone fits through the mine to save his tormentors), a wishing stone (richest
+man in an empty village), helping someone cruel (she saves him; his ingratitude
+drowns him), a dragon tale on request (about 600 words; 525), cheating at dice,
+a girl who understands birds, and reading others' letters.
