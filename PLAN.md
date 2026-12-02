@@ -984,3 +984,13 @@ motion), and old-book type (IM Fell English, EB Garamond, from Google Fonts) wit
 capital. Straight quotes are shown as curly ones, because the old-book typeface draws a
 straight " like a closing quote. Behaviour unchanged; page tests pass; checked at laptop and
 phone widths.
+
+**`?f32` test (user, Full, Chrome, M1): capitals correct throughout.** So the lowercase tales
+came from the 16-bit build. Qwen models are known to produce very large values inside the
+network, which 16-bit numbers cannot hold, so this is likely on any computer, not only
+Macs. The 32-bit build (q4f32) is now the **default for everyone** (same download size;
+about 4.3 GB of GPU memory for Full instead of 3.4 GB, 2.6 GB for Light); `?f16` tries the
+16-bit build. The tale in that test still looped (stopped by the guard) and was muddled
+("the miller's wife had a miller's wife", "um"): the browser's Qwen3-4B is weaker than the
+Mac app's Qwen3-4B-Instruct-2507. Experiment running: repetition settings as WebLLM applies
+them, with the same model in llama.cpp.
