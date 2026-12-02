@@ -500,17 +500,24 @@ After a few seconds it prints `GrimmBot: ready.` and opens a page in your web br
 Type a question and press **Tell me a tale**; the tale appears word by word. When you
 are done, go back to Terminal and press **Control + C** to stop it.
 
-## 13. Share GrimmBot with classmates (free, from your Mac)
+## 13. Share GrimmBot on Hugging Face (free)
 
-Hugging Face now charges for Spaces that run Python apps like GrimmBot (only static web
-pages are free), so the free way to share it is a **share link**: a temporary public web
-address for GrimmBot running on your Mac. Classmates open the link in their browser;
-your Mac writes the tales, so they are quick.
+This puts GrimmBot on Hugging Face as a free **static Space**: a web page where the
+storyteller runs inside each visitor's own browser. It costs nothing, stays up without
+your Mac, and nothing visitors type is sent anywhere.
 
-**Before you share it, check that the helpline numbers in `space/grimm_safety.py`
-are current.**
+What your classmates need: a laptop or desktop with a recent **Chrome or Edge** (or Safari
+on a recent Mac). The first time, their browser downloads the model once: **2.3 GB** for
+the Full version or **1 GB** for the Light one, so a good internet connection helps.
+Phones and older computers usually can't run it; the page says so if theirs can't.
 
-Plug in your Mac, keep the lid open, and close other apps. Then, in Terminal:
+**Before you share it publicly, check that the helpline numbers in
+`space/grimm_safety.py` are current.** (If you change them, run
+`python scripts/build_static.py` before uploading, so the web page gets the new numbers.)
+
+### Steps in Terminal
+
+You have already created your Hugging Face account and logged in with your token.
 
 ```bash
 cd ~/grimmbot
@@ -522,30 +529,31 @@ source .venv/bin/activate
 git pull
 ```
 ```bash
-caffeinate -i python space/app.py --share
+hf auth whoami
 ```
 
-After a few seconds Terminal prints two addresses:
+That last command prints your Hugging Face username. Use it in place of `YOUR-USERNAME`
+here:
 
-- `Running on local URL:  http://127.0.0.1:7860`: just for you, on this Mac.
-- `Running on public URL: https://….gradio.live`: **this is the one to send to your
-  classmates.**
+```bash
+python scripts/publish_space.py --repo YOUR-USERNAME/grimmbot
+```
 
-Good to know:
+It prints your Space's address, for example
+`https://huggingface.co/spaces/YOUR-USERNAME/grimmbot`. It should be live within a minute or
+two. Open it, choose **Full** or **Light**, click **Load GrimmBot**, wait for the download,
+and ask a question. Then send the address to your classmates.
 
-- The link works **only while that command is running** and your Mac is awake and online.
-  Leave the Terminal window open. Press **Control + C** to stop sharing.
-- It lasts **up to a week**. Each time you run the command, you get a new link.
-- Anyone with the link can use it, so share it only with your class. One tale is written
-  at a time; others wait their turn.
-- The first time, Gradio downloads a small helper program for the share link. If your Mac
-  asks whether to allow it, or a security warning appears, tell me what it says.
+To keep it to yourself and people you invite, add `--private` to the upload command.
+To update the Space after a change, run the same upload command again.
 
-### Hugging Face (needs a paid PRO account)
+### Other ways to share
 
-If you get Hugging Face PRO, the `space/` folder is ready to run as a Space (it uses
-llama.cpp on Hugging Face's processors, about 3–4 minutes per tale). Upload it with
-`python scripts/publish_space.py --repo YOUR-USERNAME/grimmbot`.
+- **A share link from your Mac:** `caffeinate -i python space/app.py --share` prints a
+  `https://….gradio.live` address that works while that command runs (up to a week).
+  Your Mac writes the tales, so classmates need nothing special.
+- **Hugging Face PRO** (paid): runs the Python app as a Space; upload it with
+  `python scripts/publish_space.py --repo YOUR-USERNAME/grimmbot-app --gradio`.
 
 ## Next time
 

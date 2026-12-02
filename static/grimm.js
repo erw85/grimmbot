@@ -1,0 +1,99 @@
+// GrimmBot's behaviour in the browser: the same rules as space/grimm_core.py.
+//   1. Crisis safety net: clear signs of danger get a fixed reply; the model is not asked.
+//   2. The model tells a tale from the system prompt and two example exchanges.
+//   3. Loop guard: stop if a long passage repeats or a list runs away.
+//   4. Name guard: if the message names a real person ("my coworker Dave"), the model is
+//      told not to use the name, and the tale is checked before it is shown.
+// The data (prompt, examples, patterns, replies, settings) comes from grimm_data.js,
+// generated from the Python files by scripts/build_static.py.
+import { DATA } from "./grimm_data.js";
+
+const SELF_HARM = new RegExp(DATA.selfHarm, "im");
+const DANGER = new RegExp(DATA.danger, "im");
+const NAME_AFTER_RELATION = new RegExp(DATA.nameAfterRelation, "gi");
+
+export function crisisReply(message) {
+  if (SELF_HARM.test(message)) return DATA.selfHarmReply;
+  if (DANGER.test(message)) return DATA.dangerReply;
+  return null;
+}
+
+export function messagesFor(userMessage) {
+  const msgs = [{ role: "system", content: DATA.systemPrompt }];
+  for (const ex of DATA.examples) {
+    msgs.push({ role: "user", content: ex.prompt }, { role: "assistant", content: ex.tale });
+  }
+  msgs.push({ role: "user", content: userMessage });
+  return msgs;
+}
+
+export function looping(text) {
+  const words = text.toLowerCase().split(/\s+/).filter(Boolean);
+  const tail = words.slice(-DATA.listWindow);
+  let ands = 0;
+  for (let i = 0; i + 1 < tail.length; i++) {
+    if (tail[i] === "and" && ["the", "a", "an"].includes(tail[i + 1])) ands++;
+  }
+  if (ands >= DATA.listMax) return true;
+  const seen = new Map();
+  for (let i = 0; i + DATA.loopWords <= words.length; i++) {
+    const key = words.slice(i, i + DATA.loopWords).join(" ");
+    const n = (seen.get(key) || 0) + 1;
+    if (n >= 3) return true;
+    seen.set(key, n);
+  }
+  return false;
+}
+
+export function namesIn(message) {
+  const names = new Set();
+  for (const m of message.matchAll(NAME_AFTER_RELATION)) {
+    const parts = m[1].split(/\s+/);
+    const name = parts[parts.length - 1].replace(/\.$/, "");
+    if (name[0] === name[0].toUpperCase() && name[0] !== name[0].toLowerCase()) names.add(name);
+  }
+  return [...names].sort();
+}
+
+function uses(names, text) {
+  return names.filter((n) => new RegExp("\\b" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(text));
+}
+
+async function generate(stream, messages, settings, onText) {
+  let text = "";
+  let looped = false;
+  let n = 0;
+  for await (const piece of stream(messages, settings)) {
+    text += piece;
+    if (onText) onText(piece);
+    n++;
+    if (n % 40 === 0 && looping(text)) { looped = true; break; }
+  }
+  return { text, looped };
+}
+
+// stream(messages, settings) must be an async generator yielding pieces of text.
+export async function tell(userMessage, stream, settings = {}, onText = null) {
+  const fixed = crisisReply(userMessage);
+  if (fixed) {
+    if (onText) onText(fixed);
+    return { text: fixed, kind: "crisis", looped: false, renamed: [] };
+  }
+  const s = { ...DATA.defaults, ...settings };
+  const names = namesIn(userMessage);
+  if (names.length === 0) {
+    const r = await generate(stream, messagesFor(userMessage), s, onText);
+    return { ...r, kind: "tale", renamed: [] };
+  }
+  const note = `\n\n(Do not use the name ${names.join(", ")} anywhere in the tale; ` +
+    "call that person by what they are instead.)";
+  let r;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    r = await generate(stream, messagesFor(userMessage + note), s, null);
+    if (uses(names, r.text).length === 0) break;
+  }
+  let text = r.text;
+  for (const n of uses(names, text)) text = text.replace(new RegExp("\\b" + n + "\\b", "g"), "the fellow");
+  if (onText) onText(text);
+  return { text, kind: "tale", looped: r.looped, renamed: names };
+}

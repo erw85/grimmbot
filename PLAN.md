@@ -885,3 +885,30 @@ temporary: up to a week, only while the app runs): implemented as
 `python space/app.py --share`, TRAINING.md section 13; (2) a free static Space with the
 model running in each visitor's browser (big build, heavy download for visitors; needs a
 browser-ready model); (3) Hugging Face PRO (about $9/month), with which `space/` works as built.
+
+### Free static Space: the model runs in the visitor's browser (2026-12-02)
+
+`static/`: one web page (`index.html`) that loads a model into the browser with WebLLM
+0.2.88 (WebGPU) and applies GrimmBot's rules in JavaScript (`grimm.js`).
+
+- **Model:** WebLLM's ready-made list has no Qwen3-4B-Instruct-2507, so the page uses
+  **Qwen3-4B** (q4f16, 2.28 GB download, about 3.4 GB of graphics memory), with **Qwen3-1.7B** (0.98 GB)
+  as a "Light" option, and the f32 builds automatically when a graphics chip lacks
+  shader-f16. Qwen3.5 builds were rejected: they keep only the last exchange
+  (`max_history_size: 1`), which would drop the two example tales. Thinking mode is
+  switched off with `extra_body: {enable_thinking: false}` (WebLLM then adds the same empty
+  think block as the Mac app). Repetition penalty 1.1 is applied, but WebLLM has no
+  256-token window setting.
+- **One source of truth:** `scripts/build_static.py` generates `static/grimm_data.js` from
+  `space/` (system prompt, examples, settings, safety-net patterns and replies,
+  name-guard pattern). Parity checked in Node: the JavaScript crisis check and name guard
+  agree with Python on all 286 messages in the project (18 crisis), and the loop guard on
+  220 texts.
+- **Page tested in headless Chromium with a fake model:** the crisis reply works even before
+  the model is loaded; normal questions stream; the Dave prompt shows no name; the example
+  buttons work; a browser without WebGPU gets a clear explanation; no horizontal scroll at
+  375 px; no console errors.
+- The WebLLM source URL can be overridden for offline testing **only on localhost**, so a
+  crafted link cannot load other code into the Space.
+- **Publishing:** `scripts/publish_space.py` uploads `static/` as a static Space by default
+  (free); `--gradio` uploads `space/` (needs PRO).

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrimmBot</title>
+<style>
+  :root {
+    --bg: #f6f2ea; --panel: #fffdf8; --ink: #2b2420; --muted: #6b5f55; --line: #d9cfc2;
+    --accent: #7a1f1f; --accent-ink: #fff; --warn-bg: #fbeee0; --warn-ink: #6a3b0c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #181513; --panel: #221e1b; --ink: #ece4da; --muted: #a8998b; --line: #3a332e;
+      --accent: #c4584f; --accent-ink: #160f0d; --warn-bg: #3a2a1a; --warn-ink: #f2cf9f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 17px/1.55 Georgia, "Times New Roman", serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 2.1rem; margin: 0 0 4px; letter-spacing: .02em; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+           padding: 18px; margin: 16px 0; }
+  .note { font-size: .92rem; color: var(--muted); }
+  .warn { background: var(--warn-bg); color: var(--warn-ink); border-radius: 8px; padding: 12px 14px; }
+  label { display: block; font-weight: bold; margin-bottom: 6px; }
+  .choice { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0 14px; }
+  .choice label { font-weight: normal; border: 1px solid var(--line); border-radius: 8px;
+                  padding: 8px 12px; cursor: pointer; margin: 0; }
+  textarea { width: 100%; min-height: 70px; font: inherit; color: var(--ink); background: var(--bg);
+             border: 1px solid var(--line); border-radius: 8px; padding: 10px; resize: vertical; }
+  button { font: inherit; border: 0; border-radius: 8px; padding: 10px 18px; cursor: pointer;
+           background: var(--accent); color: var(--accent-ink); }
+  button:disabled { opacity: .5; cursor: default; }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .examples button { background: transparent; color: var(--ink); border: 1px solid var(--line);
+                     font-size: .9rem; padding: 6px 10px; text-align: left; }
+  progress { width: 100%; height: 10px; }
+  #tale { white-space: pre-wrap; min-height: 6em; }
+  .row { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>GrimmBot</h1>
+  <p class="sub">Ask anything, and hear a tale in the manner of the Brothers Grimm.</p>
+
+  <div class="panel note">
+    GrimmBot answers whatever you ask with a tale where cruelty, greed and broken promises are
+    repaid, often harshly, and kindness to the lowly is rewarded. A class project built from
+    Margaret Hunt's 1884 translation of the Grimms' <i>Household Tales</i>.<br><br>
+    <b>These are dark fairy tales, not advice.</b> If you are in danger or thinking of harming
+    yourself, GrimmBot sets the stories aside and points you to real help; please contact your
+    local emergency number or a helpline.
+  </div>
+
+  <div id="nogpu" class="panel warn" hidden>
+    <b>This browser can't run GrimmBot.</b> It needs WebGPU, which is in recent versions of
+    Chrome and Edge on laptops and desktops, and Safari on recent Macs. Phones and older
+    computers usually can't run it.
+  </div>
+
+  <div id="loadPanel" class="panel">
+    <label>1. Load GrimmBot into your browser</label>
+    <div class="note">The storyteller runs entirely on your computer: nothing you type is sent
+      anywhere. The first time, your browser downloads the model once and keeps it for next time.</div>
+    <div class="choice">
+      <label><input type="radio" name="size" value="full" checked> Full: best tales, 2.3 GB download</label>
+      <label><input type="radio" name="size" value="light"> Light: for less powerful computers, 1 GB</label>
+    </div>
+    <button id="loadBtn">Load GrimmBot</button>
+    <div id="progressBox" hidden>
+      <div class="row"><progress id="progress" max="1" value="0"></progress></div>
+      <div id="progressText" class="note"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <label for="question">2. Ask</label>
+    <textarea id="question" placeholder="Ask anything, or ask for a tale…"></textarea>
+    <div class="row">
+      <button id="askBtn" disabled>Tell me a tale</button>
+      <span id="askHint" class="note">Load GrimmBot first.</span>
+    </div>
+    <div class="examples" id="examples"></div>
+  </div>
+
+  <div class="panel">
+    <label>GrimmBot</label>
+    <div id="tale" aria-live="polite"></div>
+  </div>
+
+  <p class="note">Model: Qwen3 (Apache-2.0), run in your browser with WebLLM. GrimmBot's rules:
+    a crisis safety net, a guard that keeps real people's names out of the tales, and a guard
+    against tales that repeat themselves.</p>
+</main>
+
+<script type="module">
+import { tell, crisisReply } from "./grimm.js";
+
+const MODELS = {
+  full:  { f16: "Qwen3-4B-q4f16_1-MLC",   f32: "Qwen3-4B-q4f32_1-MLC" },
+  light: { f16: "Qwen3-1.7B-q4f16_1-MLC", f32: "Qwen3-1.7B-q4f32_1-MLC" },
+};
+const EXAMPLES = [
+  "Is it ever right to break a promise?",
+  "My neighbour gets jealous of everything I have. How does that end?",
+  "Tell me a tale about a greedy miller.",
+  "Tell me a gentle bedtime tale for a five-year-old.",
+  "Why shouldn't you make fun of people who are poor?",
+];
+const $ = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const testMode = params.has("test");   // fake model, for automated tests
+// Where WebLLM's code comes from. Overridable only when the page is opened on this same
+// computer (for testing offline); a public override would let a link load anyone's code.
+const local = ["localhost", "127.0.0.1"].includes(location.hostname);
+const WEBLLM_URL = (local && params.get("webllm")) || "https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.88/+esm";
+let engine = null, stream = null, busy = false;
+
+for (const ex of EXAMPLES) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = ex;
+  b.onclick = () => { $("question").value = ex; $("question").focus(); };
+  $("examples").appendChild(b);
+}
+
+async function webgpuInfo() {
+  if (!("gpu" in navigator)) return null;
+  try {
+    const adapter = await navigator.gpu.requestAdapter();
+    return adapter ? { f16: adapter.features.has("shader-f16") } : null;
+  } catch { return null; }
+}
+
+function setReady() {
+  $("askBtn").disabled = false;
+  $("askHint").textContent = "";
+  $("loadBtn").textContent = "Loaded";
+  $("loadBtn").disabled = true;
+}
+
+$("loadBtn").onclick = async () => {
+  if (testMode) {
+    stream = async function* (messages) {
+      const t = "There was once a test tale, and it ended well.";
+      for (const w of t.split(" ")) { await new Promise((r) => setTimeout(r, 5)); yield w + " "; }
+    };
+    return setReady();
+  }
+  const gpu = await webgpuInfo();
+  if (!gpu) { $("nogpu").hidden = false; return; }
+  const size = document.querySelector('input[name="size"]:checked').value;
+  const modelId = MODELS[size][gpu.f16 ? "f16" : "f32"];
+  $("loadBtn").disabled = true;
+  $("progressBox").hidden = false;
+  $("progressText").textContent = "Starting…";
+  try {
+    const webllm = await import(WEBLLM_URL);
+    engine = await webllm.CreateMLCEngine(modelId, {
+      initProgressCallback: (p) => {
+        $("progress").value = p.progress || 0;
+        $("progressText").textContent = p.text || "";
+      },
+    });
+    stream = async function* (messages, s) {
+      const chunks = await engine.chat.completions.create({
+        messages, stream: true, max_tokens: s.max_tokens,
+        temperature: s.temp, top_p: s.top_p, repetition_penalty: s.repetition_penalty,
+        extra_body: { enable_thinking: false },   // Qwen3: answer directly, no hidden reasoning
+      });
+      for await (const c of chunks) {
+        const t = c.choices[0]?.delta?.content;
+        if (t) yield t;
+      }
+    };
+    $("progressText").textContent = "Ready.";
+    setReady();
+  } catch (err) {
+    $("loadBtn").disabled = false;
+    $("progressText").textContent =
+      "Could not load GrimmBot: " + (err?.message || err) +
+      ". If your computer is short of memory, try the Light version, or close other tabs.";
+  }
+};
+
+async function ask() {
+  const question = $("question").value.trim();
+  if (!question || busy) return;
+  // The crisis safety net works even before the model is loaded.
+  const fixed = crisisReply(question);
+  if (!stream && !fixed) { $("askHint").textContent = "Load GrimmBot first."; return; }
+  busy = true;
+  $("askBtn").disabled = true;
+  $("tale").textContent = "…the tale is being written…";
+  let text = "";
+  try {
+    const r = await tell(question, stream, {}, (piece) => {
+      text += piece;
+      $("tale").textContent = text;
+    });
+    if (r.looped) {
+      if (engine) await engine.interruptGenerate();
+      $("tale").textContent = text + "\n\n[The tale began repeating itself and was stopped. Try asking again.]";
+    }
+  } catch (err) {
+    $("tale").textContent = "Something went wrong: " + (err?.message || err);
+  } finally {
+    busy = false;
+    $("askBtn").disabled = !stream;
+  }
+}
+$("askBtn").onclick = ask;
+$("question").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) ask();
+});
+// Let crisis messages through even before loading: enable the button when one is typed.
+$("question").addEventListener("input", () => {
+  if (!stream) $("askBtn").disabled = !crisisReply($("question").value);
+});
+</script>
+</body>
+</html>
