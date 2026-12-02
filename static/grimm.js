@@ -39,7 +39,7 @@ export function looping(text) {
   for (let i = 0; i + DATA.loopWords <= words.length; i++) {
     const key = words.slice(i, i + DATA.loopWords).join(" ");
     const n = (seen.get(key) || 0) + 1;
-    if (n >= 3) return true;
+    if (n >= DATA.loopRepeats) return true;
     seen.set(key, n);
   }
   return false;
@@ -55,8 +55,22 @@ export function namesIn(message) {
   return [...names].sort();
 }
 
+// True when a reply has (almost) no capital letters: the browser model sometimes writes a
+// whole tale in lowercase.
+function allLowercase(text) {
+  const letters = text.replace(/[^A-Za-z]/g, "");
+  return letters.length > 0 && (letters.match(/[A-Z]/g) || []).length < letters.length / 200;
+}
+
+function nameRegex(n, flags) {
+  return new RegExp("\\b" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", flags);
+}
+
+// Names the tale uses. Normally only a capitalised "Dave" counts (so the name "Will" does not
+// catch the word "will"); in an all-lowercase tale "dave" counts too.
 function uses(names, text) {
-  return names.filter((n) => new RegExp("\\b" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(text));
+  const flags = allLowercase(text) ? "i" : "";
+  return names.filter((n) => nameRegex(n, flags).test(text));
 }
 
 async function generate(stream, messages, settings, onText) {
@@ -93,7 +107,7 @@ export async function tell(userMessage, stream, settings = {}, onText = null) {
     if (uses(names, r.text).length === 0) break;
   }
   let text = r.text;
-  for (const n of uses(names, text)) text = text.replace(new RegExp("\\b" + n + "\\b", "g"), "the fellow");
+  for (const n of uses(names, text)) text = text.replace(nameRegex(n, allLowercase(text) ? "gi" : "g"), "the fellow");
   if (onText) onText(text);
   return { text, kind: "tale", looped: r.looped, renamed: names };
 }
@@ -126,4 +140,19 @@ export async function* withoutThinking(pieces) {
     const rest = buf.replace(/^\s*<think>[\s\S]*?(<\/think>|$)\s*/, "");
     if (rest) yield rest;
   }
+}
+
+// Display repair for tales written in lowercase: capitalise the start of the tale, of each
+// paragraph and of each sentence, and "i" on its own. A tale that has its capitals is left
+// exactly as it is (the old translation writes "Ah! thou…" mid-sentence). After '!"' or '?"'
+// the next word is left alone, because in these tales it is usually "said he".
+export function fixCasing(text) {
+  if (!allLowercase(text)) return text;
+  const up = (_, pre, ch) => pre + ch.toUpperCase();
+  return text
+    .replace(/^(\s*["'“‘(]*)([a-z])/, up)                         // start of the tale
+    .replace(/(\n\s*["'“‘(]*)([a-z])/g, up)                       // start of a paragraph
+    .replace(/((?<!\.)[.!?]\s+["'“‘(]*)([a-z])/g, up)               // after . ! ? (not "...")
+    .replace(/((?<!\.)\.["'”’)]+\s+["'“‘(]*)([a-z])/g, up)          // after ." or .)
+    .replace(/\bi(?=\b(?:'(?:m|ll|ve|d))?(?![\w'-]))/g, "I");     // i, i'm, i'll, i've, i'd
 }

@@ -30,7 +30,8 @@ DEFAULTS = {
     "repetition_context": 256,    # ...within the last ~200 words (a whole paragraph)
     "max_tokens": 1800,
 }
-LOOP_WORDS = 50                   # a 50-word run seen 3 times is a loop (never happens in the real tales)
+LOOP_WORDS = 50                   # a 50-word run seen LOOP_REPEATS times is a loop...
+LOOP_REPEATS = 2                  # ...no real or new tale repeats a 50-word run even twice
 LIST_WINDOW, LIST_MAX = 120, 20   # 20+ "and the/a" in 120 words is a runaway list (real tales: at most 6)
 
 
@@ -52,7 +53,7 @@ def looping(text):
     for i in range(len(words) - LOOP_WORDS + 1):
         key = " ".join(words[i:i + LOOP_WORDS])
         seen[key] = seen.get(key, 0) + 1
-        if seen[key] >= 3:
+        if seen[key] >= LOOP_REPEATS:
             return True
     return False
 

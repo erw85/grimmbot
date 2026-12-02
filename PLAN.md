@@ -926,3 +926,27 @@ browser-ready model); (3) Hugging Face PRO (about $9/month), with which `space/`
 The tale itself was coherent but soft, and mentioned "the gods", "priests" and "heaven":
 the browser model is Qwen3-4B, not the Instruct-2507 version tested on the Mac, and follows
 the no-religion rule less reliably.
+
+**Second live run (user, 2026-12-02): still lowercase, and a loop.**
+- The think block was gone, but the tale was lowercase **from the first word**, so the
+  repetition penalty (fix 2 above) was not the cause, or not the only one: a penalty cannot
+  act on the first word. WebLLM's own settings for these models are ordinary (temperature
+  0.6, top_p 0.95, no penalties, the standard Qwen3 template), so the cause is in the
+  browser model itself (Qwen3-4B or 1.7B in WebLLM's 4-bit build), not in GrimmBot's
+  settings. It could not be reproduced here: the browser in this container has no GPU and
+  ran out of storage for the model.
+- **Display repair:** `fixCasing()` in `grimm.js`. When a tale has (almost) no capitals
+  (fewer than 1 per 200 letters), the page capitalises the start of the tale, of each
+  paragraph and of each sentence, and "i" on its own. Tested on all 244 real and new tales:
+  none is changed (they have their capitals). After `!"` / `?"` the next word is left alone,
+  since it is usually "said he". Names of people and places inside sentences stay lowercase.
+- The name guard now also catches a lowercase "dave" in an all-lowercase tale (a capitalised
+  tale still needs "Dave", so the name "Will" never catches the word "will").
+- **Loop:** the same paragraph came three times, but the first copy differed by one word
+  ("hut" / "basket"), so a 50-word run was seen only twice and the guard (3 times) did not
+  fire. Calibration on the 244 real and new tales: a 50-word run seen **twice** never occurs
+  (40 words twice: 2 tales; 30 words twice: 10). The guard now fires on the second time
+  (`LOOP_REPEATS = 2` in `grimm_core.py`, shared with the browser through `grimm_data.js`),
+  in both the Mac app and the browser. It would have stopped this tale one copy sooner.
+- Re-checked: parity with Python on 286 messages and 220 loop texts (0 mismatches), the page
+  tests, and the name guard.

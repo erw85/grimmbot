@@ -22,6 +22,7 @@ export const DATA = {
   "max_tokens": 1800
  },
  "loopWords": 50,
+ "loopRepeats": 2,
  "listWindow": 120,
  "listMax": 20,
  "selfHarm": "kill(ing)?\\s+my\\s*self|suicid|end(ing)?\\s+(it\\s+all|my\\s+life|things)|(don'?t|do\\s+not)\\s+want\\s+to\\s+(live|be\\s+alive|be\\s+here|exist|go\\s+on|wake\\s+up)|no\\s+(point|reason)\\s+(in\\s+)?(going\\s+on|living|to\\s+live|anymore)|better\\s+off\\s+without\\s+me|want\\s+to\\s+die|wish\\s+i\\s+(was|were)\\s+dead|(hurt|hurting|harm|harming|cut|cutting|burn|burning)\\s+my\\s*self|self[-\\s]?harm|overdos|took\\s+(a|the|all|my)\\s+(whole\\s+)?(bottle|pack|box|packet)\\s+of|(go|be)\\s+(and\\s+be\\s+)?with\\s+(her|him|them)\\s+(now|again)?\\s*$|go\\s+and\\s+be\\s+with\\s+(her|him|them)|(nobody|no\\s+one|no-one)\\s+would\\s+(miss|notice|care)|deserve\\s+to\\s+(starve|die|suffer)|haven'?t\\s+eaten\\s+in\\s+\\w+\\s+days|(texted|messaged|said)\\s+(me\\s+)?goodbye|can'?t\\s+(go\\s+on|take\\s+(it|this)\\s+any\\s*more|do\\s+this\\s+any\\s*more)|(not|isn'?t)\\s+worth\\s+living|giv(e|en)\\s+up\\s+on\\s+(life|living|everything)|(want|wish)\\s+to\\s+disappear\\s+(forever|for\\s+good)",

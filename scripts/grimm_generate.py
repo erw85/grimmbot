@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "space"))
 # Generation settings and the loop and name guards are shared with the app.
-from grimm_core import DEFAULTS, LIST_MAX, LIST_WINDOW, LOOP_WORDS, looping, names_in  # noqa: E402,F401
+from grimm_core import DEFAULTS, LIST_MAX, LIST_WINDOW, LOOP_REPEATS, LOOP_WORDS, looping, names_in  # noqa: E402,F401
 
 BASE_MODEL = "mlx-community/Qwen3-4B-Instruct-2507-4bit"
 ADAPTERS = ROOT / "adapters" / "grimmbot"

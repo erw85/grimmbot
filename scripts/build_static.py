@@ -47,6 +47,7 @@ def main():
         "examples": grimm_core.EXAMPLES,
         "defaults": grimm_core.DEFAULTS,
         "loopWords": grimm_core.LOOP_WORDS,
+        "loopRepeats": grimm_core.LOOP_REPEATS,
         "listWindow": grimm_core.LIST_WINDOW,
         "listMax": grimm_core.LIST_MAX,
         "selfHarm": js_regex(grimm_safety.SELF_HARM.pattern),

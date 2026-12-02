@@ -99,7 +99,7 @@
 </main>
 
 <script type="module">
-import { tell, crisisReply, withoutThinking } from "./grimm.js";
+import { tell, crisisReply, withoutThinking, fixCasing } from "./grimm.js";
 
 const MODELS = {
   full:  { f16: "Qwen3-4B-q4f16_1-MLC",   f32: "Qwen3-4B-q4f32_1-MLC" },
@@ -211,11 +211,11 @@ async function ask() {
   try {
     const r = await tell(question, stream, {}, (piece) => {
       text += piece;
-      $("tale").textContent = text;
+      $("tale").textContent = fixCasing(text);
     });
     if (r.looped) {
       if (engine) await engine.interruptGenerate();
-      $("tale").textContent = text + "\n\n[The tale began repeating itself and was stopped. Try asking again.]";
+      $("tale").textContent = fixCasing(text) + "\n\n[The tale began repeating itself and was stopped. Try asking again.]";
     }
   } catch (err) {
     $("tale").textContent = "Something went wrong: " + (err?.message || err);
