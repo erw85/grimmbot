@@ -855,3 +855,13 @@ then generation with loop and runaway-list guards, then name guard
 Space from `space/` (Space card in `space/README.md`: what it is, how it works, limits).
 Free CPU hardware: a tale takes a few minutes; the Space sleeps after two days unused.
 **Before sharing publicly, re-check the helpline numbers in `space/grimm_safety.py`.**
+
+**Tested here with the real model through llama.cpp (2026-12-02, 4-core machine):** model
+download and load about 100 s; a 342-word tale in 100 s (the free Space has 2 vCPUs: expect
+about 3–4 minutes per tale); crisis safety net instant; web page works through Gradio's
+API. **Found and fixed:** the name guard first checked the tale *after* streaming it,
+so the page showed the tale naming "Dave" before replacing it. Now, when a message names
+someone, the "do not use the name" instruction goes in from the first attempt and the tale
+is held back and checked before anything is shown (one retry, then the name is replaced as a
+last resort); such tales arrive all at once. Tested with a fake engine for all three cases
+(obeys, disobeys twice, no names).

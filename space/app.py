@@ -86,23 +86,24 @@ def answer(message):
     if not message:
         yield "Ask me something, or ask for a tale."
         return
+    import threading
     pieces = []
     done = {}
 
-    def on_text(piece):
-        pieces.append(piece)
-
     # tell() calls on_text as the tale is written; run it in a thread so the page can
-    # show the tale as it grows.
-    import threading
-    worker = threading.Thread(target=lambda: done.update(tell(message, STREAM, on_text=on_text)))
+    # show the tale as it grows. (When the message names a real person, the tale is
+    # checked first and arrives all at once.)
+    worker = threading.Thread(target=lambda: done.update(tell(message, STREAM, on_text=pieces.append)))
     worker.start()
+    yield "…the tale is being written…"
     shown = 0
-    while worker.is_alive() or shown < len(pieces):
+    while True:
         worker.join(timeout=0.2)
         if len(pieces) > shown:
             shown = len(pieces)
             yield "".join(pieces)
+        if not worker.is_alive():
+            break
     text = "".join(pieces)
     if done.get("looped"):
         text += "\n\n[The tale began repeating itself and was stopped. Try asking again.]"

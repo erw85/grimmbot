@@ -92,13 +92,25 @@ def _generate(stream, messages, settings, on_text):
     return text, looped
 
 
+def _uses(names, text):
+    return sorted(n for n in names if re.search(r"\b" + re.escape(n) + r"\b", text))
+
+
 def tell(user_message, stream, settings=None, on_text=None):
     """Answer one message.
 
     stream(messages, settings) must yield the model's reply in pieces of text; it is
-    the only part that differs between engines. on_text, if given, receives each
-    piece as it is produced. Returns a dict: text, kind ("crisis" or "tale"),
-    looped (bool), renamed (names the name guard removed).
+    the only part that differs between engines. on_text, if given, receives the
+    reply as it is produced (piece by piece), except when the name guard is active.
+
+    Name guard: when the message names a real person ("my coworker Dave"), the
+    instruction not to use the name goes in from the first attempt, and the tale is
+    held back and checked before anything is shown. If it still uses the name it is
+    told once more, and as a last resort the name is replaced, so a tale that names a
+    real person is never displayed.
+
+    Returns a dict: text, kind ("crisis" or "tale"), looped (bool), renamed
+    (names the guard kept out of the tale).
     """
     fixed = crisis_reply(user_message)
     if fixed:
@@ -106,12 +118,19 @@ def tell(user_message, stream, settings=None, on_text=None):
             on_text(fixed)
         return {"text": fixed, "kind": "crisis", "looped": False, "renamed": []}
     s = {**DEFAULTS, **(settings or {})}
-    text, looped = _generate(stream, messages_for(user_message), s, on_text)
-    used = sorted(n for n in names_in(user_message) if re.search(r"\b" + re.escape(n) + r"\b", text))
-    if used:
-        if on_text:
-            on_text("\n\n[telling it again without the name " + ", ".join(used) + "]\n\n")
-        note = (f"\n\n(Do not use the name {', '.join(used)} anywhere in the tale; "
-                "call that person by what they are instead.)")
-        text, looped = _generate(stream, messages_for(user_message + note), s, on_text)
-    return {"text": text, "kind": "tale", "looped": looped, "renamed": used}
+    names = names_in(user_message)
+    if not names:
+        text, looped = _generate(stream, messages_for(user_message), s, on_text)
+        return {"text": text, "kind": "tale", "looped": looped, "renamed": []}
+
+    note = (f"\n\n(Do not use the name {', '.join(sorted(names))} anywhere in the tale; "
+            "call that person by what they are instead.)")
+    for _ in range(2):
+        text, looped = _generate(stream, messages_for(user_message + note), s, None)
+        if not _uses(names, text):
+            break
+    for n in _uses(names, text):
+        text = re.sub(r"\b" + re.escape(n) + r"\b", "the fellow", text)
+    if on_text:
+        on_text(text)
+    return {"text": text, "kind": "tale", "looped": looped, "renamed": sorted(names)}

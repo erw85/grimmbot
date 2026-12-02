@@ -33,7 +33,9 @@ A class project built from Margaret Hunt's 1884 English translation of the Grimm
   in danger or thinking of harming themselves gets a fixed reply with emergency numbers
   and helplines; the model is never asked.
 - **Name guard** (`grimm_core.py`): if you name a real person ("my coworker Dave"), the
-  tale is told without that name, so it never punishes a real, named person.
+  model is told not to use the name, and the tale is checked before it is shown, so it
+  never punishes a real, named person. (Such tales appear all at once rather than word
+  by word.)
 - **Loop guard:** stops a tale that starts repeating itself.
 
 ## Limits
