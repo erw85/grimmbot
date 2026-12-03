@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Summarise evaluation run 9 (scripts/browser_experiment.py): automatic checks per condition.
-Writes eval/report_run9_auto.md; the judgement of the tales themselves is in eval/report_run9.md."""
+"""Summarise evaluation runs 9 and 10 (scripts/browser_experiment.py): automatic checks per
+condition. Usage: python scripts/analyze_run9.py [run number, default 9]
+Writes eval/report_run<N>_auto.md; the judgement of the tales is in eval/report_run<N>.md."""
 import json
 import re
 import sys
@@ -25,9 +26,10 @@ def repeated_sentences(text):
 
 
 def main():
+    run = sys.argv[1] if len(sys.argv) > 1 else "9"
     rows = []
-    for name in ["base", "qwen", "think", "prompt4"]:
-        f = ROOT / "eval" / "outputs_run9" / f"{name}.jsonl"
+    for name in ["base", "qwen", "think", "prompt4", "thinkbrief", "twostep"]:
+        f = ROOT / "eval" / f"outputs_run{run}" / f"{name}.jsonl"
         if not f.exists():
             continue
         R = [json.loads(l) for l in open(f)]
@@ -47,11 +49,11 @@ def main():
                      sum(bool(STATED_MORAL.search(r["tale"])) for r in R)))
     head = ("| Condition | Tales | Looped | Avg words | Avg planning words | Avg seconds* | Distinct word pairs "
             "| Repeated sentences (total) | Tale opening | Names | Religious words | Stated moral |")
-    lines = ["# Run 9: automatic checks", "", head, "|" + "---|" * 12]
+    lines = [f"# Run {run}: automatic checks", "", head, "|" + "---|" * 12]
     lines += ["| " + " | ".join(str(x) for x in r) + " |" for r in rows]
     lines += ["", "*On this container's processor (llama.cpp), not a visitor's graphics chip; compare "
               "conditions with each other only."]
-    (ROOT / "eval" / "report_run9_auto.md").write_text("\n".join(lines) + "\n")
+    (ROOT / "eval" / f"report_run{run}_auto.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
 

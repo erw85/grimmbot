@@ -67,6 +67,21 @@ exact prompt and its way of sampling, 8 questions per condition. Full report:
 Also found: a scene repeated with one word changed each time slipped past the loop guard,
 which only caught exact repeats. The guard now catches it (problem 10 above).
 
+## Evaluation run 10: a shorter planning pause
+
+On the user's M1 Mac the planning pause was **100 seconds** (plans average about 570 tokens,
+at about 6 tokens a second). Full report: [eval/report_run10.md](eval/report_run10.md).
+
+| What we tried | Planning pause (est.) | Coherent tales | Verdict |
+|---|---|---|---|
+| Planning, as on the website | about 100 s (measured) | 6 / 8 | Best tales, long wait |
+| Ask for a brief plan | about 90 s | 4 / 8 | The model ignores the request |
+| A separate short plan (at most six lines), then the tale | about 17 s | 3 / 8 | Fast, but tales no better than with no plan |
+| No plan | 0 s | 3 / 8 | Fast, weaker tales |
+
+Shorter tales would cut the total time but hardly the wait people notice: at this speed
+the tale appears about as fast as people read it.
+
 ## Not tried (yet)
 
 - **The Mac's stronger model in the browser** (Qwen3-4B-Instruct-2507). Copies of its

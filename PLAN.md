@@ -1055,3 +1055,12 @@ the user's (wait time against quality).
 - Tests: plan hiding (split pieces, empty block, no block, overflow), the page with a fake
   model that plans and one whose plan never ends, the capitals repair, the name guard and
   the earlier page tests: all pass.
+
+**Evaluation run 10 (2026-12-03): shortening the planning pause.** The user measured a
+100-second planning pause on the M1 Mac (about 5.7 tokens/s for run 9's 573-token plans).
+Tested: thinking with a "plan briefly" instruction (510 tokens, about 90 s; 4/8 coherent)
+and a separate capped planning request (95 tokens, about 17 s; 3/8 coherent, no better than
+no plan, softer and more moralising). A first planning prompt with example characters made
+every plan copy them; rewritten without examples. No shortcut keeps the benefit of the long
+plan. Report: eval/report_run10.md; summary: BROWSER.md. Decision for the user: keep the
+long plan, drop it, or let visitors choose.
