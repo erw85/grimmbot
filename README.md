@@ -49,16 +49,13 @@ so install one with [Homebrew](https://brew.sh):
 brew install python@3.12
 ```
 
-Clone the repository and switch to the working branch:
+Clone the repository:
 
 ```bash
 git clone https://github.com/erw85/grimmbot.git
 ```
 ```bash
 cd grimmbot
-```
-```bash
-git checkout claude/modest-albattani-lybf9d
 ```
 
 Create a virtual environment and install the dependencies:

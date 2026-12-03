@@ -1079,3 +1079,10 @@ faster than Full (planning pause on the M1 roughly 45 s instead of 100). Coheren
 Light without plan 0/8 (2 loops), Light with plan 2/8 (0 loops), against Full with plan 6/8.
 Full stays the default; Light (which also plans) remains the option for smaller computers.
 Report: eval/report_run11.md.
+
+### 2026-12-03: moving to `main`
+
+Opened pull request https://github.com/erw85/grimmbot/pull/1 to merge the working branch
+into `main`, so visitors to the repository see the finished project. The guides no longer
+switch to the working branch after cloning; TRAINING.md section 4 tells an existing copy
+how to switch to `main` once.

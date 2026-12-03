@@ -131,17 +131,25 @@ cd ~
 git clone https://github.com/erw85/grimmbot.git
 ```
 
-It prints a few lines ending in `done.` Now go into the folder and switch to the
-version with the training data:
+It prints a few lines ending in `done.` Now go into the folder:
 
 ```bash
 cd grimmbot
 ```
-```bash
-git checkout claude/modest-albattani-lybf9d
-```
 
-It should say `Switched to a new branch 'claude/modest-albattani-lybf9d'`.
+**Already have the folder from before?** It may still be on the old working branch
+(`claude/modest-albattani-lybf9d`), where the project was built before it moved to
+`main`. Switch it over once, one command at a time:
+
+```bash
+cd ~/grimmbot
+```
+```bash
+git checkout main
+```
+```bash
+git pull
+```
 
 ## 5. Set up the training tools (once, about 5 minutes)
 
@@ -361,7 +369,7 @@ git commit -m "Add evaluation answers"
 git push
 ```
 
-The last command ends with a line containing `claude/modest-albattani-lybf9d`.
+The last command ends with a line containing `main`.
 Then tell me they're up, and I'll read and analyse them.
 
 ## 11. Version 2: retrain with the improved data (about 3 hours)
