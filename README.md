@@ -18,6 +18,49 @@ safety net, a name guard and loop guards (`space/`). Fine-tuning on the tales wa
 twice and taught the voice but broke the storytelling; the full story, with eight
 evaluation runs, is in [PLAN.md](PLAN.md).
 
+## Credits
+
+GrimmBot stands on the work of many others.
+
+**The tales**
+- *Kinder- und Hausmärchen*, collected by Jacob and Wilhelm Grimm (1812–1857).
+- English translation by **Margaret Hunt**, *Grimm's Household Tales* (1884), public
+  domain. Text from **Project Gutenberg** (eBook #5314), in a scan from the
+  **Internet Archive** (`grimm10ap.epub`).
+
+**The storyteller**
+- **Qwen3** language models by the **Qwen team at Alibaba Cloud** (Apache-2.0):
+  - on the Mac: Qwen3-4B-Instruct-2507, in the 4-bit MLX conversion by the
+    **MLX Community** (`mlx-community/Qwen3-4B-Instruct-2507-4bit`);
+  - on computers without an Apple chip: the GGUF conversion by **Unsloth**
+    (`unsloth/Qwen3-4B-Instruct-2507-GGUF`);
+  - on the website: Qwen3-4B and Qwen3-1.7B, in the browser builds by the
+    **MLC team** (`mlc-ai/Qwen3-4B-q4f32_1-MLC`, `mlc-ai/Qwen3-1.7B-q4f32_1-MLC`).
+- The model files are downloaded from **Hugging Face**, which hosts them.
+
+**Software**
+- **MLX** and **mlx-lm** by Apple's machine learning research team (MIT): runs the model on
+  a Mac, and was used for the fine-tuning experiments.
+- **WebLLM** by the MLC team (Apache-2.0): runs the model in the browser through WebGPU.
+- **llama.cpp** by Georgi Gerganov and contributors (MIT), with the **llama-cpp-python**
+  bindings by Andrei Betlen (MIT): runs the model on other computers and in the
+  evaluations.
+- **Gradio** by Hugging Face (Apache-2.0): the Mac app's web page.
+- **wordfreq** by Robyn Speer: word frequencies used to check OCR fixes in the source text.
+
+**The website**
+- Typefaces from **Google Fonts** (SIL Open Font License): **IM Fell English**, digitised
+  by Igino Marini from the Fell types, and **EB Garamond** by Georg Duffner and Octavio
+  Pardo.
+- Hosted free by **GitHub Pages**.
+
+**Made with Claude**
+- GrimmBot was built in conversations with **Claude** (Anthropic) in Claude Code. Claude
+  wrote the code, the storytelling instructions, the tale tags, the 50 new tales used in
+  the fine-tuning experiments and the crisis replies, and ran the evaluations. The project
+  owner directed the work, ran the training and tests on their Mac, and made the decisions
+  recorded in [PLAN.md](PLAN.md).
+
 ## Layout
 
 | Path | What it is |
