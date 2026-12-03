@@ -1086,3 +1086,10 @@ Opened pull request https://github.com/erw85/grimmbot/pull/1 to merge the workin
 into `main`, so visitors to the repository see the finished project. The guides no longer
 switch to the working branch after cloning; TRAINING.md section 4 tells an existing copy
 how to switch to `main` once.
+
+### 2026-12-03: credits
+
+Added a Credits section to README.md (the Grimms and Margaret Hunt's translation, Project
+Gutenberg and the Internet Archive; the Qwen models and the MLX Community, Unsloth and MLC
+builds; MLX, WebLLM, llama.cpp, Gradio, wordfreq; the fonts; GitHub Pages; Claude), and a
+short credits line with a link to it in the website's footer.
