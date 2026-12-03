@@ -83,7 +83,9 @@ Shorter tales would cut the total time but hardly the wait people notice: at thi
 the tale appears about as fast as people read it.
 
 **Decision (2026-12-03):** keep the long plan: better tales are worth the wait. The page now
-tells visitors the tale often takes a minute or two to begin.
+tells visitors the tale often takes a minute or two to begin. A progress bar shows how far the
+plan has got ("has just begun", "is about halfway", "is nearly done", then "the tale is
+being written"), filling towards the average plan length (about 600 pieces).
 
 ## Not tried (yet)
 

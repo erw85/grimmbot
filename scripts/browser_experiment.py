@@ -13,6 +13,7 @@ Conditions (8 questions each, the same random seed per question across condition
   think    test 2: thinking on: the model plans privately first (hidden on the website)
   prompt4  test 3: prompting/system_prompt_fewshot_v4_browser.txt, tuned for this model
   thinkbrief  shorter planning (run 10): thinking on, the prompt asks for a brief plan
+  (run 11: the same base and think conditions with the Light model, Qwen3-1.7B, via --gguf)
   twostep     shorter planning (run 10): a separate planning call (at most 160 tokens, six
               lines), then the tale with thinking off and the plan attached to the question
 

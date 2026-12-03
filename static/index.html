@@ -121,6 +121,9 @@
   #tale { white-space: pre-wrap; min-height: 6em; font: 1.12rem/1.7 var(--tale); color: var(--bone); }
   #tale::first-letter { font: 3.1em/.9 var(--display); color: var(--candle); float: left;
                          margin: .06em .1em 0 0; }
+  #planBox { text-align: center; margin: 4px 0 14px; }
+  #planText { font: italic 1rem/1.4 var(--tale); color: var(--lichen); margin-bottom: 10px; }
+  #planBar { max-width: 360px; }
   #tale.empty { color: var(--lichen); font-style: italic; text-align: center; }
   #tale.empty::first-letter { font: inherit; color: inherit; float: none; margin: 0; }
 
@@ -229,6 +232,10 @@
       <path d="M90 1 L98 9 L90 17 L82 9 Z"/><path d="M74 9 L80 3 M74 9 L80 15 M106 9 L100 3 M106 9 L100 15"/>
       <circle cx="90" cy="9" r="2.6"/>
     </svg>
+    <div id="planBox" hidden>
+      <div id="planText" aria-live="polite"></div>
+      <progress id="planBar" max="1" value="0" aria-label="Planning the tale"></progress>
+    </div>
     <div id="tale" class="empty" aria-live="polite">Your tale will appear here.</div>
   </div>
 </main>
@@ -291,13 +298,26 @@ async function webgpuInfo() {
   } catch { return null; }
 }
 
-// While the model plans (hidden), show how long it has been thinking.
+// While the model plans (hidden), a progress bar shows how far the plan has got. Plans
+// average about 570 pieces (eval/report_run9.md), so the bar fills towards PLAN_TYPICAL and
+// waits just short of the end if a plan runs long.
+const PLAN_TYPICAL = 600;
 let planStart = 0;
+function planStatus(text, value) {
+  $("planBox").hidden = false;
+  $("planText").textContent = text;
+  $("planBar").value = value;
+}
 function showPlanning(n) {
   if (!planStart) planStart = Date.now();
   const secs = Math.round((Date.now() - planStart) / 1000);
-  $("tale").className = "empty";
-  $("tale").textContent = "…the storyteller is planning the tale… " + (secs >= 3 ? secs + " s" : "");
+  const done = Math.min(n / PLAN_TYPICAL, 0.97);
+  const stage = done < 0.3 ? "has just begun" : done < 0.7 ? "is about halfway" : "is nearly done";
+  planStatus("The storyteller is planning the tale: the plan " + stage +
+             (secs >= 3 ? " · " + secs + " s" : ""), done);
+}
+function showPlanned() {
+  planStatus("The plan is ready; the tale is being written…", 1);
 }
 
 function setReady() {
@@ -312,14 +332,14 @@ $("loadBtn").onclick = async () => {
     const overflow = params.get("test") === "overflow";
     stream = async function* (messages) {
       async function* fake(plan) {
-        const planPieces = plan ? (overflow ? Array(50).fill("plan ") : ["<thi", "nk>\nThe ", "plot.", "\n</th", "ink>\n\n"])
+        const planPieces = plan ? (overflow ? Array(50).fill("plan ") : ["<thi", "nk>\n", ...Array(params.get("plan") ? 400 : 2).fill("plot "), "\n</th", "ink>\n\n"])
                                 : ["<think>\n\n</think>\n\n"];
         if (plan && overflow) planPieces.unshift("<think>");
         for (const p of [...planPieces, "There ", "was ", "once ", "a ", "test ", "tale, ", "and ", "it ", "ended ", "well."]) {
           await new Promise((r) => setTimeout(r, 5)); yield p;
         }
       }
-      const result = yield* withoutThinking(fake(true), { maxPlanning: 20, onPlanning: showPlanning });
+      const result = yield* withoutThinking(fake(true), { maxPlanning: overflow ? 20 : 1200, onPlanning: showPlanning, onPlanned: showPlanned });
       if (result === "overflow") yield* withoutThinking(fake(false));
     };
     return setReady();
@@ -361,7 +381,8 @@ $("loadBtn").onclick = async () => {
     }
     stream = async function* (messages, s) {
       const result = yield* withoutThinking(reply(messages, s, true),
-                                            { maxPlanning: MAX_PLANNING, onPlanning: showPlanning });
+                                            { maxPlanning: MAX_PLANNING, onPlanning: showPlanning,
+                                              onPlanned: showPlanned });
       if (result === "overflow") {               // the plan never ended: tell it without one
         await engine.interruptGenerate();
         yield* withoutThinking(reply(messages, s, false));
@@ -386,12 +407,14 @@ async function ask() {
   busy = true;
   $("askBtn").disabled = true;
   $("tale").className = "empty";
-  $("tale").textContent = "…the storyteller is planning the tale…";
+  $("tale").textContent = "";
+  planStatus("The storyteller is reading your question…", 0);
   planStart = 0;
   let text = "";
   try {
     const r = await tell(question, stream, {}, (piece) => {
       text += piece;
+      $("planBox").hidden = true;
       $("tale").className = "";
       $("tale").textContent = pretty(text);
     });
@@ -403,6 +426,7 @@ async function ask() {
     $("tale").className = "empty";
     $("tale").textContent = "Something went wrong: " + (err?.message || err);
   } finally {
+    $("planBox").hidden = true;
     busy = false;
     $("askBtn").disabled = !stream;
   }

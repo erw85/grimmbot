@@ -1067,3 +1067,9 @@ long plan, drop it, or let visitors choose.
 
 **Decision after run 10 (user, 2026-12-03): keep the long plan.** The page's note and
 TRAINING.md now say the tale can take a minute or two to begin (100 s measured on the M1).
+
+**Planning progress bar (2026-12-03).** The page shows "reading your question", then a bar
+that fills as the plan grows (towards 600 pieces, the average plan; it waits at 97% if a
+plan runs long), then "the plan is ready; the tale is being written" until the first words
+appear. `withoutThinking()` gained an `onPlanned` callback. Tested with fake models:
+normal, a long plan (`?test&plan=1`) and a plan that never ends (`?test=overflow`).
