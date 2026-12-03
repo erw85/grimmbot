@@ -1073,3 +1073,9 @@ that fills as the plan grows (towards 600 pieces, the average plan; it waits at 
 plan runs long), then "the plan is ready; the tale is being written" until the first words
 appear. `withoutThinking()` gained an `onPlanned` callback. Tested with fake models:
 normal, a long plan (`?test&plan=1`) and a plan that never ends (`?test=overflow`).
+
+**Evaluation run 11 (2026-12-03): Light model (Qwen3-1.7B) with planning.** About 2.3 times
+faster than Full (planning pause on the M1 roughly 45 s instead of 100). Coherent tales:
+Light without plan 0/8 (2 loops), Light with plan 2/8 (0 loops), against Full with plan 6/8.
+Full stays the default; Light (which also plans) remains the option for smaller computers.
+Report: eval/report_run11.md.

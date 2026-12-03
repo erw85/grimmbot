@@ -87,6 +87,21 @@ tells visitors the tale often takes a minute or two to begin. A progress bar sho
 plan has got ("has just begun", "is about halfway", "is nearly done", then "the tale is
 being written"), filling towards the average plan length (about 600 pieces).
 
+## Evaluation run 11: the Light model with planning
+
+The Light model (Qwen3-1.7B) is about 2.3 times faster, so its planning pause on an 8 GB M1
+would be roughly 45 seconds instead of 100. Full report: [eval/report_run11.md](eval/report_run11.md).
+
+| Model | Planning | Loops | Coherent tales |
+|---|---|---|---|
+| Full | yes (the website) | 2 / 8 | 6 / 8 |
+| Light | none | 2 / 8 | 0 / 8 |
+| Light | yes | 0 / 8 | 2 / 8 |
+
+Planning helps the Light model, but its tales still lose the moral logic, name their
+characters and state lessons. **Verdict:** Full stays the default; Light remains for
+computers that cannot run Full, and it plans first too.
+
 ## Not tried (yet)
 
 - **The Mac's stronger model in the browser** (Qwen3-4B-Instruct-2507). Copies of its
