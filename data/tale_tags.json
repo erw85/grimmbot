@@ -1,0 +1,3588 @@
+{
+ "tales": {
+  "1": {
+   "sha": "fe3b18bf70bc56eb",
+   "method": "manual",
+   "summary": "A princess promises a frog her companionship if he fetches her golden ball, then tries to break her word; her father forces her to keep it. When she hurls the frog against the wall he becomes a prince, and his faithful servant's iron bands burst for joy.",
+   "tone": "wonder",
+   "darkness": 1,
+   "moral_rules": [
+    "promise_binds"
+   ],
+   "moral": "A promise made in need must be kept, however loathsome the one you made it to.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "king's daughter",
+    "frog",
+    "king",
+    "faithful servant"
+   ],
+   "divine_actor": false
+  },
+  "2": {
+   "sha": "57390900db1ebed7",
+   "method": "manual",
+   "summary": "A cat persuades a mouse to keep house with her and secretly eats their winter store of fat, inventing christenings as excuses. When the mouse finds out and speaks, the cat swallows her.",
+   "tone": "fable",
+   "darkness": 2,
+   "moral_rules": [
+    "other"
+   ],
+   "moral": "Trust a smooth-talking predator and you will be eaten; that is the way of the world.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "cat",
+    "mouse"
+   ],
+   "divine_actor": false
+  },
+  "4": {
+   "sha": "9b51e6c56a1db528",
+   "method": "manual",
+   "summary": "A dull younger son sets out to learn how to shudder; he spends three nights in a haunted castle among corpses and ghosts without fear, wins the princess, and only learns to shudder when his wife pours cold water and fish over him.",
+   "tone": "comic",
+   "darkness": 1,
+   "moral_rules": [
+    "humble_win"
+   ],
+   "moral": "The simpleton who fears nothing wins the kingdom that the clever could not.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "youngest son",
+    "simpleton",
+    "sexton",
+    "king",
+    "ghosts"
+   ],
+   "divine_actor": false
+  },
+  "5": {
+   "sha": "22025fb6f964c434",
+   "method": "manual",
+   "summary": "A wolf disguises his voice and paws to trick seven kids into opening the door and swallows six. Their mother cuts them from his belly while he sleeps, fills it with stones, and he drowns in the well.",
+   "tone": "dark",
+   "darkness": 2,
+   "moral_rules": [
+    "cruelty_returns"
+   ],
+   "moral": "The wolf who deceives the innocent is undone by his own greed.",
+   "wrongdoers_fate": "Cut open, filled with stones, drowned in a well.",
+   "archetypes": [
+    "mother goat",
+    "wolf",
+    "youngest child"
+   ],
+   "divine_actor": false
+  },
+  "6": {
+   "sha": "5fb07314c0e53c73",
+   "method": "manual",
+   "summary": "Faithful John wins a golden princess for his young king and, warned by ravens, saves him three times, but is turned to stone for revealing why. The king beheads his own sons to bring John back to life, and John restores them.",
+   "tone": "wonder",
+   "darkness": 3,
+   "moral_rules": [
+    "innocent_endure"
+   ],
+   "moral": "Loyalty that sacrifices everything is restored by a master willing to sacrifice as much.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "faithful servant",
+    "young king",
+    "princess",
+    "ravens"
+   ],
+   "divine_actor": false
+  },
+  "8": {
+   "sha": "fea14f257cf0d327",
+   "method": "manual",
+   "summary": "A musician tricks a wolf, a fox and a hare into painful traps so he can be rid of them, while his fiddle draws a woodcutter to him. When the freed beasts come for revenge, the woodcutter drives them away.",
+   "tone": "fable",
+   "darkness": 1,
+   "moral_rules": [
+    "cleverness_wins"
+   ],
+   "moral": "Cunning can trap the beasts that would devour you.",
+   "wrongdoers_fate": "Trapped and tormented; finally driven off by the woodcutter's axe.",
+   "archetypes": [
+    "musician",
+    "wolf",
+    "fox",
+    "hare",
+    "woodcutter"
+   ],
+   "divine_actor": false
+  },
+  "9": {
+   "sha": "9f84b518303d6a07",
+   "method": "manual",
+   "summary": "Twelve brothers flee a father who would kill them for a daughter; their sister plucks twelve lilies and turns them into ravens, then stays dumb for seven years to save them, even when her mother-in-law has her condemned to burn. The spell breaks at the stake.",
+   "tone": "dark",
+   "darkness": 3,
+   "moral_rules": [
+    "innocent_endure",
+    "cruelty_returns"
+   ],
+   "moral": "Seven years of silent suffering redeems the brothers; the wicked stepmother dies in boiling oil.",
+   "wrongdoers_fate": "Boiled in a barrel of oil and venomous snakes.",
+   "archetypes": [
+    "twelve brothers",
+    "sister",
+    "king",
+    "stepmother",
+    "old woman"
+   ],
+   "divine_actor": false
+  },
+  "10": {
+   "sha": "12965d26f767796d",
+   "method": "manual",
+   "summary": "A cock and hen, travelling with a pin and a needle, lodge at an inn, eat the innkeeper's egg and leave tricks that hurt him; he vows never again to take in ragamuffins.",
+   "tone": "comic",
+   "darkness": 1,
+   "moral_rules": [
+    "other"
+   ],
+   "moral": "Take in ragamuffins and they will eat you out of house and home and repay you with mischief.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "cock",
+    "hen",
+    "duck",
+    "pin",
+    "needle",
+    "innkeeper"
+   ],
+   "divine_actor": false
+  },
+  "11": {
+   "sha": "604c073820bea760",
+   "method": "manual",
+   "summary": "Fleeing a witch stepmother, a brother drinks from an enchanted brook and becomes a roebuck; his sister cares for him, marries a king, and is murdered in her bath by the witch, then returns as a ghost to nurse her child until the king learns the truth.",
+   "tone": "dark",
+   "darkness": 3,
+   "moral_rules": [
+    "innocent_endure",
+    "cruelty_returns"
+   ],
+   "moral": "The faithful sister endures, and the witch who wronged her is burnt and her daughter torn by beasts.",
+   "wrongdoers_fate": "Witch burnt; her daughter torn to pieces by wild beasts.",
+   "archetypes": [
+    "brother",
+    "sister",
+    "witch stepmother",
+    "king"
+   ],
+   "divine_actor": false
+  },
+  "12": {
+   "sha": "5892507ec8013df7",
+   "method": "manual",
+   "summary": "A man steals rampion from an enchantress's garden and must give her his daughter, Rapunzel, whom she locks in a tower. A prince climbs her hair; the enchantress casts Rapunzel into the desert and the prince is blinded by thorns, until her tears restore his sight.",
+   "tone": "wonder",
+   "darkness": 2,
+   "moral_rules": [
+    "forbidden_costs",
+    "innocent_endure"
+   ],
+   "moral": "A theft from a witch's garden costs a child, but true love endures blindness and exile.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "enchantress",
+    "maiden in the tower",
+    "king's son",
+    "father who steals"
+   ],
+   "divine_actor": false
+  },
+  "13": {
+   "sha": "8d400a91d3dbd260",
+   "method": "manual",
+   "summary": "A stepmother sends her stepdaughter into the snow in a paper dress; the girl shares her crust with three little men and is blessed with gold from her mouth, while the stepsister is cursed with toads. The stepmother drowns the girl, but she returns and the stepmother names her own death.",
+   "tone": "dark",
+   "darkness": 3,
+   "moral_rules": [
+    "kindness_repaid",
+    "cruelty_returns",
+    "greed_envy_ruin"
+   ],
+   "moral": "Share your bread with the little men and be blessed; mock them and be cursed, and the wicked sentence themselves.",
+   "wrongdoers_fate": "Rolled down a hill into the river in a barrel studded with nails.",
+   "archetypes": [
+    "stepmother",
+    "stepdaughter",
+    "ugly daughter",
+    "three little men",
+    "king"
+   ],
+   "divine_actor": false
+  },
+  "14": {
+   "sha": "7611b8de647c7dc6",
+   "method": "manual",
+   "summary": "A lazy girl is set to spin a queen's flax; three deformed women do it for her in exchange for being invited to her wedding. At the feast they explain their deformities come from spinning, and the prince forbids his bride ever to spin.",
+   "tone": "comic",
+   "darkness": 0,
+   "moral_rules": [
+    "promise_binds",
+    "cleverness_wins"
+   ],
+   "moral": "Help bought with a promise must be repaid, and a clever bride escapes the spinning-wheel.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "idle girl",
+    "queen",
+    "three spinning women",
+    "king's son"
+   ],
+   "divine_actor": false
+  },
+  "15": {
+   "sha": "f0fbad85e0134d63",
+   "method": "manual",
+   "summary": "A starving woodcutter's wife makes him abandon his children in the forest; they find a gingerbread house belonging to a child-eating witch. Grethel pushes the witch into her own oven and they return home with her treasure.",
+   "tone": "dark",
+   "darkness": 3,
+   "moral_rules": [
+    "cruelty_returns",
+    "cleverness_wins",
+    "innocent_endure"
+   ],
+   "moral": "Children abandoned in hunger must save themselves by their wits, and the witch who would eat them burns in her own oven.",
+   "wrongdoers_fate": "Witch burnt alive in her oven; the stepmother dies.",
+   "archetypes": [
+    "woodcutter",
+    "stepmother",
+    "brother",
+    "sister",
+    "witch"
+   ],
+   "divine_actor": false
+  },
+  "16": {
+   "sha": "b2fcb38c13f53711",
+   "method": "manual",
+   "summary": "A young man promises to be buried alive with his princess bride if she dies first; in the tomb, snake-leaves revive her. She later falls in love with a ship's captain and throws her husband into the sea, but a servant revives him with the leaves and she is drowned.",
+   "tone": "dark",
+   "darkness": 3,
+   "moral_rules": [
+    "cruelty_returns",
+    "promise_binds"
+   ],
+   "moral": "The faithless wife who murders her husband sinks to the bottom of the sea.",
+   "wrongdoers_fate": "Set adrift in a ship full of holes and drowned with her accomplice.",
+   "archetypes": [
+    "poor soldier",
+    "king's daughter",
+    "snake",
+    "faithful servant",
+    "king"
+   ],
+   "divine_actor": false
+  },
+  "17": {
+   "sha": "840966b3900ad700",
+   "method": "manual",
+   "summary": "A servant who tastes a white snake understands animals; on his travels he saves fish, ants and young ravens, and each repays him by helping with a proud princess's impossible tasks, ending with the apple of the Tree of Life.",
+   "tone": "wonder",
+   "darkness": 1,
+   "moral_rules": [
+    "kindness_repaid"
+   ],
+   "moral": "Kindness to the smallest creatures is repaid when the hardest tasks come.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "servant",
+    "king",
+    "fish",
+    "ants",
+    "ravens",
+    "proud princess"
+   ],
+   "divine_actor": false
+  },
+  "18": {
+   "sha": "faf91924c20c9d1f",
+   "method": "manual",
+   "summary": "A straw, a coal and a bean escape the fire together; at a brook the straw lies across as a bridge, the coal burns through it and both fall in, and the bean laughs so hard she bursts until a kind tailor sews her up with black thread.",
+   "tone": "fable",
+   "darkness": 1,
+   "moral_rules": [
+    "other"
+   ],
+   "moral": "Rashness ends in ruin, and laughing at others' misfortune can split you open.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "straw",
+    "coal",
+    "bean",
+    "tailor"
+   ],
+   "divine_actor": false
+  },
+  "19": {
+   "sha": "79898352fba17937",
+   "method": "manual",
+   "summary": "A fisherman frees an enchanted flounder; his wife sends him back again and again for a cottage, a castle, a kingdom, an empire and the papacy, while the sea grows darker, until she wishes to be like God and loses everything.",
+   "tone": "cautionary",
+   "darkness": 1,
+   "moral_rules": [
+    "greed_envy_ruin"
+   ],
+   "moral": "Greed that wants ever more, up to the power of God himself, ends back in the hovel.",
+   "wrongdoers_fate": "Returned to the miserable hovel.",
+   "archetypes": [
+    "fisherman",
+    "greedy wife",
+    "enchanted flounder"
+   ],
+   "divine_actor": false
+  },
+  "20": {
+   "sha": "45211fb548e1c37e",
+   "method": "manual",
+   "summary": "A tailor kills seven flies at a blow and boasts of it on his belt; by tricks he defeats giants, a unicorn and a boar, marries the princess, and frightens off the men sent to kill him.",
+   "tone": "trickster",
+   "darkness": 1,
+   "moral_rules": [
+    "cleverness_wins"
+   ],
+   "moral": "Cleverness and boldness beat giants, unicorns and kings.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "little tailor",
+    "giants",
+    "king",
+    "unicorn",
+    "wild boar"
+   ],
+   "divine_actor": false
+  },
+  "21": {
+   "sha": "53eeac8b92d78a98",
+   "method": "manual",
+   "summary": "A mistreated girl is helped by the tree on her mother's grave and its birds to attend the king's festival; her stepsisters cut off toe and heel to fit the slipper, are betrayed by the doves, and are blinded at the wedding.",
+   "tone": "dark",
+   "darkness": 3,
+   "moral_rules": [
+    "innocent_endure",
+    "kindness_repaid",
+    "cruelty_returns"
+   ],
+   "moral": "The patient, pious daughter is raised up; the false stepsisters lose their toes, their heels and finally their eyes.",
+   "wrongdoers_fate": "Feet mutilated; eyes pecked out by doves.",
+   "archetypes": [
+    "stepdaughter",
+    "stepmother",
+    "stepsisters",
+    "king's son",
+    "doves",
+    "hazel tree"
+   ],
+   "divine_actor": false
+  },
+  "22": {
+   "sha": "f84022ae21846ce3",
+   "method": "manual",
+   "summary": "A prince survives a witch's poison, which kills twelve murderers, and turns the event into a riddle the princess cannot solve; she steals the answer at night, but he proves it with her mantle and marries her.",
+   "tone": "wonder",
+   "darkness": 2,
+   "moral_rules": [
+    "cleverness_wins"
+   ],
+   "moral": "A riddle can be won by cleverness, and the cleverer still wins the bride.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "king's son",
+    "faithful servant",
+    "witch",
+    "murderers",
+    "proud princess"
+   ],
+   "divine_actor": false
+  },
+  "23": {
+   "sha": "a5b3d54b17abb999",
+   "method": "manual",
+   "summary": "A mouse, a bird and a sausage keep house happily until the bird, mocked by another, insists they swap tasks; the sausage is eaten by a dog, the mouse dies in the pot, and the bird drowns in the well.",
+   "tone": "fable",
+   "darkness": 2,
+   "moral_rules": [
+    "other"
+   ],
+   "moral": "Leave the work you are fit for out of envy, and everything is lost.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "mouse",
+    "bird",
+    "sausage"
+   ],
+   "divine_actor": false
+  },
+  "24": {
+   "sha": "35db2fd86d40cf50",
+   "method": "manual",
+   "summary": "An industrious stepdaughter falls into a well and serves Mother Holle well, returning covered in gold; her lazy sister copies her for the reward, serves badly, and comes home covered in pitch that never comes off.",
+   "tone": "wonder",
+   "darkness": 1,
+   "moral_rules": [
+    "kindness_repaid",
+    "greed_envy_ruin"
+   ],
+   "moral": "Diligence and kindness are rewarded with gold; idleness that copies it for gain is rewarded with pitch.",
+   "wrongdoers_fate": "Covered in pitch for life.",
+   "archetypes": [
+    "industrious stepdaughter",
+    "lazy daughter",
+    "widow",
+    "Mother Holle"
+   ],
+   "divine_actor": false
+  },
+  "25": {
+   "sha": "3708d2c5c1220ae7",
+   "method": "manual",
+   "summary": "A father's angry wish turns his seven sons into ravens; their sister travels to the sun, the moon and the stars, cuts off her own finger to open the glass mountain, and frees them.",
+   "tone": "wonder",
+   "darkness": 2,
+   "moral_rules": [
+    "innocent_endure"
+   ],
+   "moral": "A sister's devotion and sacrifice breaks the curse that a father's rash words cast.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "seven brothers",
+    "sister",
+    "father",
+    "sun",
+    "moon",
+    "stars",
+    "dwarf"
+   ],
+   "divine_actor": false
+  },
+  "26": {
+   "sha": "6a09458f9be3b4e7",
+   "method": "manual",
+   "summary": "Little Red-Cap leaves the path to pick flowers, and the wolf eats her and her grandmother; a huntsman cuts them out and the wolf dies of stones in his belly. Next time Red-Cap stays on the path and the grandmother drowns the second wolf.",
+   "tone": "dark",
+   "darkness": 2,
+   "moral_rules": [
+    "forbidden_costs",
+    "cruelty_returns"
+   ],
+   "moral": "Stray from the path your mother set and the wolf will eat you; the wolf is cut open and dies of stones.",
+   "wrongdoers_fate": "Belly filled with stones, falls dead; a second wolf drowns.",
+   "archetypes": [
+    "little girl",
+    "grandmother",
+    "wolf",
+    "huntsman",
+    "mother"
+   ],
+   "divine_actor": false
+  },
+  "27": {
+   "sha": "703b37c22cbf739c",
+   "method": "manual",
+   "summary": "Four old animals cast out by their masters set off to be town musicians, find a robbers' house, scare the robbers off with their din, and keep the house.",
+   "tone": "fable",
+   "darkness": 1,
+   "moral_rules": [
+    "cleverness_wins",
+    "humble_win"
+   ],
+   "moral": "The old and discarded, joined together, can drive robbers from their house.",
+   "wrongdoers_fate": "Robbers frightened away for good.",
+   "archetypes": [
+    "old donkey",
+    "old dog",
+    "old cat",
+    "old cock",
+    "robbers"
+   ],
+   "divine_actor": false
+  },
+  "28": {
+   "sha": "c40c93e9ad7233c4",
+   "method": "manual",
+   "summary": "A younger brother kills a boar and his envious elder brother murders him and claims the reward; years later a shepherd carves a horn from the bone, which sings of the murder to the king.",
+   "tone": "dark",
+   "darkness": 3,
+   "moral_rules": [
+    "cruelty_returns"
+   ],
+   "moral": "Murder will out, even through a bone; the murderer is drowned in a sack.",
+   "wrongdoers_fate": "Sewn up in a sack and drowned.",
+   "archetypes": [
+    "two brothers",
+    "king",
+    "shepherd",
+    "wild boar"
+   ],
+   "divine_actor": false
+  },
+  "29": {
+   "sha": "38f8a2e4ebfaaa88",
+   "method": "manual",
+   "summary": "A wicked king tries again and again to kill a luck-child destined to marry his daughter, finally sending him to fetch three golden hairs from the Devil; the Devil's grandmother helps him, and the greedy king, seeking gold, is tricked into taking the ferryman's oar forever.",
+   "tone": "wonder",
+   "darkness": 2,
+   "moral_rules": [
+    "cruelty_returns",
+    "greed_envy_ruin",
+    "humble_win"
+   ],
+   "moral": "The luck-child prospers whatever is plotted against him, and the greedy king is left ferrying forever.",
+   "wrongdoers_fate": "The king is condemned to ferry the river forever.",
+   "archetypes": [
+    "luck-child",
+    "king",
+    "devil",
+    "devil's grandmother",
+    "robbers",
+    "ferryman"
+   ],
+   "divine_actor": false
+  },
+  "30": {
+   "sha": "50867b49495a52a5",
+   "method": "manual",
+   "summary": "When a louse burns herself, grief spreads from object to object in a chain of mourning until a spring floods and drowns them all.",
+   "tone": "fable",
+   "darkness": 2,
+   "moral_rules": [
+    "none"
+   ],
+   "moral": "",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "louse",
+    "flea",
+    "household objects"
+   ],
+   "divine_actor": false
+  },
+  "31": {
+   "sha": "7e0fda3e382d40db",
+   "method": "manual",
+   "summary": "A miller unknowingly sells his daughter to the Devil, then cuts off her hands at his command; she wanders, marries a king, is driven out by the Devil's forged letters, and after seven years in the forest her hands grow back and her husband finds her.",
+   "tone": "dark",
+   "darkness": 3,
+   "moral_rules": [
+    "innocent_endure",
+    "promise_binds"
+   ],
+   "moral": "The innocent who suffers the worst with patience is restored in the end.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "miller",
+    "daughter",
+    "devil",
+    "king",
+    "king's mother",
+    "angel"
+   ],
+   "divine_actor": true
+  },
+  "32": {
+   "sha": "aa6a82b1e632f2be",
+   "method": "manual",
+   "summary": "Hans keeps carrying his bride Grethel's gifts home the wrong way, following his mother's advice for the last gift each time, until he throws animals' eyes at Grethel.",
+   "tone": "comic",
+   "darkness": 1,
+   "moral_rules": [
+    "none"
+   ],
+   "moral": "",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "simpleton",
+    "mother",
+    "bride"
+   ],
+   "divine_actor": false
+  },
+  "33": {
+   "sha": "e530a51736d059e8",
+   "method": "manual",
+   "summary": "A count casts out his son for learning only the languages of dogs, frogs and birds; the son tames savage dogs guarding treasure, and, guided by what he hears, is chosen Pope, with two doves telling him the mass.",
+   "tone": "wonder",
+   "darkness": 1,
+   "moral_rules": [
+    "humble_win"
+   ],
+   "moral": "The son his father cast out for stupidity rises the highest of all.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "count",
+    "stupid son",
+    "dogs",
+    "frogs",
+    "birds"
+   ],
+   "divine_actor": false
+  },
+  "34": {
+   "sha": "3c2c277f9a44e08b",
+   "method": "manual",
+   "summary": "Clever Elsie weeps in the cellar over a child she has not yet had being killed by a pickaxe; married, she sleeps in the field instead of reaping, her husband hangs bells on her, and she becomes unsure who she is and wanders away.",
+   "tone": "comic",
+   "darkness": 1,
+   "moral_rules": [
+    "none"
+   ],
+   "moral": "",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "foolish bride",
+    "husband",
+    "parents"
+   ],
+   "divine_actor": false
+  },
+  "36": {
+   "sha": "188a2aed1f09e033",
+   "method": "manual",
+   "summary": "A spiteful goat lies that she was never fed, so the tailor drives out his three sons; each earns a magic gift, and the innkeeper steals the wishing-table and the gold-ass, until the youngest son's cudgel beats him into returning them. The goat is shorn and chased away.",
+   "tone": "wonder",
+   "darkness": 1,
+   "moral_rules": [
+    "cruelty_returns",
+    "cleverness_wins"
+   ],
+   "moral": "A lie told in spite brings ruin on the liar, and what is stolen by a cheat is won back by the cudgel.",
+   "wrongdoers_fate": "The lying goat is shorn bald and stung away; the thieving innkeeper is beaten until he gives everything back.",
+   "archetypes": [
+    "tailor",
+    "three sons",
+    "lying goat",
+    "innkeeper",
+    "bee"
+   ],
+   "divine_actor": false
+  },
+  "37": {
+   "sha": "b112b59c4a961e46",
+   "method": "manual",
+   "summary": "A thumb-sized son is sold to two strangers, escapes, tricks robbers, is swallowed by a cow and then a wolf, and talks the wolf into going to his parents' house, where his father kills the wolf and frees him.",
+   "tone": "comic",
+   "darkness": 1,
+   "moral_rules": [
+    "cleverness_wins"
+   ],
+   "moral": "Small as a thumb, a clever child outwits thieves, cows and wolves and comes home.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "tiny son",
+    "parents",
+    "strangers",
+    "thieves",
+    "cow",
+    "wolf"
+   ],
+   "divine_actor": false
+  },
+  "38": {
+   "sha": "a36af487794409e0",
+   "method": "manual",
+   "summary": "An old fox shams death to test his wife; she rejects every suitor until one has nine tails like her husband, and he leaps up to drive them out. In the second story she marries a young fox once the old one is truly dead.",
+   "tone": "comic",
+   "darkness": 0,
+   "moral_rules": [
+    "none"
+   ],
+   "moral": "",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "old fox",
+    "Mrs. Fox",
+    "suitors",
+    "maid"
+   ],
+   "divine_actor": false
+  },
+  "39": {
+   "sha": "818883a09d4ec5a2",
+   "method": "manual",
+   "summary": "Three short stories: elves make shoes for a poor shoemaker until he rewards them with clothes; a servant-girl spends seven years with the elves in what seems three days; a mother tricks a changeling into laughing and the elves return her child.",
+   "tone": "wonder",
+   "darkness": 1,
+   "moral_rules": [
+    "kindness_repaid"
+   ],
+   "moral": "Help freely given is repaid, and fairy folk are not to be crossed.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "poor shoemaker",
+    "elves",
+    "servant-girl",
+    "changeling",
+    "mother"
+   ],
+   "divine_actor": false
+  },
+  "40": {
+   "sha": "a6ac3c41e29251d4",
+   "method": "manual",
+   "summary": "A miller's daughter visits her rich bridegroom's house in the forest, where an old woman hides her and she watches robbers murder and chop up a girl; she escapes with the victim's severed finger and exposes him at the wedding feast.",
+   "tone": "dark",
+   "darkness": 3,
+   "moral_rules": [
+    "cruelty_returns",
+    "cleverness_wins"
+   ],
+   "moral": "A bride who keeps her eyes open and her wits about her brings the murderer to justice.",
+   "wrongdoers_fate": "Executed with his whole band.",
+   "archetypes": [
+    "miller's daughter",
+    "robber bridegroom",
+    "old woman",
+    "robbers"
+   ],
+   "divine_actor": false
+  },
+  "41": {
+   "sha": "634ecde43a5c2351",
+   "method": "manual",
+   "summary": "A cock and hen travel with a millstone, an egg, a duck, a pin and a needle to Herr Korbes's house, where they ambush him one by one until the millstone kills him, for no stated reason except that he must have been wicked.",
+   "tone": "dark",
+   "darkness": 3,
+   "moral_rules": [
+    "none"
+   ],
+   "moral": "",
+   "wrongdoers_fate": "Struck dead by a millstone.",
+   "archetypes": [
+    "cock",
+    "hen",
+    "household objects",
+    "Herr Korbes"
+   ],
+   "divine_actor": false
+  },
+  "42": {
+   "sha": "95e68463004393cf",
+   "method": "manual",
+   "summary": "A poor man takes a strange godfather who gives him magic water for healing; when he visits the godfather's house he sees uncanny things on every stair and the godfather with long horns, and flees.",
+   "tone": "dark",
+   "darkness": 1,
+   "moral_rules": [
+    "other"
+   ],
+   "moral": "Some godfathers are best left unvisited.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "poor man",
+    "godfather",
+    "devil"
+   ],
+   "divine_actor": false
+  },
+  "43": {
+   "sha": "e9c9a3262f09bbde",
+   "method": "manual",
+   "summary": "A wilful girl ignores her parents and visits Frau Trude; she sees the witch in her true form, and Frau Trude turns her into a block of wood and burns her for light.",
+   "tone": "dark",
+   "darkness": 3,
+   "moral_rules": [
+    "forbidden_costs"
+   ],
+   "moral": "A disobedient child who goes looking for the witch becomes fuel for her fire.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "disobedient girl",
+    "parents",
+    "witch"
+   ],
+   "divine_actor": false
+  },
+  "44": {
+   "sha": "716ed242790b9c5e",
+   "method": "manual",
+   "summary": "A poor man chooses Death as his son's godfather because Death treats all equally; Death makes the son a famous physician who may heal only those whose head Death stands by. He tricks Death twice, and Death snuffs out his life-candle.",
+   "tone": "dark",
+   "darkness": 3,
+   "moral_rules": [
+    "promise_binds",
+    "forbidden_costs"
+   ],
+   "moral": "Cheat Death once and he warns you; cheat him twice and your light goes out.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "poor man",
+    "godfather Death",
+    "physician",
+    "king's daughter"
+   ],
+   "divine_actor": true
+  },
+  "45": {
+   "sha": "68956f39a1612178",
+   "method": "manual",
+   "summary": "A thumb-sized tailor's son goes travelling, helps robbers rob the king's treasury, gets into trouble at an inn, is swallowed by a cow and a wolf, and is finally carried home by a fox.",
+   "tone": "trickster",
+   "darkness": 1,
+   "moral_rules": [
+    "cleverness_wins"
+   ],
+   "moral": "Small and quick-witted, a little fellow profits where big men lose.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "thumb-sized tailor's son",
+    "robbers",
+    "innkeeper",
+    "fox"
+   ],
+   "divine_actor": false
+  },
+  "46": {
+   "sha": "1725d2e7b6b1f2e6",
+   "method": "manual",
+   "summary": "A wizard carries off girls and tests them with an egg and a forbidden room full of dismembered bodies; the youngest sister hides the egg, reassembles her sisters, sends them home in a basket, disguises herself as a bird, and her kinsmen burn the wizard in his house.",
+   "tone": "dark",
+   "darkness": 3,
+   "moral_rules": [
+    "forbidden_costs",
+    "cleverness_wins"
+   ],
+   "moral": "Curiosity behind the forbidden door kills, but a clever sister turns the murderer's own test on him and burns him in his house.",
+   "wrongdoers_fate": "Burnt alive with all his crew.",
+   "archetypes": [
+    "wizard",
+    "three sisters",
+    "youngest sister",
+    "brothers and kinsmen"
+   ],
+   "divine_actor": false
+  },
+  "47": {
+   "sha": "2ece669050112791",
+   "method": "manual",
+   "summary": "A stepmother decapitates her stepson with the lid of an apple chest, cooks him into a stew that his father eats, and his half-sister buries his bones under the juniper tree. A bird rises from it singing of the murder, rewards the father and sister, and drops a millstone on the stepmother.",
+   "tone": "dark",
+   "darkness": 3,
+   "moral_rules": [
+    "cruelty_returns",
+    "innocent_endure"
+   ],
+   "moral": "Murder cannot stay buried; the murdered child sings until the murderess is crushed.",
+   "wrongdoers_fate": "Crushed under a millstone.",
+   "archetypes": [
+    "stepmother",
+    "little boy",
+    "half-sister",
+    "father",
+    "bird",
+    "juniper tree"
+   ],
+   "divine_actor": false
+  },
+  "48": {
+   "sha": "7b9779f83316379d",
+   "method": "manual",
+   "summary": "An old dog about to be shot makes a plan with a wolf to fake a rescue of the farmer's child and so earns his place; when he refuses to help the wolf steal sheep, a comic duel follows in which the wolf is exposed hiding in a tree.",
+   "tone": "fable",
+   "darkness": 1,
+   "moral_rules": [
+    "kindness_repaid",
+    "cleverness_wins"
+   ],
+   "moral": "A faithful old servant earns his keep, and boasters are exposed.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "old dog",
+    "farmer",
+    "wolf",
+    "cat",
+    "boar"
+   ],
+   "divine_actor": false
+  },
+  "49": {
+   "sha": "2732bd4e84d934bc",
+   "method": "manual",
+   "summary": "A witch's daughter married to a king turns his six sons into swans; their sister may not speak or laugh for six years while sewing shirts of starwort, even when her mother-in-law steals her children and accuses her of eating them. Her brothers arrive at the stake and she is cleared.",
+   "tone": "dark",
+   "darkness": 3,
+   "moral_rules": [
+    "innocent_endure",
+    "cruelty_returns"
+   ],
+   "moral": "A sister's six years of silence saves her brothers, and the witch who falsely accused her is burnt.",
+   "wrongdoers_fate": "Burnt to ashes at the stake.",
+   "archetypes": [
+    "six brothers",
+    "sister",
+    "king",
+    "witch stepmother",
+    "wicked mother-in-law"
+   ],
+   "divine_actor": false
+  },
+  "50": {
+   "sha": "6d849081c61dd2f3",
+   "method": "manual",
+   "summary": "A wise woman left out of a christening curses the princess to die by a spindle; another softens it to a hundred-year sleep. Thorns grow over the castle, and many princes die in them, until the hundred years end and a king's son walks through to wake her.",
+   "tone": "wonder",
+   "darkness": 1,
+   "moral_rules": [
+    "other"
+   ],
+   "moral": "A curse cast in spite can be softened but not escaped, and its hour comes when it must.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "king",
+    "queen",
+    "wise women",
+    "uninvited fairy",
+    "princess",
+    "king's son"
+   ],
+   "divine_actor": false
+  },
+  "51": {
+   "sha": "bec5db8c1742e190",
+   "method": "manual",
+   "summary": "A forester raises a foundling with his daughter Lina; Lina learns the cook plans to boil the boy, and the children flee, changing into a rose-tree, a church and a pond to escape the cook's servants, until the duck drowns the cook herself.",
+   "tone": "dark",
+   "darkness": 2,
+   "moral_rules": [
+    "cruelty_returns",
+    "innocent_endure"
+   ],
+   "moral": "Children who keep faith with each other survive the cook who would boil them, and she drowns.",
+   "wrongdoers_fate": "Drowned by the duck.",
+   "archetypes": [
+    "forester",
+    "foundling",
+    "daughter",
+    "wicked cook"
+   ],
+   "divine_actor": false
+  },
+  "52": {
+   "sha": "a2a85f9ca7782727",
+   "method": "manual",
+   "summary": "A proud princess mocks every suitor, so her father marries her to the first beggar at the door; she lives in poverty and humiliation, selling pots, until the beggar reveals himself as the king she mocked.",
+   "tone": "cautionary",
+   "darkness": 1,
+   "moral_rules": [
+    "humble_win"
+   ],
+   "moral": "Pride is humbled until it learns its own worth.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "proud princess",
+    "king",
+    "King Thrushbeard",
+    "beggar-minstrel"
+   ],
+   "divine_actor": false
+  },
+  "53": {
+   "sha": "532a16b097a94034",
+   "method": "manual",
+   "summary": "A vain queen orders a huntsman to kill her stepdaughter and bring back her lungs and liver to eat; Snow-white survives among the dwarfs, escapes laced bodice and poisoned comb, but is felled by a poisoned apple until a prince's servants jolt it loose. The queen is made to dance in red-hot shoes at the wedding.",
+   "tone": "dark",
+   "darkness": 3,
+   "moral_rules": [
+    "cruelty_returns",
+    "innocent_endure",
+    "greed_envy_ruin"
+   ],
+   "moral": "Envy murders and murders again, until the envious queen dances to death in red-hot shoes.",
+   "wrongdoers_fate": "Forced to dance in red-hot iron shoes until she dies.",
+   "archetypes": [
+    "queen stepmother",
+    "magic mirror",
+    "princess",
+    "huntsman",
+    "seven dwarfs",
+    "king's son"
+   ],
+   "divine_actor": false
+  },
+  "54": {
+   "sha": "b8be28e714b1cf71",
+   "method": "manual",
+   "summary": "A poor brother gains a magic tablecloth and trades for a knapsack of soldiers, a hat that fires cannons and a horn that topples walls; when the king and his daughter betray him, he blows the horn and crushes them, and makes himself king.",
+   "tone": "trickster",
+   "darkness": 3,
+   "moral_rules": [
+    "other"
+   ],
+   "moral": "Gifts of power in a wronged man's hands bring down the king who cheated him.",
+   "wrongdoers_fate": "King and daughter crushed when the horn brings down the walls.",
+   "archetypes": [
+    "three brothers",
+    "youngest brother",
+    "king",
+    "king's daughter",
+    "charcoal-burner"
+   ],
+   "divine_actor": false
+  },
+  "55": {
+   "sha": "d2133a619b160ea8",
+   "method": "manual",
+   "summary": "A miller boasts his daughter can spin straw into gold; a little man does it for her in exchange for her firstborn child. She can keep the child only if she guesses his name, and when she does he tears himself in two.",
+   "tone": "wonder",
+   "darkness": 2,
+   "moral_rules": [
+    "promise_binds",
+    "cleverness_wins"
+   ],
+   "moral": "A bargain made in desperation must be paid, unless you can name the one who made it with you.",
+   "wrongdoers_fate": "Tears himself in two in rage.",
+   "archetypes": [
+    "miller's daughter",
+    "boastful miller",
+    "greedy king",
+    "little man"
+   ],
+   "divine_actor": false
+  },
+  "56": {
+   "sha": "cf44f63299d2641d",
+   "method": "manual",
+   "summary": "A witch plans to kill her stepdaughter at night but the girl swaps places, and the witch beheads her own daughter. The girl flees with her sweetheart Roland, changing shapes; the witch dies dancing in a thorn hedge, and the girl waits faithfully until Roland, who has forgotten her, remembers.",
+   "tone": "dark",
+   "darkness": 3,
+   "moral_rules": [
+    "cruelty_returns",
+    "innocent_endure",
+    "cleverness_wins"
+   ],
+   "moral": "The witch who would murder her stepdaughter kills her own daughter instead, and faithful love is remembered.",
+   "wrongdoers_fate": "The witch kills her own daughter; she herself dies dancing in the thorns.",
+   "archetypes": [
+    "witch",
+    "good stepdaughter",
+    "wicked daughter",
+    "sweetheart",
+    "shepherd"
+   ],
+   "divine_actor": false
+  },
+  "57": {
+   "sha": "66a48a83368fffba",
+   "method": "manual",
+   "summary": "Three sons pursue a golden bird; the elder two ignore a fox's advice and go astray, while the youngest follows it, apart from disobeying at key moments, and wins the bird, a golden horse and a princess. His brothers throw him in a well, but he is saved, and the fox asks to be beheaded and becomes a man.",
+   "tone": "wonder",
+   "darkness": 2,
+   "moral_rules": [
+    "kindness_repaid",
+    "promise_binds",
+    "humble_win"
+   ],
+   "moral": "The youngest son who heeds good advice and pities the helper wins everything; the brothers who ignore it, and betray him, are cast out.",
+   "wrongdoers_fate": "Brothers executed.",
+   "archetypes": [
+    "king",
+    "three sons",
+    "youngest son",
+    "fox",
+    "golden bird",
+    "golden horse",
+    "princess"
+   ],
+   "divine_actor": false
+  },
+  "58": {
+   "sha": "806f5924d01d6a39",
+   "method": "manual",
+   "summary": "A sparrow befriends a starving dog, but a careless waggoner runs over the dog; the sparrow takes vengeance, killing the waggoner's horses, spilling his wine, and destroying his house, until his wife kills him with an axe while aiming at the bird.",
+   "tone": "dark",
+   "darkness": 3,
+   "moral_rules": [
+    "cruelty_returns"
+   ],
+   "moral": "Kill a friend's companion and his revenge will take everything you own and then your life.",
+   "wrongdoers_fate": "Loses his horses, cart and wine and is finally killed by his own wife's axe.",
+   "archetypes": [
+    "sheep-dog",
+    "sparrow",
+    "cruel waggoner",
+    "wife"
+   ],
+   "divine_actor": false
+  },
+  "59": {
+   "sha": "effd92e7be65ba42",
+   "method": "manual",
+   "summary": "Catherine, a foolish wife, lets the beer run out, loses the meat to a dog, gives away the gold, and drags a door into the forest after her husband; they scare off thieves, and in a later episode she poses as a ghost.",
+   "tone": "comic",
+   "darkness": 1,
+   "moral_rules": [
+    "none"
+   ],
+   "moral": "",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "husband",
+    "foolish wife",
+    "thieves",
+    "pastor"
+   ],
+   "divine_actor": false
+  },
+  "60": {
+   "sha": "3fe90925f1e1cfea",
+   "method": "manual",
+   "summary": "Twin brothers who ate a golden bird's heart become huntsmen, spare animals who serve them, and part ways. One slays a dragon, but a marshal cuts off his head and claims the princess; his beasts revive him and he exposes the impostor. Later a witch turns him to stone, and his brother frees him and sleeps beside his wife with a sword between them.",
+   "tone": "wonder",
+   "darkness": 3,
+   "moral_rules": [
+    "kindness_repaid",
+    "promise_binds",
+    "cruelty_returns"
+   ],
+   "moral": "Kindness to beasts and loyalty between brothers overcome envy, witchcraft and treachery.",
+   "wrongdoers_fate": "The marshal torn to pieces by four oxen; the witch burnt.",
+   "archetypes": [
+    "two brothers",
+    "envious goldsmith",
+    "huntsman",
+    "grateful beasts",
+    "dragon",
+    "witch",
+    "marshal"
+   ],
+   "divine_actor": false
+  },
+  "61": {
+   "sha": "605c17a684c31963",
+   "method": "manual",
+   "summary": "A poor peasant outwits his rich neighbours again and again: they try to have him killed, but he escapes and claims he found sheep at the bottom of the lake, and the whole village leaps in and drowns.",
+   "tone": "trickster",
+   "darkness": 3,
+   "moral_rules": [
+    "cleverness_wins",
+    "greed_envy_ruin"
+   ],
+   "moral": "The poor man's cunning turns the greed of the rich against them until all of them drown.",
+   "wrongdoers_fate": "All the rich peasants drown themselves chasing sheep in the water.",
+   "archetypes": [
+    "little peasant",
+    "rich peasants",
+    "miller's wife",
+    "parson",
+    "mayor"
+   ],
+   "divine_actor": false
+  },
+  "62": {
+   "sha": "cc7af560822a83a9",
+   "method": "manual",
+   "summary": "A simpleton stops his brothers from harming ants, ducks and bees; when they fail an enchanted castle's tasks and are turned to stone, the creatures help him find pearls, a key and the youngest princess, and he breaks the spell.",
+   "tone": "wonder",
+   "darkness": 1,
+   "moral_rules": [
+    "kindness_repaid",
+    "humble_win"
+   ],
+   "moral": "The simpleton who spares the ants, the ducks and the bees wins what his cruel brothers could not.",
+   "wrongdoers_fate": "The cruel brothers turned to stone, later freed.",
+   "archetypes": [
+    "two elder brothers",
+    "simpleton",
+    "ants",
+    "ducks",
+    "bees",
+    "little grey man",
+    "princesses"
+   ],
+   "divine_actor": false
+  },
+  "63": {
+   "sha": "bec34a8149c89485",
+   "method": "manual",
+   "summary": "A king sends feathers flying to set his sons tasks; the simpleton's feather falls by a trapdoor where a great toad gives him the finest carpet, ring and bride, while his brothers bring coarse things, and he wins the crown.",
+   "tone": "wonder",
+   "darkness": 1,
+   "moral_rules": [
+    "humble_win"
+   ],
+   "moral": "The despised simpleton wins the kingdom while his clever brothers take whatever is nearest.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "old king",
+    "two clever sons",
+    "simpleton",
+    "toad",
+    "maiden"
+   ],
+   "divine_actor": false
+  },
+  "64": {
+   "sha": "99fd75703ba93a86",
+   "method": "manual",
+   "summary": "Dummling shares his scraps with a little grey man and is given a golden goose; everyone who greedily touches it sticks fast, and the sight of the procession makes a sad princess laugh. With the old man's help he meets the king's further tasks and marries her.",
+   "tone": "comic",
+   "darkness": 1,
+   "moral_rules": [
+    "kindness_repaid",
+    "humble_win",
+    "greed_envy_ruin"
+   ],
+   "moral": "The despised son who shares his poor food is rewarded; the greedy who grab at the goose stick fast.",
+   "wrongdoers_fate": "Greedy hands stick fast to the goose.",
+   "archetypes": [
+    "three sons",
+    "Dummling",
+    "little grey man",
+    "golden goose",
+    "sad princess",
+    "king"
+   ],
+   "divine_actor": false
+  },
+  "65": {
+   "sha": "9553d8eb0003f067",
+   "method": "manual",
+   "summary": "A widowed king vows to marry only someone as beautiful as his dead wife, and fixes on his own daughter. She flees in a mantle of a thousand furs, works as a kitchen drudge in another king's palace, and reveals herself at three feasts.",
+   "tone": "wonder",
+   "darkness": 2,
+   "moral_rules": [
+    "innocent_endure"
+   ],
+   "moral": "A daughter who flees her father's unnatural wish and endures as a kitchen drudge is found out in the end.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "king",
+    "dead queen",
+    "daughter",
+    "cook",
+    "foreign king"
+   ],
+   "divine_actor": false
+  },
+  "66": {
+   "sha": "bc77cb97168172de",
+   "method": "manual",
+   "summary": "A hare carries off a girl to be his bride; she dresses a straw doll in her clothes and runs home, and the hare is left sorrowful.",
+   "tone": "comic",
+   "darkness": 1,
+   "moral_rules": [
+    "none"
+   ],
+   "moral": "",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "girl",
+    "mother",
+    "hare"
+   ],
+   "divine_actor": false
+  },
+  "67": {
+   "sha": "05151960e6f26e14",
+   "method": "manual",
+   "summary": "A prince forced to marry another forgets his first love; she and eleven look-alikes enter his service disguised as huntsmen, outwit a lion's tests, and when she faints at the news of his wedding, he recognises her.",
+   "tone": "wonder",
+   "darkness": 0,
+   "moral_rules": [
+    "other"
+   ],
+   "moral": "Faithful love finds its way back, and truth told is rewarded even if unwelcome.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "king's son",
+    "betrothed",
+    "eleven maidens",
+    "lion",
+    "king"
+   ],
+   "divine_actor": false
+  },
+  "68": {
+   "sha": "d7f3bb14c62228c7",
+   "method": "manual",
+   "summary": "A clerk behind the altar tells a father to make his son a thief; the son serves a sorcerer and learns shape-changing, and when the master pursues him through many transformations, the son becomes a fox and bites off the master's head.",
+   "tone": "trickster",
+   "darkness": 2,
+   "moral_rules": [
+    "cleverness_wins"
+   ],
+   "moral": "The apprentice who out-thieves his master bites off his head.",
+   "wrongdoers_fate": "The master killed.",
+   "archetypes": [
+    "father",
+    "son",
+    "sorcerer master",
+    "clerk"
+   ],
+   "divine_actor": false
+  },
+  "69": {
+   "sha": "f58d2b5e8f8ea3b5",
+   "method": "manual",
+   "summary": "A witch turns a maiden into a nightingale and freezes her lover in place; he dreams of a blood-red flower, finds it after nine days, and with it breaks the witch's power and frees his love and seven thousand caged birds.",
+   "tone": "wonder",
+   "darkness": 1,
+   "moral_rules": [
+    "innocent_endure"
+   ],
+   "moral": "True love seeks without rest and breaks the witch's power.",
+   "wrongdoers_fate": "The witch loses her power.",
+   "archetypes": [
+    "witch",
+    "maiden",
+    "youth",
+    "nightingale",
+    "blood-red flower"
+   ],
+   "divine_actor": false
+  },
+  "70": {
+   "sha": "ad242dc4bb1da1a6",
+   "method": "manual",
+   "summary": "Three brothers inherit a cock, a scythe and a cat and each finds a land that has never seen one, selling it for a fortune; the cat's land fears it so much they shoot down their own palace to be rid of it.",
+   "tone": "comic",
+   "darkness": 1,
+   "moral_rules": [
+    "cleverness_wins"
+   ],
+   "moral": "A gift worthless at home makes a man's fortune where it is needed.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "father",
+    "three sons",
+    "cock",
+    "scythe",
+    "cat"
+   ],
+   "divine_actor": false
+  },
+  "71": {
+   "sha": "12ec49cb6c7e2a20",
+   "method": "manual",
+   "summary": "A soldier dismissed with three farthings gathers five men with marvellous powers; one of them wins a race against the princess, they survive an iron oven, carry off the king's treasure, and blow away the soldiers sent after them.",
+   "tone": "trickster",
+   "darkness": 1,
+   "moral_rules": [
+    "cleverness_wins",
+    "cruelty_returns"
+   ],
+   "moral": "A cheated soldier and his remarkable companions take from the king what the king withheld.",
+   "wrongdoers_fate": "The king loses his treasure and his horsemen.",
+   "archetypes": [
+    "discharged soldier",
+    "strong man",
+    "huntsman",
+    "blower",
+    "runner",
+    "frost-maker",
+    "king",
+    "princess"
+   ],
+   "divine_actor": false
+  },
+  "72": {
+   "sha": "91a12cc3629d5ff6",
+   "method": "manual",
+   "summary": "A wolf boasts he would attack a man; the fox shows him a hunter, who shoots him in the face and beats him with his sword, and the fox mocks the wolf for boasting.",
+   "tone": "fable",
+   "darkness": 1,
+   "moral_rules": [
+    "other"
+   ],
+   "moral": "The braggart who boasts he can beat anything learns otherwise.",
+   "wrongdoers_fate": "Shot, singed and beaten.",
+   "archetypes": [
+    "fox",
+    "wolf",
+    "hunter"
+   ],
+   "divine_actor": false
+  },
+  "73": {
+   "sha": "85e9f8b55440e82b",
+   "method": "manual",
+   "summary": "A bullying wolf makes a fox find him food, and every raid gets the wolf beaten; finally in a cellar the wolf gorges until he cannot fit back through the hole and the farmer kills him.",
+   "tone": "fable",
+   "darkness": 2,
+   "moral_rules": [
+    "greed_envy_ruin",
+    "cleverness_wins"
+   ],
+   "moral": "The glutton who bullies the weak grows too fat to escape his own greed.",
+   "wrongdoers_fate": "Stuck in the cellar hole and clubbed to death.",
+   "archetypes": [
+    "wolf",
+    "fox",
+    "farmer"
+   ],
+   "divine_actor": false
+  },
+  "74": {
+   "sha": "fc315b2a625a10b9",
+   "method": "manual",
+   "summary": "A fox, made godfather to the she-wolf's cub, leads her to a farmyard where she is beaten while he feasts, then pretends to be hurt so she carries him home on her back.",
+   "tone": "trickster",
+   "darkness": 1,
+   "moral_rules": [
+    "cleverness_wins"
+   ],
+   "moral": "The cunning take advantage of those foolish enough to trust them.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "fox",
+    "she-wolf"
+   ],
+   "divine_actor": false
+  },
+  "75": {
+   "sha": "b99edc0d1a27e7c4",
+   "method": "manual",
+   "summary": "A proud fox sneers at a cat who knows only one trick; when the hounds come, the cat climbs a tree and the fox with his hundred arts is caught.",
+   "tone": "fable",
+   "darkness": 2,
+   "moral_rules": [
+    "humble_win"
+   ],
+   "moral": "One sure trick is worth a hundred clever ones; the proud know-all is caught.",
+   "wrongdoers_fate": "Seized by the hounds.",
+   "archetypes": [
+    "fox",
+    "cat",
+    "hounds"
+   ],
+   "divine_actor": false
+  },
+  "76": {
+   "sha": "625e56efecd0aca4",
+   "method": "manual",
+   "summary": "An angel gives a queen a son whose wishes come true; the cook steals him, smears the queen's mouth with blood to frame her, and she is walled up in a tower. The grown son turns the cook into a poodle, frees his mother, and the cook is torn apart.",
+   "tone": "dark",
+   "darkness": 3,
+   "moral_rules": [
+    "cruelty_returns",
+    "innocent_endure"
+   ],
+   "moral": "A wicked servant who slanders the innocent is cursed into a beast and torn apart.",
+   "wrongdoers_fate": "Turned into a black poodle, later torn into four pieces.",
+   "archetypes": [
+    "queen",
+    "king",
+    "wish-granting son",
+    "wicked cook",
+    "maiden",
+    "angel"
+   ],
+   "divine_actor": true
+  },
+  "77": {
+   "sha": "2e10850006186adc",
+   "method": "manual",
+   "summary": "A greedy cook drinks the wine and eats both chickens meant for her master's guest, then tells the guest her master means to cut off his ears, so he flees while the master runs after him with the carving knife.",
+   "tone": "trickster",
+   "darkness": 0,
+   "moral_rules": [
+    "cleverness_wins"
+   ],
+   "moral": "A sly cook who eats the feast can talk her way out of blame.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "cook",
+    "master",
+    "guest"
+   ],
+   "divine_actor": false
+  },
+  "78": {
+   "sha": "38119acdae138b53",
+   "method": "manual",
+   "summary": "An old man who spills his food is made to eat alone from a wooden bowl; when his little grandson carves a trough 'for father and mother when I am big', the parents are ashamed and bring the old man back to the table.",
+   "tone": "cautionary",
+   "darkness": 0,
+   "moral_rules": [
+    "cruelty_returns"
+   ],
+   "moral": "As you treat your parents, your children will learn to treat you.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "old grandfather",
+    "son",
+    "son's wife",
+    "grandson"
+   ],
+   "divine_actor": false
+  },
+  "79": {
+   "sha": "4fe35f30b4e51ed9",
+   "method": "manual",
+   "summary": "A brother and sister fall into a well and are made to work for a water-nix; they escape, throwing behind them a brush, a comb and a mirror that become obstacles until she gives up.",
+   "tone": "wonder",
+   "darkness": 1,
+   "moral_rules": [
+    "cleverness_wins"
+   ],
+   "moral": "Children seized by a water-spirit can escape by their wits.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "brother",
+    "sister",
+    "water-nix"
+   ],
+   "divine_actor": false
+  },
+  "80": {
+   "sha": "5583cbcd86673bbf",
+   "method": "manual",
+   "summary": "A hen chokes on a nut she would not share; the cock's errands for water fail and she dies, and all the creatures who join the funeral procession drown, leaving the cock to die of grief on her grave.",
+   "tone": "fable",
+   "darkness": 2,
+   "moral_rules": [
+    "none"
+   ],
+   "moral": "",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "little hen",
+    "little cock",
+    "animals"
+   ],
+   "divine_actor": false
+  },
+  "83": {
+   "sha": "2cc5c6827e3ab75f",
+   "method": "manual",
+   "summary": "Hans takes a lump of gold as wages and trades it for a horse, a cow, a pig, a goose and a grindstone, each time gleefully thinking himself lucky, until the stones fall into a well and he walks home rejoicing, free of all burdens.",
+   "tone": "comic",
+   "darkness": 0,
+   "moral_rules": [
+    "other"
+   ],
+   "moral": "Happiness lies in contentment, not possessions.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "simple young man",
+    "traders",
+    "mother"
+   ],
+   "divine_actor": false
+  },
+  "84": {
+   "sha": "39aa427ddfe81e71",
+   "method": "manual",
+   "summary": "Hans's uncle tricks a rich girl into thinking Hans has property, and they marry; the tale ends in nonsense about clothes of snow and cobwebs.",
+   "tone": "comic",
+   "darkness": 0,
+   "moral_rules": [
+    "none"
+   ],
+   "moral": "",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "young peasant",
+    "uncle",
+    "rich girl"
+   ],
+   "divine_actor": false
+  },
+  "85": {
+   "sha": "e2477413f784e38f",
+   "method": "manual",
+   "summary": "A fisherman keeps losing a golden fish's gifts because he breaks his vow of secrecy; finally the fish's parts make golden children, foals and lilies. One golden son, warned by the lily, is turned to stone by a witch and is rescued by his brother.",
+   "tone": "wonder",
+   "darkness": 2,
+   "moral_rules": [
+    "promise_binds",
+    "forbidden_costs"
+   ],
+   "moral": "Break a secret you swore to keep and your fortune vanishes; a brother's faith brings the lost one back.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "poor fisherman",
+    "golden fish",
+    "wife",
+    "gold-children",
+    "bear-skin bride",
+    "witch"
+   ],
+   "divine_actor": false
+  },
+  "86": {
+   "sha": "9dcf36b395608d71",
+   "method": "manual",
+   "summary": "A fox is about to eat a flock of geese; they ask to pray first, and since they are still praying, the tale has not ended.",
+   "tone": "comic",
+   "darkness": 0,
+   "moral_rules": [
+    "cleverness_wins"
+   ],
+   "moral": "A delay well asked for can last forever.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "fox",
+    "geese"
+   ],
+   "divine_actor": false
+  },
+  "88": {
+   "sha": "5f35941b1ec97e5f",
+   "method": "manual",
+   "summary": "A father promised to give a lion whatever meets him first and his youngest daughter meets him; she marries the lion, an enchanted prince, but breaks the spell's rules and loses him. She follows a trail of blood and feathers for seven years, gets help from the sun, moon and winds, and wins him back from a dragon princess.",
+   "tone": "wonder",
+   "darkness": 2,
+   "moral_rules": [
+    "promise_binds",
+    "innocent_endure"
+   ],
+   "moral": "A father's rash promise gives his daughter to a lion, and her long faithful search wins him back.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "father",
+    "youngest daughter",
+    "lion prince",
+    "sun",
+    "moon",
+    "winds",
+    "dragon princess",
+    "griffin"
+   ],
+   "divine_actor": false
+  },
+  "89": {
+   "sha": "ff3eebe4b88c0e8a",
+   "method": "manual",
+   "summary": "On the way to her wedding a princess is forced to swap places with her maid; the maid has the talking horse Falada beheaded, and the true bride becomes a goose-girl. The old king discovers the truth, and the false bride pronounces her own sentence.",
+   "tone": "dark",
+   "darkness": 3,
+   "moral_rules": [
+    "cruelty_returns",
+    "innocent_endure"
+   ],
+   "moral": "The usurping maid names her own death, and the true bride, patient and silent, is restored.",
+   "wrongdoers_fate": "Stripped, put in a barrel studded with nails and dragged by horses until dead.",
+   "archetypes": [
+    "princess",
+    "waiting-maid",
+    "talking horse",
+    "goose-boy",
+    "old king"
+   ],
+   "divine_actor": false
+  },
+  "90": {
+   "sha": "0dfa5610b72353c6",
+   "method": "manual",
+   "summary": "A tiny son is raised by a giant to enormous strength; he works for a smith and a farmer, survives their attempts to kill him, and blows the cheating bailiff and his wife into the air.",
+   "tone": "trickster",
+   "darkness": 2,
+   "moral_rules": [
+    "cleverness_wins",
+    "cruelty_returns"
+   ],
+   "moral": "A giant's strength and a trickster's wits make the cruel master pay.",
+   "wrongdoers_fate": "The miserly bailiff and his wife blown into the air.",
+   "archetypes": [
+    "thumb-sized son",
+    "giant",
+    "smith",
+    "farmer",
+    "bailiff"
+   ],
+   "divine_actor": false
+  },
+  "91": {
+   "sha": "1d1b24c90b56365e",
+   "method": "manual",
+   "summary": "Three princesses who eat a forbidden apple are swallowed by the earth; three huntsmen search, and the youngest, who beats the gnome, descends and frees them, but his brothers leave him below. A magic flute brings him out and the brothers are hanged.",
+   "tone": "wonder",
+   "darkness": 2,
+   "moral_rules": [
+    "forbidden_costs",
+    "humble_win",
+    "cruelty_returns"
+   ],
+   "moral": "The faithful youngest brother rescues the princesses from below the earth; the brothers who betray him hang.",
+   "wrongdoers_fate": "Hanged on the gallows.",
+   "archetypes": [
+    "king",
+    "three daughters",
+    "three huntsmen",
+    "gnome",
+    "dragons"
+   ],
+   "divine_actor": false
+  },
+  "92": {
+   "sha": "76b027855c53a84c",
+   "method": "manual",
+   "summary": "A merchant unknowingly sells his son to a black dwarf, but the boy escapes and becomes King of the Golden Mountain by freeing a princess. He breaks his promise not to wish her to his father's house, she betrays him, and he returns to her wedding and has everyone beheaded with a magic sword.",
+   "tone": "dark",
+   "darkness": 3,
+   "moral_rules": [
+    "promise_binds",
+    "cruelty_returns"
+   ],
+   "moral": "A child sold before birth wins a kingdom, and a broken oath is punished with every head but his own.",
+   "wrongdoers_fate": "All the faithless lords beheaded.",
+   "archetypes": [
+    "merchant",
+    "son",
+    "black dwarf",
+    "enchanted princess",
+    "giants"
+   ],
+   "divine_actor": false
+  },
+  "93": {
+   "sha": "f85f26d6618ae975",
+   "method": "manual",
+   "summary": "An impatient mother wishes her child were a raven; a man promises to free the raven princess, but sleeps through the meetings when an old woman drugs him. He keeps searching, outwits robber giants for a magic stick, cloak and horse, and wins her at the golden castle.",
+   "tone": "wonder",
+   "darkness": 1,
+   "moral_rules": [
+    "innocent_endure",
+    "promise_binds"
+   ],
+   "moral": "A mother's rash curse is undone by a faithful suitor who fails and keeps trying.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "queen",
+    "raven princess",
+    "man",
+    "old woman",
+    "giants"
+   ],
+   "divine_actor": false
+  },
+  "94": {
+   "sha": "0e5df4582303861b",
+   "method": "manual",
+   "summary": "A poor peasant's clever daughter solves the king's riddle and marries him; when she helps a wronged peasant against him, he sends her away with whatever she holds dearest, so she drugs him and carries him home with her.",
+   "tone": "trickster",
+   "darkness": 0,
+   "moral_rules": [
+    "cleverness_wins",
+    "kindness_repaid"
+   ],
+   "moral": "Wisdom wins a throne, and loyal love is the dearest treasure.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "peasant",
+    "wise daughter",
+    "king"
+   ],
+   "divine_actor": false
+  },
+  "95": {
+   "sha": "1c9603ec47fc9148",
+   "method": "manual",
+   "summary": "A peasant's wife and the parson trick him into leaving to have a feast together; a neighbour carries him back hidden in a basket, and when the lovers' song reveals all, he leaps out and beats the parson.",
+   "tone": "comic",
+   "darkness": 1,
+   "moral_rules": [
+    "other"
+   ],
+   "moral": "A deceived husband who hears the truth sung beats the lover out of the house.",
+   "wrongdoers_fate": "The parson cudgelled out of the house.",
+   "archetypes": [
+    "peasant",
+    "unfaithful wife",
+    "parson",
+    "gossip"
+   ],
+   "divine_actor": false
+  },
+  "96": {
+   "sha": "07d27c22ad1a277a",
+   "method": "manual",
+   "summary": "Two jealous sisters throw away their sister's three babies and say she gave birth to animals; she is imprisoned, a fisherman raises the children, and birds keep singing the truth until the children find the water of life and the singing bird and the sisters are burnt.",
+   "tone": "dark",
+   "darkness": 2,
+   "moral_rules": [
+    "cruelty_returns",
+    "innocent_endure"
+   ],
+   "moral": "The truth sung by birds comes out at last, and the jealous sisters are burnt.",
+   "wrongdoers_fate": "Burnt.",
+   "archetypes": [
+    "king",
+    "youngest sister",
+    "jealous sisters",
+    "fisherman",
+    "three children",
+    "talking birds"
+   ],
+   "divine_actor": false
+  },
+  "97": {
+   "sha": "91cc5ec8e4b4745b",
+   "method": "manual",
+   "summary": "Three princes seek the water of life for their father; the proud elder two are trapped by the dwarf they insulted, while the youngest, courteous, wins the water and a princess. His brothers steal the water and frame him, but the truth comes out.",
+   "tone": "wonder",
+   "darkness": 1,
+   "moral_rules": [
+    "kindness_repaid",
+    "humble_win",
+    "cruelty_returns"
+   ],
+   "moral": "The courteous youngest son wins the water of life; the proud brothers who betray him are banished.",
+   "wrongdoers_fate": "Exiled forever.",
+   "archetypes": [
+    "sick king",
+    "three sons",
+    "youngest son",
+    "dwarf",
+    "enchanted princess"
+   ],
+   "divine_actor": false
+  },
+  "98": {
+   "sha": "59115f2ddc656d26",
+   "method": "manual",
+   "summary": "A peasant named Crabb sets up as Doctor Know-all and, by blind chance and lucky words, unmasks thieving servants and becomes famous.",
+   "tone": "comic",
+   "darkness": 0,
+   "moral_rules": [
+    "cleverness_wins"
+   ],
+   "moral": "Luck and a quick tongue can pass for wisdom.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "peasant",
+    "doctor",
+    "rich lord",
+    "thieving servants"
+   ],
+   "divine_actor": false
+  },
+  "99": {
+   "sha": "b49eeadb4fe54e33",
+   "method": "manual",
+   "summary": "A poor student frees a spirit from a bottle under an oak; it means to kill him, so he tricks it back into the bottle, then frees it in exchange for a rag that heals wounds and turns iron to silver.",
+   "tone": "trickster",
+   "darkness": 0,
+   "moral_rules": [
+    "cleverness_wins"
+   ],
+   "moral": "Do not trust a spirit you have freed; outwit it and it can make your fortune.",
+   "wrongdoers_fate": "Shut back in its bottle.",
+   "archetypes": [
+    "poor scholar",
+    "woodcutter father",
+    "spirit in a bottle"
+   ],
+   "divine_actor": false
+  },
+  "100": {
+   "sha": "0672c4fdc27fb2e7",
+   "method": "manual",
+   "summary": "A soldier serves the Devil for seven years, stoking the fires of hell, never washing or cutting his hair, and earns a knapsack of gold; he recovers it from a thieving innkeeper and marries the king's youngest daughter.",
+   "tone": "trickster",
+   "darkness": 0,
+   "moral_rules": [
+    "promise_binds",
+    "humble_win"
+   ],
+   "moral": "Serve the devil faithfully for seven years and keep your word, and you can win his gold.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "discharged soldier",
+    "Devil",
+    "innkeeper",
+    "king",
+    "princesses"
+   ],
+   "divine_actor": false
+  },
+  "101": {
+   "sha": "0a28cb0ab4be3225",
+   "method": "manual",
+   "summary": "A soldier makes a pact with the Devil: seven years without washing or cutting his hair, wearing a bearskin. He helps a poor man, whose youngest daughter accepts him despite his looks; when he returns handsome, her mocking sisters kill themselves.",
+   "tone": "dark",
+   "darkness": 2,
+   "moral_rules": [
+    "promise_binds",
+    "innocent_endure",
+    "cruelty_returns"
+   ],
+   "moral": "Keep a hard bargain and you win; mock the humble and the Devil takes his due.",
+   "wrongdoers_fate": "The two proud sisters kill themselves; the Devil takes their souls.",
+   "archetypes": [
+    "discharged soldier",
+    "Devil",
+    "poor old man",
+    "three daughters",
+    "youngest daughter"
+   ],
+   "divine_actor": false
+  },
+  "102": {
+   "sha": "fb2d1f967449031f",
+   "method": "manual",
+   "summary": "A bear insults the wren's children; the birds and insects go to war with the four-footed beasts, and the gnat stings the fox's tail so that he gives the signal to retreat, and the bear has to apologise.",
+   "tone": "fable",
+   "darkness": 1,
+   "moral_rules": [
+    "cruelty_returns",
+    "cleverness_wins"
+   ],
+   "moral": "Insult the small and they will make war on you; the bear is humbled by birds and insects.",
+   "wrongdoers_fate": "The bear has to beg the young wrens' pardon.",
+   "archetypes": [
+    "willow-wren",
+    "bear",
+    "wolf",
+    "fox",
+    "insects"
+   ],
+   "divine_actor": false
+  },
+  "103": {
+   "sha": "331104ead1d27d2b",
+   "method": "manual",
+   "summary": "A good girl is given a pot that cooks porridge when told and stops on command; her mother forgets the word and porridge fills the whole town until the girl comes home.",
+   "tone": "comic",
+   "darkness": 0,
+   "moral_rules": [
+    "other"
+   ],
+   "moral": "A magic gift used without knowing the words can flood the world.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "poor girl",
+    "mother",
+    "old woman",
+    "magic pot"
+   ],
+   "divine_actor": false
+  },
+  "104": {
+   "sha": "bc44d50cda777ccd",
+   "method": "manual",
+   "summary": "A peasant's foolish wife sells their cows on credit to a stranger; the husband, setting out to find bigger fools, gets a horse and a purse from a gullible woman who believes he comes from heaven.",
+   "tone": "comic",
+   "darkness": 0,
+   "moral_rules": [
+    "none"
+   ],
+   "moral": "",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "peasant",
+    "foolish wife",
+    "cattle-dealer",
+    "student"
+   ],
+   "divine_actor": false
+  },
+  "105": {
+   "sha": "666d3c552ccd60f2",
+   "method": "manual",
+   "summary": "Three tiny stories about snakes: a child shares her milk with a snake which brings her treasures, but when her mother kills it the child wastes away; an orphan girl's crown is taken; and a snake laments a lost child.",
+   "tone": "dark",
+   "darkness": 2,
+   "moral_rules": [
+    "forbidden_costs"
+   ],
+   "moral": "Harm the guardian snake and the child's own fortune goes with it.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "child",
+    "snake",
+    "mother"
+   ],
+   "divine_actor": false
+  },
+  "106": {
+   "sha": "3fe5b62aa49bca81",
+   "method": "manual",
+   "summary": "A miller promises his mill to whichever apprentice brings the best horse; the simple youngest serves an enchanted cat for seven years, builds her a silver house, and she becomes a princess who marries him.",
+   "tone": "wonder",
+   "darkness": 0,
+   "moral_rules": [
+    "humble_win",
+    "kindness_repaid"
+   ],
+   "moral": "The humble, simple apprentice who serves faithfully is raised highest.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "miller",
+    "three apprentices",
+    "simple youngest",
+    "enchanted cat princess"
+   ],
+   "divine_actor": false
+  },
+  "107": {
+   "sha": "bfd5097c4bf49503",
+   "method": "manual",
+   "summary": "A cheerful tailor and a bitter shoemaker travel together; the shoemaker starves the tailor and blinds him, but dew from the gallows restores his sight, and the animals he spared help him win the king's favour. The shoemaker, who keeps plotting against him, is blinded by crows.",
+   "tone": "cautionary",
+   "darkness": 3,
+   "moral_rules": [
+    "cruelty_returns",
+    "kindness_repaid",
+    "innocent_endure"
+   ],
+   "moral": "The good-hearted tailor rises through mercy and patience; the cruel, envious shoemaker ends blinded and lost.",
+   "wrongdoers_fate": "Eyes pecked out by crows; vanishes in the forest.",
+   "archetypes": [
+    "merry tailor",
+    "envious shoemaker",
+    "hanged men",
+    "animals",
+    "king"
+   ],
+   "divine_actor": false
+  },
+  "108": {
+   "sha": "b1fceb17e634cd98",
+   "method": "manual",
+   "summary": "A peasant wishes for a child even if a hedgehog and gets one; Hans the hedgehog rides a cock into the forest and guides two lost kings, demanding their daughters. The first king breaks his word and Hans pricks his daughter bloody; the second keeps it, and Hans sheds his skin to become a man.",
+   "tone": "dark",
+   "darkness": 2,
+   "moral_rules": [
+    "promise_binds",
+    "innocent_endure"
+   ],
+   "moral": "A child born a monster earns his place, and a king who breaks his word sees his daughter punished.",
+   "wrongdoers_fate": "The false princess pricked bloody and sent home in shame.",
+   "archetypes": [
+    "rich peasant",
+    "hedgehog son",
+    "two kings",
+    "princesses"
+   ],
+   "divine_actor": false
+  },
+  "109": {
+   "sha": "0678366f2c720c2b",
+   "method": "manual",
+   "summary": "A mother weeps endlessly for her dead son, who returns at night to say his shroud cannot dry from her tears; when she accepts her loss, he can rest.",
+   "tone": "cautionary",
+   "darkness": 1,
+   "moral_rules": [
+    "other"
+   ],
+   "moral": "Excessive grief keeps the dead from rest.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "grieving mother",
+    "dead child"
+   ],
+   "divine_actor": false
+  },
+  "111": {
+   "sha": "4ce81c560693b616",
+   "method": "manual",
+   "summary": "A huntsman with an unerring air-gun kills three giants as they climb into a castle and takes tokens from the sleeping princess's room; a captain claims the deed and forces her to lie, but the huntsman's tokens prove the truth and the captain names his own death.",
+   "tone": "wonder",
+   "darkness": 3,
+   "moral_rules": [
+    "cleverness_wins",
+    "cruelty_returns"
+   ],
+   "moral": "The true hero keeps proof of his deed, and the boastful captain who claims it is torn apart by his own sentence.",
+   "wrongdoers_fate": "Torn into four pieces.",
+   "archetypes": [
+    "young huntsman",
+    "three giants",
+    "sleeping princess",
+    "boastful captain",
+    "king"
+   ],
+   "divine_actor": false
+  },
+  "112": {
+   "sha": "e15572a31301af7c",
+   "method": "manual",
+   "summary": "A tall tale: a countryman climbs a huge tree up to heaven, watches the angels threshing, and comes down by a rope of chaff into a hole, from which he hoes himself steps.",
+   "tone": "comic",
+   "darkness": 0,
+   "moral_rules": [
+    "none"
+   ],
+   "moral": "",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "countryman",
+    "angels"
+   ],
+   "divine_actor": true
+  },
+  "113": {
+   "sha": "962d6a83e8f6cfef",
+   "method": "manual",
+   "summary": "A prince fated to die by a stag is carried off to a king who sets him impossible tasks; the youngest princess, a sorceress, does them for him and they flee by shape-changing. He forgets her when kissed by his mother, and she wins him back at his wedding to another. A stone image of St. Christopher answers for him at night.",
+   "tone": "wonder",
+   "darkness": 2,
+   "moral_rules": [
+    "innocent_endure",
+    "cleverness_wins"
+   ],
+   "moral": "A princess who outwits her father's impossible tasks keeps her prince through every trial.",
+   "wrongdoers_fate": "The false mother and bride sent away.",
+   "archetypes": [
+    "king's son",
+    "king",
+    "three princesses",
+    "youngest princess",
+    "false bride"
+   ],
+   "divine_actor": true
+  },
+  "114": {
+   "sha": "0a79eebeceef33de",
+   "method": "manual",
+   "summary": "A proud princess sets riddles for her suitors; a little tailor guesses the colours of her hair, then must spend a night with a bear, which he fools with nuts and a fiddle before trapping its paws in a vice.",
+   "tone": "trickster",
+   "darkness": 1,
+   "moral_rules": [
+    "cleverness_wins",
+    "humble_win"
+   ],
+   "moral": "A cunning little tailor wins the proud princess by wit and nerve.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "cunning tailor",
+    "proud princess",
+    "bear",
+    "two other tailors"
+   ],
+   "divine_actor": false
+  },
+  "116": {
+   "sha": "8abd8d398a931e83",
+   "method": "manual",
+   "summary": "A soldier dismissed with nothing works for a witch who leaves him in a well; there he finds a blue light that summons a dwarf who obeys him. He has the witch hanged, has the princess carried to him to work as his maid, and when he is sentenced to hang, the dwarf beats the court until the king surrenders.",
+   "tone": "trickster",
+   "darkness": 2,
+   "moral_rules": [
+    "cleverness_wins",
+    "cruelty_returns"
+   ],
+   "moral": "An old soldier cheated by his king and a witch turns a magic light on them both.",
+   "wrongdoers_fate": "The witch hanged; the king gives up his kingdom.",
+   "archetypes": [
+    "wounded soldier",
+    "ungrateful king",
+    "witch",
+    "black mannikin",
+    "princess"
+   ],
+   "divine_actor": false
+  },
+  "118": {
+   "sha": "ccea3ac0bd2e05bf",
+   "method": "manual",
+   "summary": "Three surgeons cut off a hand, a heart and their eyes to show their skill; the servant girl loses them to the cat and replaces them with a thief's hand, a pig's heart and a cat's eyes, which shape the surgeons' behaviour.",
+   "tone": "comic",
+   "darkness": 2,
+   "moral_rules": [
+    "other"
+   ],
+   "moral": "Boastful skill trusted to a careless servant ends with a thief's hand and a pig's heart.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "three army surgeons",
+    "innkeeper",
+    "servant girl",
+    "cat"
+   ],
+   "divine_actor": false
+  },
+  "119": {
+   "sha": "0f4d166cea69cef1",
+   "method": "manual",
+   "summary": "Seven fools set out with one long spear to fight a monster that turns out to be a hare, then drown one by one in the Moselle because a frog's croak sounds like their leader calling.",
+   "tone": "comic",
+   "darkness": 2,
+   "moral_rules": [
+    "none"
+   ],
+   "moral": "",
+   "wrongdoers_fate": "Six drown chasing a frog's croak.",
+   "archetypes": [
+    "seven fools",
+    "hare",
+    "frog"
+   ],
+   "divine_actor": false
+  },
+  "120": {
+   "sha": "38d766ca404f7718",
+   "method": "manual",
+   "summary": "The Devil makes three apprentices rich if they answer every question with only three set phrases; an innkeeper murders a merchant and the apprentices' answers seem to confess it, but at the gallows the Devil exposes the innkeeper and takes his soul.",
+   "tone": "dark",
+   "darkness": 3,
+   "moral_rules": [
+    "promise_binds",
+    "cruelty_returns"
+   ],
+   "moral": "Three men who keep their pact with the Devil are saved, and the murdering innkeeper loses his head.",
+   "wrongdoers_fate": "Beheaded; the Devil takes his soul.",
+   "archetypes": [
+    "three apprentices",
+    "Devil",
+    "murdering innkeeper",
+    "judge"
+   ],
+   "divine_actor": false
+  },
+  "121": {
+   "sha": "aadb7f86804408b5",
+   "method": "manual",
+   "summary": "A fearless prince fetches the giant's apple, then endures three nights of beatings from evil spirits without speaking to free an enchanted black princess; afterwards he forgets and must win her back.",
+   "tone": "wonder",
+   "darkness": 2,
+   "moral_rules": [
+    "innocent_endure",
+    "cleverness_wins"
+   ],
+   "moral": "Courage that fears nothing and endures pain without a word breaks the strongest curse.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "fearless king's son",
+    "giants",
+    "lion",
+    "black princess",
+    "evil spirits"
+   ],
+   "divine_actor": false
+  },
+  "122": {
+   "sha": "370057203b374411",
+   "method": "manual",
+   "summary": "A huntsman gives alms to a crone and gets a wishing-cloak and a bird's heart that brings gold; a witch's daughter steals them, but he finds cabbages that turn people into donkeys and back, turns the witch and her women into donkeys, and works them in a mill.",
+   "tone": "wonder",
+   "darkness": 1,
+   "moral_rules": [
+    "kindness_repaid",
+    "cruelty_returns",
+    "cleverness_wins"
+   ],
+   "moral": "Charity earns a fortune, and a witch who cheats a man is turned into a donkey and beaten.",
+   "wrongdoers_fate": "The witch dies as a donkey, beaten.",
+   "archetypes": [
+    "young huntsman",
+    "old crone",
+    "witch",
+    "witch's daughter",
+    "miller"
+   ],
+   "divine_actor": false
+  },
+  "123": {
+   "sha": "6128bc5367cb06a1",
+   "method": "manual",
+   "summary": "A girl, sole survivor of a robbers' attack, is fed by a white dove which sends her to an old woman's house to fetch a plain ring among many fine ones; she does so and the dove becomes a prince.",
+   "tone": "wonder",
+   "darkness": 1,
+   "moral_rules": [
+    "promise_binds",
+    "innocent_endure"
+   ],
+   "moral": "A servant girl who obeys strange instructions exactly breaks an enchantment.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "servant girl",
+    "white dove",
+    "old woman",
+    "enchanted prince"
+   ],
+   "divine_actor": false
+  },
+  "124": {
+   "sha": "c694adb0a34bad46",
+   "method": "manual",
+   "summary": "A father will leave his house to whichever son shows the best skill; a barber, a farrier and a fencer each perform a marvel, the father gives it to the fencer, and the brothers live together happily until they die.",
+   "tone": "wonder",
+   "darkness": 0,
+   "moral_rules": [
+    "other"
+   ],
+   "moral": "Master your craft and love your brothers, and you need no inheritance.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "father",
+    "three sons",
+    "barber",
+    "blacksmith",
+    "fencing-master"
+   ],
+   "divine_actor": false
+  },
+  "125": {
+   "sha": "3e7edb92b649f411",
+   "method": "manual",
+   "summary": "A dragon, really the Devil, rescues three deserters and gives them a whip that makes money, but they are his in seven years unless they solve a riddle; the Devil's grandmother lets one overhear the answer, and they go free.",
+   "tone": "trickster",
+   "darkness": 1,
+   "moral_rules": [
+    "cleverness_wins",
+    "promise_binds"
+   ],
+   "moral": "Answer the Devil's riddle and you go free with his gifts.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "three deserters",
+    "dragon-Devil",
+    "Devil's grandmother",
+    "old woman"
+   ],
+   "divine_actor": false
+  },
+  "126": {
+   "sha": "bf05452a181dfd6b",
+   "method": "manual",
+   "summary": "A poor boy, helped by a magic white horse, enters a king's service; his false namesake sets him dangerous tasks, he wins a princess back from giants, she restores him after he is beheaded, but the king dies in the attempt.",
+   "tone": "wonder",
+   "darkness": 2,
+   "moral_rules": [
+    "cleverness_wins",
+    "kindness_repaid"
+   ],
+   "moral": "A faithful servant wins the princess while the false one is undone.",
+   "wrongdoers_fate": "The false servant and the king dead.",
+   "archetypes": [
+    "Ferdinand the Faithful",
+    "Ferdinand the Unfaithful",
+    "king",
+    "princess",
+    "white horse",
+    "giants"
+   ],
+   "divine_actor": false
+  },
+  "127": {
+   "sha": "a348675ea0a2bc33",
+   "method": "manual",
+   "summary": "A princess lost in the forest promises to marry a prince trapped in an iron stove; she tries to send others in her place, then breaks his rules and loses him, and must cross a glass mountain and three swords to win him back.",
+   "tone": "wonder",
+   "darkness": 1,
+   "moral_rules": [
+    "promise_binds",
+    "innocent_endure"
+   ],
+   "moral": "A princess who promises to marry a voice in a stove must keep her word, and suffers to find him again.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "prince in an iron stove",
+    "princess",
+    "miller's daughter",
+    "toads",
+    "witch"
+   ],
+   "divine_actor": false
+  },
+  "128": {
+   "sha": "73df76de20badce9",
+   "method": "manual",
+   "summary": "An idle wife who will not spin tricks her husband with a voice from a tree and a pot of tow into believing that spinning is cursed.",
+   "tone": "trickster",
+   "darkness": 0,
+   "moral_rules": [
+    "cleverness_wins"
+   ],
+   "moral": "A cunning, lazy wife fools a simple husband into never asking her to spin again.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "idle wife",
+    "husband"
+   ],
+   "divine_actor": false
+  },
+  "129": {
+   "sha": "589328badc38abf0",
+   "method": "manual",
+   "summary": "Four brothers learn trades: thief, astronomer, huntsman, tailor. Together they find a princess, steal her from a dragon, shoot it, and sew up the shattered ship; since all share the credit, each gets half a kingdom.",
+   "tone": "wonder",
+   "darkness": 1,
+   "moral_rules": [
+    "other"
+   ],
+   "moral": "Each brother's skill is useless without the others, and fairness keeps the peace.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "poor father",
+    "four sons",
+    "thief",
+    "astronomer",
+    "huntsman",
+    "tailor",
+    "dragon",
+    "princess"
+   ],
+   "divine_actor": false
+  },
+  "130": {
+   "sha": "0ec3a4d7f072b815",
+   "method": "manual",
+   "summary": "Two-eyes is starved by her mother and sisters for looking ordinary; a wise woman gives her a magic goat, which they kill, and a tree grows from its entrails whose golden apples only she can pick, so a knight takes her away.",
+   "tone": "wonder",
+   "darkness": 1,
+   "moral_rules": [
+    "kindness_repaid",
+    "innocent_endure",
+    "cruelty_returns"
+   ],
+   "moral": "The sister mistreated for being ordinary is helped by magic and rewarded; the cruel sisters end up begging at her door.",
+   "wrongdoers_fate": "Sisters reduced to begging; forgiven.",
+   "archetypes": [
+    "mother",
+    "One-eye",
+    "Two-eyes",
+    "Three-eyes",
+    "wise woman",
+    "goat",
+    "knight"
+   ],
+   "divine_actor": false
+  },
+  "131": {
+   "sha": "e5fda22b13a35521",
+   "method": "manual",
+   "summary": "A nonsense dialogue: Pif-paf-poltrie asks every member of the family for Katrinelje's hand, she lists her humble dowry, and he turns out to be a broom-maker.",
+   "tone": "comic",
+   "darkness": 0,
+   "moral_rules": [
+    "none"
+   ],
+   "moral": "",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "suitor",
+    "father",
+    "family"
+   ],
+   "divine_actor": false
+  },
+  "132": {
+   "sha": "5c32d669eebeada4",
+   "method": "manual",
+   "summary": "A peasant turns out his old horse until it can bring him a lion; a fox tells the horse to play dead, ties a sleeping lion to its tail, and the horse drags the lion home, so the peasant keeps it.",
+   "tone": "fable",
+   "darkness": 1,
+   "moral_rules": [
+    "cleverness_wins",
+    "kindness_repaid"
+   ],
+   "moral": "A faithful old servant cast out can prove his worth with cunning help.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "old horse",
+    "peasant",
+    "fox",
+    "lion"
+   ],
+   "divine_actor": false
+  },
+  "133": {
+   "sha": "4985c89b28b4ae27",
+   "method": "manual",
+   "summary": "Twelve princesses wear out their shoes every night; princes who fail to find out how are beheaded. An old soldier, advised by an old woman not to drink their wine and given an invisibility cloak, follows them to an underground castle and wins a bride.",
+   "tone": "wonder",
+   "darkness": 1,
+   "moral_rules": [
+    "cleverness_wins"
+   ],
+   "moral": "A careful old soldier who heeds good advice uncovers what the clever princesses hide.",
+   "wrongdoers_fate": "The princes bewitched for as many days as they danced.",
+   "archetypes": [
+    "king",
+    "twelve princesses",
+    "old soldier",
+    "old woman",
+    "enchanted princes"
+   ],
+   "divine_actor": false
+  },
+  "134": {
+   "sha": "0602d73464a56d5e",
+   "method": "manual",
+   "summary": "A prince falls ill for love of a sorceress's daughter, whose suitors are beheaded if they fail her tests; six servants with marvellous gifts get him through, and he humbles the proud princess by making her keep pigs before revealing himself.",
+   "tone": "wonder",
+   "darkness": 2,
+   "moral_rules": [
+    "cleverness_wins",
+    "kindness_repaid"
+   ],
+   "moral": "A prince with six extraordinary servants overcomes a sorceress's deadly tests.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "king's son",
+    "sorceress queen",
+    "princess",
+    "six servants"
+   ],
+   "divine_actor": false
+  },
+  "136": {
+   "sha": "0bad4272e65412f7",
+   "method": "manual",
+   "summary": "A prince lets out a captive wild man; banished, he serves Iron John, who sends him away when his hair turns gold in the spring. As a gardener's boy he fights in battles with Iron John's help and wins the princess, and Iron John is freed from enchantment.",
+   "tone": "wonder",
+   "darkness": 1,
+   "moral_rules": [
+    "forbidden_costs",
+    "kindness_repaid",
+    "humble_win"
+   ],
+   "moral": "A boy who frees a wild man finds a helper for life, even though he breaks the rules of the spring.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "king's son",
+    "wild man",
+    "king",
+    "princess"
+   ],
+   "divine_actor": false
+  },
+  "137": {
+   "sha": "7a59557ea0a2db2b",
+   "method": "manual",
+   "summary": "A fisherman's son may free three princesses turned black if he stays silent for a year; he breaks the rule by taking a candle home, and the castle sinks into the earth.",
+   "tone": "wonder",
+   "darkness": 1,
+   "moral_rules": [
+    "forbidden_costs"
+   ],
+   "moral": "Break the condition of the curse and the chance to break it is lost forever.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "fisherman's son",
+    "three black princesses",
+    "mother"
+   ],
+   "divine_actor": false
+  },
+  "138": {
+   "sha": "145212507db19a46",
+   "method": "manual",
+   "summary": "A nonsense rhyme: a blind son sees a hare, a lame son catches it, a naked son puts it in his pocket, and they sail on bottomless water.",
+   "tone": "comic",
+   "darkness": 0,
+   "moral_rules": [
+    "none"
+   ],
+   "moral": "",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "blind son",
+    "lame son",
+    "naked son"
+   ],
+   "divine_actor": false
+  },
+  "140": {
+   "sha": "93cfbeeb34f7d2fd",
+   "method": "manual",
+   "summary": "A nonsense chant of two women comparing their husbands, children, cradles and drudges, all with rhyming names.",
+   "tone": "comic",
+   "darkness": 0,
+   "moral_rules": [
+    "none"
+   ],
+   "moral": "",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "two women"
+   ],
+   "divine_actor": false
+  },
+  "141": {
+   "sha": "25b588a5ec204e9e",
+   "method": "manual",
+   "summary": "A stepmother turns her stepchildren into a fish and a lamb; the cook is about to slaughter the lamb but hears the fish and the lamb speaking, and takes the lamb to a wise woman who restores them.",
+   "tone": "dark",
+   "darkness": 2,
+   "moral_rules": [
+    "innocent_endure",
+    "kindness_repaid"
+   ],
+   "moral": "Brother and sister who keep faith survive the stepmother's curse and the cook's knife.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "brother",
+    "sister",
+    "stepmother",
+    "cook",
+    "wise woman"
+   ],
+   "divine_actor": false
+  },
+  "142": {
+   "sha": "6b95222c1a939982",
+   "method": "manual",
+   "summary": "A poor brother learns the word that opens a robbers' mountain and takes a little gold; his greedy rich brother forgets the word to get out and is beheaded by the robbers.",
+   "tone": "cautionary",
+   "darkness": 3,
+   "moral_rules": [
+    "greed_envy_ruin"
+   ],
+   "moral": "Greed that comes back for more loses its head.",
+   "wrongdoers_fate": "Beheaded by the robbers.",
+   "archetypes": [
+    "poor brother",
+    "rich brother",
+    "twelve robbers",
+    "magic mountain"
+   ],
+   "divine_actor": false
+  },
+  "143": {
+   "sha": "2d179357ea8c6584",
+   "method": "manual",
+   "summary": "A foolish son repeats one phrase on his travels, is beaten for saying the wrong thing each time, learns a new phrase that is just as wrong, and comes home never to travel again.",
+   "tone": "comic",
+   "darkness": 1,
+   "moral_rules": [
+    "none"
+   ],
+   "moral": "",
+   "wrongdoers_fate": "Beaten wherever he goes.",
+   "archetypes": [
+    "foolish son",
+    "mother"
+   ],
+   "divine_actor": false
+  },
+  "144": {
+   "sha": "91b85404f9a4a176",
+   "method": "manual",
+   "summary": "A queen gives birth to a donkey who learns to play the lute and marries a princess; at night he takes off his skin to become a man, and his father-in-law burns the skin so he stays human.",
+   "tone": "wonder",
+   "darkness": 0,
+   "moral_rules": [
+    "humble_win"
+   ],
+   "moral": "A creature despised for its shape can be noble, and a love that sees past the skin breaks the spell.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "king",
+    "queen",
+    "donkey prince",
+    "king's daughter",
+    "old king"
+   ],
+   "divine_actor": false
+  },
+  "145": {
+   "sha": "04da64e6bb8cb565",
+   "method": "manual",
+   "summary": "A man hides a roast chicken so his old father cannot share it; when he takes it out, it has become a toad that leaps on his face and never leaves.",
+   "tone": "cautionary",
+   "darkness": 1,
+   "moral_rules": [
+    "cruelty_returns"
+   ],
+   "moral": "Deny your father bread and the food you hid will cling to your face forever.",
+   "wrongdoers_fate": "A toad sits on his face for life.",
+   "archetypes": [
+    "ungrateful son",
+    "wife",
+    "old father"
+   ],
+   "divine_actor": false
+  },
+  "146": {
+   "sha": "598768c12a69c6d8",
+   "method": "manual",
+   "summary": "A poor brother grows a giant turnip and gives it to the king, who rewards him richly; his envious rich brother gives the king gifts hoping for more and gets the turnip, then hires killers to murder his brother, who escapes a sack by tricking a student into taking his place.",
+   "tone": "trickster",
+   "darkness": 1,
+   "moral_rules": [
+    "greed_envy_ruin",
+    "cleverness_wins"
+   ],
+   "moral": "The envious brother who plots murder ends up worse; the trickster talks his way out of a sack.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "poor brother",
+    "rich brother",
+    "king",
+    "student",
+    "murderers"
+   ],
+   "divine_actor": false
+  },
+  "149": {
+   "sha": "a51c6d27decbc974",
+   "method": "manual",
+   "summary": "A girl exposes a magician's trick (it's a straw, not a beam), so he enchants her into thinking she is wading through water at her wedding, and she is laughed at.",
+   "tone": "comic",
+   "darkness": 0,
+   "moral_rules": [
+    "cleverness_wins"
+   ],
+   "moral": "A girl who sees through a conjuror's trick is made to look a fool herself.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "enchanter",
+    "girl",
+    "bridal procession"
+   ],
+   "divine_actor": false
+  },
+  "150": {
+   "sha": "16b10ab2bfeb163e",
+   "method": "manual",
+   "summary": "A fragment: an old beggar-woman stands by the fire and her rags catch fire, and the boy who sees it does nothing, though he should have.",
+   "tone": "cautionary",
+   "darkness": 1,
+   "moral_rules": [
+    "kindness_repaid"
+   ],
+   "moral": "If you see an old beggar's rags burning, you must put the fire out, even with your tears.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "old beggar-woman",
+    "boy"
+   ],
+   "divine_actor": false
+  },
+  "151": {
+   "sha": "3ba0035d721ce237",
+   "method": "manual",
+   "summary": "A king leaves his kingdom to his laziest son; each son describes his laziness, and the third would rather hang than raise his hand to cut the rope.",
+   "tone": "comic",
+   "darkness": 0,
+   "moral_rules": [
+    "none"
+   ],
+   "moral": "",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "dying king",
+    "three lazy sons"
+   ],
+   "divine_actor": false
+  },
+  "152": {
+   "sha": "324a821159ae9887",
+   "method": "manual",
+   "summary": "A shepherd boy wins a place in the palace by answering a king's riddles: how many drops in the sea, how many stars in the sky, how many seconds in eternity.",
+   "tone": "trickster",
+   "darkness": 0,
+   "moral_rules": [
+    "cleverness_wins"
+   ],
+   "moral": "A quick-witted child can answer even a king's impossible questions.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "shepherd boy",
+    "king"
+   ],
+   "divine_actor": false
+  },
+  "153": {
+   "sha": "6f18ab707010fffc",
+   "method": "manual",
+   "summary": "A poor orphan gives away her bread, her hood, her coat and finally her shirt to others in need; stars fall from the sky as coins, and she is rich forever.",
+   "tone": "wonder",
+   "darkness": 0,
+   "moral_rules": [
+    "kindness_repaid"
+   ],
+   "moral": "Give away everything out of pity and heaven repays it.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "poor orphan girl",
+    "beggars"
+   ],
+   "divine_actor": false
+  },
+  "154": {
+   "sha": "e629650300580411",
+   "method": "manual",
+   "summary": "A guest sees a dead child's pale ghost come each day at noon; it turns out the child kept farthings meant for a beggar, and when the parents give them away it rests.",
+   "tone": "cautionary",
+   "darkness": 1,
+   "moral_rules": [
+    "other"
+   ],
+   "moral": "A child who stole a few farthings meant for the poor cannot rest in its grave until they are given away.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "parents",
+    "ghost child",
+    "guest"
+   ],
+   "divine_actor": false
+  },
+  "155": {
+   "sha": "35ff6496b24766fe",
+   "method": "manual",
+   "summary": "A shepherd's mother tells him to watch three sisters eat cheese; the one who cuts the rind neither too thick nor too thin is the one he marries.",
+   "tone": "comic",
+   "darkness": 0,
+   "moral_rules": [
+    "other"
+   ],
+   "moral": "Choose the bride who is neither wasteful nor mean.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "shepherd",
+    "three sisters",
+    "mother"
+   ],
+   "divine_actor": false
+  },
+  "156": {
+   "sha": "2e35717c84c3fe3d",
+   "method": "manual",
+   "summary": "An idle girl throws away flax with every knot; a poor industrious girl spins the waste into a dress. When the bride mocks her at the wedding, the bridegroom learns the truth and marries the poor girl instead.",
+   "tone": "cautionary",
+   "darkness": 0,
+   "moral_rules": [
+    "humble_win",
+    "greed_envy_ruin"
+   ],
+   "moral": "The idle beauty loses her bridegroom to the thrifty girl who made a dress from her waste.",
+   "wrongdoers_fate": "Loses the bridegroom.",
+   "archetypes": [
+    "idle pretty maiden",
+    "industrious poor girl",
+    "bridegroom"
+   ],
+   "divine_actor": false
+  },
+  "158": {
+   "sha": "eef0cebf294299f3",
+   "method": "manual",
+   "summary": "A nonsense tale of impossible sights in the land of Cockaigne.",
+   "tone": "comic",
+   "darkness": 0,
+   "moral_rules": [
+    "none"
+   ],
+   "moral": "",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "narrator"
+   ],
+   "divine_actor": false
+  },
+  "159": {
+   "sha": "acae4dc7d6069778",
+   "method": "manual",
+   "summary": "A tall tale of upside-down wonders, ending: open the window so the lies may fly out.",
+   "tone": "comic",
+   "darkness": 0,
+   "moral_rules": [
+    "none"
+   ],
+   "moral": "",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "narrator"
+   ],
+   "divine_actor": false
+  },
+  "160": {
+   "sha": "98dac812c183300d",
+   "method": "manual",
+   "summary": "A riddle: a woman turned into a flower is picked by her husband, who knows her from the others because no dew fell on her.",
+   "tone": "comic",
+   "darkness": 0,
+   "moral_rules": [
+    "none"
+   ],
+   "moral": "",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "enchanted wife",
+    "husband"
+   ],
+   "divine_actor": false
+  },
+  "161": {
+   "sha": "e36ee541e28b416b",
+   "method": "manual",
+   "summary": "Two gentle sisters befriend a bear in winter and three times rescue an ungrateful dwarf, who abuses them; when the bear kills the dwarf, he becomes a prince the dwarf had robbed and enchanted, and the sisters marry him and his brother.",
+   "tone": "wonder",
+   "darkness": 2,
+   "moral_rules": [
+    "kindness_repaid",
+    "cruelty_returns"
+   ],
+   "moral": "Kindness even to an ungrateful dwarf is repaid, and the thief who enchanted a prince is struck dead.",
+   "wrongdoers_fate": "The dwarf killed by the bear's paw.",
+   "archetypes": [
+    "poor widow",
+    "two daughters",
+    "bear prince",
+    "ungrateful dwarf"
+   ],
+   "divine_actor": false
+  },
+  "162": {
+   "sha": "340a7d23e166ef8b",
+   "method": "manual",
+   "summary": "Sent to find a lost cow, a 'wise' servant chases blackbirds instead, the joke being a servant who ignores orders.",
+   "tone": "comic",
+   "darkness": 0,
+   "moral_rules": [
+    "none"
+   ],
+   "moral": "",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "foolish servant",
+    "master"
+   ],
+   "divine_actor": false
+  },
+  "163": {
+   "sha": "7f662573f49cf6ea",
+   "method": "manual",
+   "summary": "A tailor spends the night in a little grey man's house, sees a stag and a bull fight, and is carried to an underground hall where a girl lies in a glass coffin, enchanted by a sorcerer. He frees her, her brother and her people.",
+   "tone": "wonder",
+   "darkness": 2,
+   "moral_rules": [
+    "cleverness_wins"
+   ],
+   "moral": "A lucky, quick-witted tailor wins a sorcerer's battle and a bewitched princess.",
+   "wrongdoers_fate": "The enchanter killed.",
+   "archetypes": [
+    "tailor",
+    "little grey man",
+    "enchanter",
+    "maiden in glass coffin",
+    "brother turned stag"
+   ],
+   "divine_actor": false
+  },
+  "164": {
+   "sha": "17bdf9ceb4ab5c29",
+   "method": "manual",
+   "summary": "Lazy Harry marries Fat Trina so that she can watch his goat as well as hers; their plans for an easier life lead to a bee-hive accident, and they remain lazy.",
+   "tone": "comic",
+   "darkness": 0,
+   "moral_rules": [
+    "none"
+   ],
+   "moral": "",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "lazy husband",
+    "lazy wife",
+    "goat"
+   ],
+   "divine_actor": false
+  },
+  "165": {
+   "sha": "07b3cfc765f98e03",
+   "method": "manual",
+   "summary": "A king sets tasks for the man who would marry his daughter; Hans the simpleton, polite to a little grey man, wins apples that cure her and boats, then must fetch a feather from a griffin's tail, answering questions for others on the way. The greedy king goes after the griffin's riches and is left in the lake.",
+   "tone": "wonder",
+   "darkness": 2,
+   "moral_rules": [
+    "kindness_repaid",
+    "cleverness_wins",
+    "greed_envy_ruin"
+   ],
+   "moral": "The simple son who answers kindly wins the princess and the griffin's feather; the greedy king who tries to profit drowns.",
+   "wrongdoers_fate": "The king left drowning in the lake.",
+   "archetypes": [
+    "king",
+    "sick princess",
+    "three sons",
+    "simple Hans",
+    "griffin",
+    "griffin's wife",
+    "ferryman"
+   ],
+   "divine_actor": false
+  },
+  "166": {
+   "sha": "2e954994d31a4c27",
+   "method": "manual",
+   "summary": "A boy raised in a robbers' cave grows strong, kills the robber chief and frees his mother; he sets out with two companions, defeats a dwarf and rescues a princess underground, and when the companions abandon him, he returns and throws them into the sea.",
+   "tone": "wonder",
+   "darkness": 2,
+   "moral_rules": [
+    "cleverness_wins",
+    "cruelty_returns"
+   ],
+   "moral": "A strong youth who frees his mother from robbers overcomes every enemy and the companions who betray him.",
+   "wrongdoers_fate": "The treacherous companions thrown into the water.",
+   "archetypes": [
+    "strong youth",
+    "mother",
+    "robbers",
+    "dwarf",
+    "treacherous companions",
+    "princess"
+   ],
+   "divine_actor": false
+  },
+  "168": {
+   "sha": "0658925432f656e1",
+   "method": "manual",
+   "summary": "Lean Lisa works her husband to exhaustion and lies awake wishing for a cow they cannot afford, until he holds her down until she sleeps.",
+   "tone": "comic",
+   "darkness": 0,
+   "moral_rules": [
+    "none"
+   ],
+   "moral": "",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "anxious wife",
+    "easy-going husband"
+   ],
+   "divine_actor": false
+  },
+  "169": {
+   "sha": "3bd29b7400fa2d98",
+   "method": "manual",
+   "summary": "Three daughters lose their way bringing their father's dinner; the elder two eat at an old man's hut without feeding his animals and are dropped into the cellar, while the youngest feeds them and, by morning, the hut is a palace and the old man a prince.",
+   "tone": "wonder",
+   "darkness": 1,
+   "moral_rules": [
+    "kindness_repaid",
+    "cruelty_returns"
+   ],
+   "moral": "The girl who feeds the animals breaks the spell; the sisters who let them go hungry are locked in the cellar.",
+   "wrongdoers_fate": "The two sisters made charcoal-burner's servants until they grow kinder.",
+   "archetypes": [
+    "woodcutter",
+    "three daughters",
+    "youngest daughter",
+    "old man",
+    "hen",
+    "cock",
+    "cow"
+   ],
+   "divine_actor": false
+  },
+  "170": {
+   "sha": "0f94024a4620e6f2",
+   "method": "manual",
+   "summary": "A tailor promises the magistrates to stop beating his wife and to share joy and sorrow with her; he keeps throwing things at her and claims his joy was her sorrow, so the judges punish him.",
+   "tone": "cautionary",
+   "darkness": 1,
+   "moral_rules": [
+    "cruelty_returns"
+   ],
+   "moral": "A husband who beats his wife and twists words to excuse it gets what he deserves from the judges.",
+   "wrongdoers_fate": "Punished by the judges.",
+   "archetypes": [
+    "quarrelsome tailor",
+    "pious wife",
+    "judges"
+   ],
+   "divine_actor": false
+  },
+  "171": {
+   "sha": "cb52d2b88c80bfec",
+   "method": "manual",
+   "summary": "The birds hold a contest to fly highest and choose a king; the wren hides in the eagle's feathers and flies up at the last moment, and is disqualified, hiding in a mouse-hole and living in hedges.",
+   "tone": "fable",
+   "darkness": 1,
+   "moral_rules": [
+    "cleverness_wins",
+    "humble_win"
+   ],
+   "moral": "The cunning little bird outwits the eagle for the crown, but trickery wins only a mocking title.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "birds",
+    "willow-wren",
+    "eagle",
+    "owl",
+    "lark"
+   ],
+   "divine_actor": false
+  },
+  "172": {
+   "sha": "fe592e088d8031b7",
+   "method": "manual",
+   "summary": "The fishes hold a race to choose a king; the envious sole sneers at the herring who wins, and ever since his mouth has been on one side.",
+   "tone": "fable",
+   "darkness": 1,
+   "moral_rules": [
+    "greed_envy_ruin"
+   ],
+   "moral": "The envious, sneering fish wears his punishment on his face forever.",
+   "wrongdoers_fate": "Mouth twisted to one side forever.",
+   "archetypes": [
+    "fishes",
+    "herring",
+    "sole"
+   ],
+   "divine_actor": false
+  },
+  "173": {
+   "sha": "f0ded90af7746339",
+   "method": "manual",
+   "summary": "A cowherd explains why the bittern and the hoopoe cry as they do: as herdsmen, one let his cows grow too fat and the other let his starve.",
+   "tone": "fable",
+   "darkness": 0,
+   "moral_rules": [
+    "other"
+   ],
+   "moral": "Without moderation, everything goes wrong.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "cowherd",
+    "bittern",
+    "hoopoe"
+   ],
+   "divine_actor": false
+  },
+  "174": {
+   "sha": "39e65df29ac5db4b",
+   "method": "manual",
+   "summary": "A town in a simpler age is terrified by a horned owl in a barn; after much useless bravado they burn the whole barn down to kill it.",
+   "tone": "comic",
+   "darkness": 1,
+   "moral_rules": [
+    "none"
+   ],
+   "moral": "",
+   "wrongdoers_fate": "The owl burnt in the barn.",
+   "archetypes": [
+    "townsfolk",
+    "owl"
+   ],
+   "divine_actor": false
+  },
+  "175": {
+   "sha": "5eab61d95d778e84",
+   "method": "manual",
+   "summary": "Four men steal the moon from a land where it shone and take its quarters to their graves; in the underworld the moon wakes the dead, who riot, until St. Peter comes down, settles them, and hangs the moon in heaven.",
+   "tone": "dark",
+   "darkness": 2,
+   "moral_rules": [
+    "other"
+   ],
+   "moral": "What belongs to the living should not be taken into the grave.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "four young men",
+    "moon",
+    "dead",
+    "St. Peter"
+   ],
+   "divine_actor": true
+  },
+  "177": {
+   "sha": "8b12c856e4391d48",
+   "method": "manual",
+   "summary": "A man who helps Death after a giant beats him is promised warning before his own time; he enjoys life, and when Death comes, points out that sickness, pain and sleep were the messengers he ignored.",
+   "tone": "cautionary",
+   "darkness": 1,
+   "moral_rules": [
+    "other"
+   ],
+   "moral": "Death sends messengers; whoever ignores them cannot complain when he comes.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "giant",
+    "Death",
+    "young man"
+   ],
+   "divine_actor": false
+  },
+  "179": {
+   "sha": "4a919f6254883ebb",
+   "method": "manual",
+   "summary": "A king banishes his youngest daughter for saying she loves him like salt; a wise old woman keeps her for years as a goose-girl whose tears are pearls, and a young count who carried the old woman's load brings about the reunion.",
+   "tone": "wonder",
+   "darkness": 1,
+   "moral_rules": [
+    "innocent_endure",
+    "kindness_repaid"
+   ],
+   "moral": "A daughter's true worth, banished for an honest word, is found again; kindness to the old is repaid.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "old king",
+    "three daughters",
+    "youngest daughter",
+    "old woman",
+    "young count"
+   ],
+   "divine_actor": false
+  },
+  "181": {
+   "sha": "6387f30132d6f64d",
+   "method": "manual",
+   "summary": "A miller promises a nixie 'whatever is born in his house' not knowing his son is born; years later the nixie drags the son into the pond, and his wife, helped by an old woman's comb, flute and spinning-wheel, draws him out, though they are separated again before reuniting.",
+   "tone": "dark",
+   "darkness": 2,
+   "moral_rules": [
+    "promise_binds",
+    "innocent_endure"
+   ],
+   "moral": "A careless promise to a water-spirit is paid in time, but a wife's faithful searching wins her husband back.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "miller",
+    "nixie",
+    "miller's son",
+    "wife",
+    "old woman"
+   ],
+   "divine_actor": false
+  },
+  "182": {
+   "sha": "2eaa1bf46f8d18ca",
+   "method": "manual",
+   "summary": "Little folk give a tailor and a goldsmith coal that turns to gold; the goldsmith goes back for more, and both his gold turns back to coal and he gets a second hump.",
+   "tone": "cautionary",
+   "darkness": 1,
+   "moral_rules": [
+    "greed_envy_ruin",
+    "kindness_repaid"
+   ],
+   "moral": "Content yourself with the gift you are given; the greedy man who comes back for more loses all.",
+   "wrongdoers_fate": "The greedy goldsmith ends up with two humps and nothing else.",
+   "archetypes": [
+    "tailor",
+    "greedy goldsmith",
+    "little folk"
+   ],
+   "divine_actor": false
+  },
+  "183": {
+   "sha": "b3bda8650cf499b1",
+   "method": "manual",
+   "summary": "A boastful tailor enters a giant's service and tries tricks to avoid work, until he is flung into the sky by a willow branch and never seen again.",
+   "tone": "comic",
+   "darkness": 1,
+   "moral_rules": [
+    "cruelty_returns"
+   ],
+   "moral": "A boaster who cannot do what he claims is blown away.",
+   "wrongdoers_fate": "Carried into the air and never seen again.",
+   "archetypes": [
+    "boastful tailor",
+    "giant"
+   ],
+   "divine_actor": false
+  },
+  "184": {
+   "sha": "d6a549cc0b181c5a",
+   "method": "manual",
+   "summary": "A merchant ignores a missing horseshoe nail to save time; the horse limps, stumbles, falls and breaks its leg.",
+   "tone": "cautionary",
+   "darkness": 0,
+   "moral_rules": [
+    "other"
+   ],
+   "moral": "Neglect a small thing and it ruins the whole journey; hasten slowly.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "merchant",
+    "horse"
+   ],
+   "divine_actor": false
+  },
+  "185": {
+   "sha": "0eb4353172a3aec9",
+   "method": "manual",
+   "summary": "An orphan is starved and beaten by his greedy guardians; terrified of punishment, he eats what he thinks is poison and lies down in a grave and dies. The man's house burns down and the couple live out their lives in misery.",
+   "tone": "dark",
+   "darkness": 2,
+   "moral_rules": [
+    "cruelty_returns",
+    "innocent_endure"
+   ],
+   "moral": "Cruel guardians who torment an orphan to death are ruined by their own conscience.",
+   "wrongdoers_fate": "Their house burns and they live in poverty and remorse.",
+   "archetypes": [
+    "orphan shepherd boy",
+    "cruel rich man",
+    "wife"
+   ],
+   "divine_actor": false
+  },
+  "186": {
+   "sha": "08971a0cc132e97e",
+   "method": "manual",
+   "summary": "An old woman helps a stepdaughter with impossible tasks; the stepmother dies in her rage. The girl's prince forgets her, and she wins him back at three dances as the 'true bride'.",
+   "tone": "wonder",
+   "darkness": 1,
+   "moral_rules": [
+    "innocent_endure",
+    "cleverness_wins"
+   ],
+   "moral": "A maiden who endures her stepmother's tasks and waits faithfully for a forgetful prince wins him at last.",
+   "wrongdoers_fate": "The stepmother killed.",
+   "archetypes": [
+    "stepmother",
+    "stepdaughter",
+    "old woman",
+    "king's son"
+   ],
+   "divine_actor": false
+  },
+  "187": {
+   "sha": "3b5e9aea4cc215d9",
+   "method": "manual",
+   "summary": "A hare mocks the hedgehog's crooked legs; the hedgehog challenges him to a race and places his wife at the far end, so the hare runs back and forth until he drops dead.",
+   "tone": "fable",
+   "darkness": 0,
+   "moral_rules": [
+    "cleverness_wins",
+    "humble_win"
+   ],
+   "moral": "Never mock someone beneath you, and marry one of your own kind.",
+   "wrongdoers_fate": "The hare runs himself to death.",
+   "archetypes": [
+    "hare",
+    "hedgehog",
+    "hedgehog's wife"
+   ],
+   "divine_actor": false
+  },
+  "188": {
+   "sha": "acef3a981f739e74",
+   "method": "manual",
+   "summary": "An orphan raised by her godmother is left a spindle, shuttle and needle; when a prince seeks the bride who is 'poorest and richest', they fetch him to her and decorate the house.",
+   "tone": "wonder",
+   "darkness": 0,
+   "moral_rules": [
+    "humble_win",
+    "kindness_repaid"
+   ],
+   "moral": "The poor, hard-working orphan is chosen over the rich and proud.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "orphan girl",
+    "godmother",
+    "king's son",
+    "rich bride"
+   ],
+   "divine_actor": false
+  },
+  "189": {
+   "sha": "4337348738f34ff5",
+   "method": "manual",
+   "summary": "A peasant agrees to split his crops with the Devil, who chooses what grows above ground; the peasant plants turnips, then wheat when the Devil switches, and keeps the treasure.",
+   "tone": "trickster",
+   "darkness": 0,
+   "moral_rules": [
+    "cleverness_wins"
+   ],
+   "moral": "A crafty peasant can cheat even the Devil.",
+   "wrongdoers_fate": "The Devil gets only stubble and leaves.",
+   "archetypes": [
+    "crafty peasant",
+    "Devil"
+   ],
+   "divine_actor": false
+  },
+  "190": {
+   "sha": "27be828c5f6455b2",
+   "method": "manual",
+   "summary": "A countryman urges puppies to eat crumbs from the table; they refuse at first, then do it and are beaten, and the man laughs.",
+   "tone": "fable",
+   "darkness": 1,
+   "moral_rules": [
+    "forbidden_costs"
+   ],
+   "moral": "Do what is forbidden at another's urging and you will take the beating.",
+   "wrongdoers_fate": "Beaten by the mistress.",
+   "archetypes": [
+    "countryman",
+    "puppies",
+    "mistress"
+   ],
+   "divine_actor": false
+  },
+  "191": {
+   "sha": "cb7d8e40af90b1d8",
+   "method": "manual",
+   "summary": "A princess sees everything from her twelve windows and kills suitors who cannot hide from her; a youth spares a raven, a fish and a fox, who hide him; finally the fox makes him a tiny sea-hare hidden in her hair.",
+   "tone": "wonder",
+   "darkness": 3,
+   "moral_rules": [
+    "cleverness_wins"
+   ],
+   "moral": "A princess who beheads her suitors is beaten at last by a hiding place she cannot see.",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "proud princess",
+    "suitors",
+    "youth",
+    "raven",
+    "fish",
+    "fox"
+   ],
+   "divine_actor": false
+  },
+  "192": {
+   "sha": "7ca8e6764716eaf9",
+   "method": "manual",
+   "summary": "The poor couple's son returns a rich master thief; his godfather the count challenges him to steal his horse, the sheet from his bed and the parson himself, and he does all three.",
+   "tone": "trickster",
+   "darkness": 1,
+   "moral_rules": [
+    "cleverness_wins"
+   ],
+   "moral": "A thief so clever that even the count and the parson are taken in, but he must leave the land.",
+   "wrongdoers_fate": "The parson and clerk shut in a sack and a dovecote.",
+   "archetypes": [
+    "master thief",
+    "poor parents",
+    "count",
+    "parson",
+    "clerk"
+   ],
+   "divine_actor": false
+  },
+  "193": {
+   "sha": "438e4fb7d3ddeb45",
+   "method": "manual",
+   "summary": "A drummer finds a swan-maiden's linen and promises to free her from a glass mountain; he tricks giants into carrying him, kills the witch, and forgets her when he kisses his parents, until she reminds him at his wedding to another.",
+   "tone": "wonder",
+   "darkness": 2,
+   "moral_rules": [
+    "innocent_endure",
+    "promise_binds"
+   ],
+   "moral": "A drummer who gives his word to rescue a princess keeps faith through giants, witches and a lost memory.",
+   "wrongdoers_fate": "The witch killed.",
+   "archetypes": [
+    "drummer",
+    "enchanted princess",
+    "giants",
+    "witch",
+    "parents"
+   ],
+   "divine_actor": false
+  },
+  "195": {
+   "sha": "65418ea3a9a77f6d",
+   "method": "manual",
+   "summary": "A hard-hearted farmer refuses to help a poor neighbour; at his death the neighbour, with a soldier, watches his grave three nights, tricks the Devil into filling a boot with gold that has a hole in the bottom, and saves the soul.",
+   "tone": "dark",
+   "darkness": 2,
+   "moral_rules": [
+    "greed_envy_ruin",
+    "cleverness_wins"
+   ],
+   "moral": "A miser who would not help the poor lies in a grave the Devil claims; a soldier's cunning wins the gold for the poor.",
+   "wrongdoers_fate": "The Devil cheated and driven off.",
+   "archetypes": [
+    "rich miser",
+    "poor neighbour",
+    "soldier",
+    "Devil"
+   ],
+   "divine_actor": false
+  },
+  "196": {
+   "sha": "85ee36e2ece06f3e",
+   "method": "manual",
+   "summary": "A princess falls into a glass mountain and is enslaved by Old Rinkrank; after years she traps his beard in a window and makes him give her the ladder, and he is put to death.",
+   "tone": "dark",
+   "darkness": 2,
+   "moral_rules": [
+    "cleverness_wins",
+    "cruelty_returns"
+   ],
+   "moral": "A captive princess outwits the old man who keeps her and sees him put to death.",
+   "wrongdoers_fate": "Put to death.",
+   "archetypes": [
+    "king",
+    "princess",
+    "Old Rinkrank"
+   ],
+   "divine_actor": false
+  },
+  "197": {
+   "sha": "f0e93c596a11f1b3",
+   "method": "manual",
+   "summary": "An enchantress turns two sons into an eagle and a whale; the youngest flees and hears of a princess held at the Castle of the Golden Sun. He wins a magic hat, defeats a bull, a fire-bird and a crystal ball, and frees them all.",
+   "tone": "wonder",
+   "darkness": 1,
+   "moral_rules": [
+    "cleverness_wins",
+    "innocent_endure"
+   ],
+   "moral": "A brother's courage frees his family and a captive princess.",
+   "wrongdoers_fate": "The enchanter's power broken.",
+   "archetypes": [
+    "enchantress mother",
+    "three brothers",
+    "youngest brother",
+    "princess",
+    "wild bull",
+    "fire-bird"
+   ],
+   "divine_actor": false
+  },
+  "198": {
+   "sha": "3a0874d95d08cb76",
+   "method": "manual",
+   "summary": "A king walls up his daughter and her maid for seven years for loving the wrong prince; they dig out to find the land destroyed, and Maleen becomes a kitchen maid to her prince, standing in at his wedding for his ugly bride, who is beheaded.",
+   "tone": "dark",
+   "darkness": 3,
+   "moral_rules": [
+    "innocent_endure",
+    "cruelty_returns"
+   ],
+   "moral": "The faithful bride walled up for seven years comes out to claim her place; the ugly impostor is beheaded.",
+   "wrongdoers_fate": "Beheaded.",
+   "archetypes": [
+    "Maid Maleen",
+    "maidservant",
+    "king's son",
+    "false bride"
+   ],
+   "divine_actor": false
+  },
+  "199": {
+   "sha": "b99ef8154430ce2c",
+   "method": "manual",
+   "summary": "A fearless soldier meets the king disguised as a huntsman; at a robbers' house the soldier drinks health to all and blows a trumpet that brings the king's men, then is ashamed to learn whom he has been ordering about.",
+   "tone": "trickster",
+   "darkness": 2,
+   "moral_rules": [
+    "cleverness_wins"
+   ],
+   "moral": "A fearless soldier and a disguised king escape robbers by boldness and quick wits.",
+   "wrongdoers_fate": "The robbers arrested.",
+   "archetypes": [
+    "discharged soldier",
+    "disguised king",
+    "robbers"
+   ],
+   "divine_actor": false
+  },
+  "200": {
+   "sha": "b25ffec3a72dc51f",
+   "method": "manual",
+   "summary": "A poor boy digs up a golden key and a little iron box in the snow, and the tale ends before he opens it.",
+   "tone": "wonder",
+   "darkness": 0,
+   "moral_rules": [
+    "none"
+   ],
+   "moral": "",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "poor boy"
+   ],
+   "divine_actor": false
+  },
+  "151a": {
+   "sha": "bb1265c831a132c5",
+   "method": "manual",
+   "summary": "Twelve servants boast one by one of how lazy they are, each claim more absurd than the last.",
+   "tone": "comic",
+   "darkness": 0,
+   "moral_rules": [
+    "none"
+   ],
+   "moral": "",
+   "wrongdoers_fate": "",
+   "archetypes": [
+    "twelve idle servants"
+   ],
+   "divine_actor": false
+  }
+ }
+}
