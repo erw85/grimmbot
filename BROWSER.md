@@ -45,11 +45,23 @@ tried, in order, with the results. The full working notes are in [PLAN.md](PLAN.
 | 5 | Lowercase, the cause | Tried the 32-bit build of the model (`?f32`) instead of the 16-bit one (q4f16). | **Fixed**: capitals correct throughout. Qwen models produce very large values inside the network, which 16-bit numbers cannot hold. The 32-bit build is now the default (same download; about 4.3 GB of memory for Full instead of 3.4 GB). |
 | 6 | A tale repeated a paragraph three times before the loop guard stopped it (live test) | The first copy differed by one word, so a 50-word passage was only seen twice. Checked the 244 real and new tales: none repeats a 50-word passage even twice. The guard now stops at the second time (Mac app too). | Fixed |
 | 7 | Tales still looped and muddled (live test, 32-bit) | Tested 3 settings on 8 questions with the same model (llama.cpp): no penalty, a presence penalty of 0.5, a repetition penalty of 1.05. | Repetition penalty 1.05 adopted: loops fell from 3 of 8 tales to 0 of 8, wording more varied, capitals unaffected. Did not fix the muddled plots. |
-| 8 | Muddled plots (characters change roles, scenes repeat without going anywhere) | Evaluation run 9, below: Qwen's recommended settings, letting the model plan first, a prompt tuned for this model. | See below |
+| 8 | Muddled plots (characters change roles, scenes repeat without going anywhere) | Evaluation run 9, below: Qwen's recommended settings, letting the model plan first, a prompt tuned for this model. | Planning first helped most; the other two made things worse |
 
 ## Evaluation run 9: improving the tales
 
-*In progress: results will be added here when the run finishes.*
+Tested without a browser: the website's model (Qwen3-4B) in llama.cpp, with WebLLM's
+exact prompt and its way of sampling, 8 questions per condition. Full report:
+[eval/report_run9.md](eval/report_run9.md); the tales are in `eval/outputs_run9/`.
+
+| Test | What we tried | Loops | Coherent tales | Verdict |
+|---|---|---|---|---|
+| Current website | Temperature 0.8, top-p 0.9, repetition penalty 1.05 | 0 / 8 | 3 / 8 | Baseline |
+| 1. Qwen's recommended settings | Temperature 0.7, top-p 0.8 (WebLLM has no top-k) | 2 / 8 | no better | Worse: not adopted |
+| 2. Plan before writing | Thinking on: the model sketches the plot privately first | 2 / 8 | **6 / 8** | Much better tales, but the tale starts later (a plan of about 475 words) |
+| 3. A prompt for this model | Shorter tales; rules against repeated scenes and role changes | 2 / 8 | 2 / 8 | Worse, and broke the no-religion rule twice: not adopted |
+
+Also found: a scene repeated with one word changed each time slips past the loop guard,
+which only catches exact repeats.
 
 ## Not tried (yet)
 

@@ -86,6 +86,7 @@ def main():
     ap.add_argument("--gguf", required=True)
     ap.add_argument("--template", required=True, help="Qwen3-4B tokenizer_config.json (chat template)")
     ap.add_argument("--only", nargs="*", help="conditions to run (default: all)")
+    ap.add_argument("--resume", action="store_true", help="keep finished tales; run only the missing ones")
     args = ap.parse_args()
     render = jinja2.Environment().from_string(json.load(open(args.template))["chat_template"]).render
     llm = Llama(model_path=args.gguf, n_ctx=4096, n_threads=os.cpu_count(), verbose=False)
@@ -94,8 +95,14 @@ def main():
     for name, c in CONDITIONS.items():
         if args.only and name not in args.only:
             continue
-        with open(out_dir / f"{name}.jsonl", "w") as out:
+        path = out_dir / f"{name}.jsonl"
+        done = set()
+        if args.resume and path.exists():
+            done = {json.loads(l)["prompt"] for l in open(path) if l.strip()}
+        with open(path, "a" if args.resume else "w") as out:
             for i, q in enumerate(PROMPTS):
+                if q in done:
+                    continue
                 prompt = render(messages=messages(c["system"], q), add_generation_prompt=True,
                                 enable_thinking=c["think"])
                 plen = len(llm.tokenize(prompt.encode(), special=True))

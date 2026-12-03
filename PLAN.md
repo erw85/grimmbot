@@ -1025,3 +1025,15 @@ storytelling: tales still lean on repeated scenes (the same speech three or four
 lose track of who is who ("a woman named the stepmother"), and drift from the moral logic.
 That is the gap between Qwen3-4B and the Mac's Qwen3-4B-Instruct-2507. A small sample: 8
 tales per setting.
+
+**Evaluation run 9 (2026-12-03): improving the browser model's tales.** Four conditions on
+the website's model (Qwen3-4B, llama.cpp, WebLLM-style sampling with repetition penalty
+1.05), 8 questions each: the current website; Qwen's recommended temperature 0.7 / top-p 0.8;
+thinking on (plan first); a prompt adjusted for this model (v4_browser). Loops 0/2/2/2 of 8;
+coherent tales (read) 3/–/6/2 of 8. Qwen's settings and the adjusted prompt were worse
+(the adjusted prompt also brought in a priest, a church and "sin"). Planning first gave
+clearly better tales (no repeated sentences, varied trials, fitting endings) at the cost
+of a later start (about 475 planning words per tale) and still 2 runaway endings, which the
+guard stopped. Also found: a scene repeated with one changed word escapes the loop guard.
+Report: eval/report_run9.md; summary for readers: BROWSER.md. Decision on thinking mode:
+the user's (wait time against quality).
