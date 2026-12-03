@@ -234,7 +234,8 @@
 </main>
 
 <footer>
-  <p class="note">Model: Qwen3 (Apache-2.0), run in your browser with WebLLM. GrimmBot's rules:
+  <p class="note">Model: Qwen3 (Apache-2.0), run in your browser with WebLLM. The storyteller
+    plans each tale privately before telling it, so the tale takes a little while to begin. GrimmBot's rules:
     a crisis safety net, a guard that keeps real people's names out of the tales, and a guard
     against tales that repeat themselves.</p>
 </footer>
@@ -289,6 +290,15 @@ async function webgpuInfo() {
   } catch { return null; }
 }
 
+// While the model plans (hidden), show how long it has been thinking.
+let planStart = 0;
+function showPlanning(n) {
+  if (!planStart) planStart = Date.now();
+  const secs = Math.round((Date.now() - planStart) / 1000);
+  $("tale").className = "empty";
+  $("tale").textContent = "…the storyteller is planning the tale… " + (secs >= 3 ? secs + " s" : "");
+}
+
 function setReady() {
   $("askBtn").disabled = false;
   $("askHint").textContent = "";
@@ -298,13 +308,18 @@ function setReady() {
 
 $("loadBtn").onclick = async () => {
   if (testMode) {
+    const overflow = params.get("test") === "overflow";
     stream = async function* (messages) {
-      async function* fake() {
-        for (const p of ["<thi", "nk>\n\n</th", "ink>\n\n", "There ", "was ", "once ", "a ", "test ", "tale, ", "and ", "it ", "ended ", "well."]) {
+      async function* fake(plan) {
+        const planPieces = plan ? (overflow ? Array(50).fill("plan ") : ["<thi", "nk>\nThe ", "plot.", "\n</th", "ink>\n\n"])
+                                : ["<think>\n\n</think>\n\n"];
+        if (plan && overflow) planPieces.unshift("<think>");
+        for (const p of [...planPieces, "There ", "was ", "once ", "a ", "test ", "tale, ", "and ", "it ", "ended ", "well."]) {
           await new Promise((r) => setTimeout(r, 5)); yield p;
         }
       }
-      yield* withoutThinking(fake());
+      const result = yield* withoutThinking(fake(true), { maxPlanning: 20, onPlanning: showPlanning });
+      if (result === "overflow") yield* withoutThinking(fake(false));
     };
     return setReady();
   }
@@ -323,23 +338,33 @@ $("loadBtn").onclick = async () => {
         $("progressText").textContent = p.text || "";
       },
     });
-    stream = async function* (messages, s) {
-      // A gentle repetition penalty (1.05, not the Mac's 1.1): WebLLM applies it to every
-      // word written so far in the reply, with no look-back limit. Tested with this model
-      // and prompt on 8 questions (PLAN.md): loops fell from 3 of 8 tales to 0, wording grew
-      // more varied, and capitals were unaffected. The loop guard in grimm.js still applies.
+    // Settings for the browser model (BROWSER.md, eval/report_run9.md):
+    // - Planning first: Qwen3's thinking is on, so it sketches the plot privately before
+    //   telling the tale (6 of 8 coherent tales against 3 of 8 without). The plan is hidden.
+    //   A plan that runs past MAX_PLANNING pieces is abandoned and the tale is told without one.
+    // - A gentle repetition penalty (1.05, not the Mac's 1.1): WebLLM applies it to every
+    //   word written so far in the reply, with no look-back limit (loops fell from 3 of 8 to 0).
+    // - max_tokens covers plan and tale together: the model's window is 4,096 tokens and the
+    //   instructions and examples take about 1,500.
+    const MAX_PLANNING = 1200, MAX_TOKENS = 2400;
+    async function* reply(messages, s, plan) {
       const chunks = await engine.chat.completions.create({
-        messages, stream: true, max_tokens: s.max_tokens,
+        messages, stream: true, max_tokens: MAX_TOKENS,
         temperature: s.temp, top_p: s.top_p, repetition_penalty: 1.05,
-        extra_body: { enable_thinking: false },   // Qwen3: answer directly, no hidden reasoning
+        extra_body: { enable_thinking: plan },
       });
-      async function* pieces() {
-        for await (const c of chunks) {
-          const t = c.choices[0]?.delta?.content;
-          if (t) yield t;
-        }
+      for await (const c of chunks) {
+        const t = c.choices[0]?.delta?.content;
+        if (t) yield t;
       }
-      yield* withoutThinking(pieces());           // hide the empty <think></think> block
+    }
+    stream = async function* (messages, s) {
+      const result = yield* withoutThinking(reply(messages, s, true),
+                                            { maxPlanning: MAX_PLANNING, onPlanning: showPlanning });
+      if (result === "overflow") {               // the plan never ended: tell it without one
+        await engine.interruptGenerate();
+        yield* withoutThinking(reply(messages, s, false));
+      }
     };
     $("progressText").textContent = "Ready (" + modelId + ").";
     setReady();
@@ -360,7 +385,8 @@ async function ask() {
   busy = true;
   $("askBtn").disabled = true;
   $("tale").className = "empty";
-  $("tale").textContent = "…the tale is being written…";
+  $("tale").textContent = "…the storyteller is planning the tale…";
+  planStart = 0;
   let text = "";
   try {
     const r = await tell(question, stream, {}, (piece) => {

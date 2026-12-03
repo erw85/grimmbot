@@ -16,7 +16,9 @@ tried, in order, with the results. The full working notes are in [PLAN.md](PLAN.
   (`space/system_prompt.txt`) and two example tales (`space/examples.json`) are put in front
   of every question; a crisis safety net answers danger signs with helplines before the
   model is asked; a name guard keeps real people's names out of tales; a loop guard stops
-  tales that repeat themselves. `scripts/build_static.py` copies all of this into
+  tales that repeat themselves. On the website the model also **plans each tale privately
+  before telling it** (Qwen3's "thinking", hidden from the visitor; see run 9).
+  `scripts/build_static.py` copies all of this into
   `static/grimm_data.js`, and `static/grimm.js` applies it in JavaScript (tested to agree
   with the Python version on 286 messages and 220 texts).
 - **Why not the Mac's model:** the Mac app uses Qwen3-4B-Instruct-2507, a newer and stronger
@@ -46,6 +48,8 @@ tried, in order, with the results. The full working notes are in [PLAN.md](PLAN.
 | 6 | A tale repeated a paragraph three times before the loop guard stopped it (live test) | The first copy differed by one word, so a 50-word passage was only seen twice. Checked the 244 real and new tales: none repeats a 50-word passage even twice. The guard now stops at the second time (Mac app too). | Fixed |
 | 7 | Tales still looped and muddled (live test, 32-bit) | Tested 3 settings on 8 questions with the same model (llama.cpp): no penalty, a presence penalty of 0.5, a repetition penalty of 1.05. | Repetition penalty 1.05 adopted: loops fell from 3 of 8 tales to 0 of 8, wording more varied, capitals unaffected. Did not fix the muddled plots. |
 | 8 | Muddled plots (characters change roles, scenes repeat without going anywhere) | Evaluation run 9, below: Qwen's recommended settings, letting the model plan first, a prompt tuned for this model. | Planning first helped most; the other two made things worse |
+| 9 | Muddled plots | Adopted planning first: thinking on, the plan hidden behind "…the storyteller is planning the tale…" with a timer. A plan that runs past 1,200 pieces is abandoned and the tale is told without one; plan and tale share a 2,400-token limit. | In use since 2026-12-03 |
+| 10 | A scene repeated with one word changed each time ("a basket of peaches… plums… figs…") escaped the loop guard (run 9) | New check in the loop guard: a sentence of 10+ words that comes back 5 times, identical or with one word changed, stops the tale. Tuned on the 244 real and new tales: the Fisherman's rhyme comes back 4 times and the Juniper Tree's song 7 times, so 5 catches the loop while tripping on one real tale (the Juniper Tree's song). Mac app too. | Fixed; the run 9 loop is caught at its fifth repeat |
 
 ## Evaluation run 9: improving the tales
 
@@ -57,11 +61,11 @@ exact prompt and its way of sampling, 8 questions per condition. Full report:
 |---|---|---|---|---|
 | Current website | Temperature 0.8, top-p 0.9, repetition penalty 1.05 | 0 / 8 | 3 / 8 | Baseline |
 | 1. Qwen's recommended settings | Temperature 0.7, top-p 0.8 (WebLLM has no top-k) | 2 / 8 | no better | Worse: not adopted |
-| 2. Plan before writing | Thinking on: the model sketches the plot privately first | 2 / 8 | **6 / 8** | Much better tales, but the tale starts later (a plan of about 475 words) |
+| 2. Plan before writing | Thinking on: the model sketches the plot privately first | 2 / 8 | **6 / 8** | Much better tales, but the tale starts later (a plan of about 475 words). **Adopted.** |
 | 3. A prompt for this model | Shorter tales; rules against repeated scenes and role changes | 2 / 8 | 2 / 8 | Worse, and broke the no-religion rule twice: not adopted |
 
-Also found: a scene repeated with one word changed each time slips past the loop guard,
-which only catches exact repeats.
+Also found: a scene repeated with one word changed each time slipped past the loop guard,
+which only caught exact repeats. The guard now catches it (problem 10 above).
 
 ## Not tried (yet)
 

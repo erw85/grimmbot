@@ -1037,3 +1037,21 @@ of a later start (about 475 planning words per tale) and still 2 runaway endings
 guard stopped. Also found: a scene repeated with one changed word escapes the loop guard.
 Report: eval/report_run9.md; summary for readers: BROWSER.md. Decision on thinking mode:
 the user's (wait time against quality).
+
+**Adopted after run 9 (user's decision, 2026-12-03).**
+- **Planning first on the website:** `enable_thinking: true`; `withoutThinking()` hides the
+  plan and reports its progress (the page shows "…the storyteller is planning the tale…"
+  with seconds). If the plan passes 1,200 pieces without ending, the page interrupts it and
+  tells the tale without a plan. `max_tokens` 2,400 for plan and tale together (4,096-token
+  window, about 1,500 for the instructions and examples). The Mac app is unchanged (its
+  Instruct-2507 model has no thinking mode).
+- **Wider loop guard (both versions):** `same_sentence_again()` in `grimm_core.py`: a
+  sentence of 10+ words coming back 5 times, identical or with 1 word changed. Calibration
+  on the 244 real and new tales (largest such group per tale): 1 in 226 tales, 2 in 14,
+  3 in 2, 4 in 1 (the Fisherman and His Wife's rhyme), 7 in 1 (the Juniper Tree's song).
+  Threshold 5 trips only the Juniper Tree. In the generated tales it catches the run 9
+  "basket of…" loop (8 repeats) and one Qwen3-8B answer from run 7; none of the other 151
+  Mac-model answers from runs 5–8. Browser and Python agree on 434 texts.
+- Tests: plan hiding (split pieces, empty block, no block, overflow), the page with a fake
+  model that plans and one whose plan never ends, the capitals repair, the name guard and
+  the earlier page tests: all pass.

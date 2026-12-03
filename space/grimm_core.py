@@ -7,7 +7,8 @@ evaluation scripts. In order, for every message:
    gets a fixed reply pointing to real help, and the model is never asked.
 2. The model tells a tale from the system prompt (system_prompt.txt) and two
    example exchanges (examples.json), with sampling settings that avoid loops.
-3. Loop guard: generation stops if a long passage repeats or a list runs away.
+3. Loop guard: generation stops if a long passage repeats, the same sentence keeps coming
+   back (with a word or so changed), or a list runs away.
 4. Name guard: if the message names a real person ("my coworker Dave") and the
    tale uses that name, the tale is told again without it.
 
@@ -33,6 +34,10 @@ DEFAULTS = {
 LOOP_WORDS = 50                   # a 50-word run seen LOOP_REPEATS times is a loop...
 LOOP_REPEATS = 2                  # ...no real or new tale repeats a 50-word run even twice
 LIST_WINDOW, LIST_MAX = 120, 20   # 20+ "and the/a" in 120 words is a runaway list (real tales: at most 6)
+SAME_MIN_WORDS = 10               # a sentence of 10+ words...
+SAME_MAX_DIFF = 1                 # ...that comes back with at most 1 word changed...
+SAME_REPEATS = 5                  # ...5 times is a loop ("a basket of peaches… plums… figs…").
+                                  # Real tales: the Juniper Tree's song (7 times) is the only one of 244.
 
 
 def messages_for(user_message):
@@ -43,8 +48,28 @@ def messages_for(user_message):
     return msgs + [{"role": "user", "content": user_message}]
 
 
+def sentences(text):
+    """The text's sentences as lists of lowercase words (punctuation dropped)."""
+    return [re.findall(r"[a-z']+", s.lower()) for s in re.split(r"(?<=[.!?])[\"”’']*\s+|\n+", text)]
+
+
+def same_sentence_again(text):
+    """True if one sentence of SAME_MIN_WORDS+ words comes back SAME_REPEATS times, each
+    time identical or with at most SAME_MAX_DIFF words changed."""
+    sents = [w for w in sentences(text) if len(w) >= SAME_MIN_WORDS]
+    for a in sents:
+        alike = sum(1 for b in sents
+                    if len(b) == len(a) and sum(x != y for x, y in zip(a, b)) <= SAME_MAX_DIFF)
+        if alike >= SAME_REPEATS:
+            return True
+    return False
+
+
 def looping(text):
-    """True if the reply repeats a long passage, or runs away into an endless list."""
+    """True if the reply repeats a long passage, comes back to the same sentence again and
+    again, or runs away into an endless list."""
+    if same_sentence_again(text):
+        return True
     words = re.findall(r"\S+", text.lower())
     tail = words[-LIST_WINDOW:]
     if sum(1 for a, b in zip(tail, tail[1:]) if a == "and" and b in ("the", "a", "an")) >= LIST_MAX:

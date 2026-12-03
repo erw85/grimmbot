@@ -1,7 +1,8 @@
 // GrimmBot's behaviour in the browser: the same rules as space/grimm_core.py.
 //   1. Crisis safety net: clear signs of danger get a fixed reply; the model is not asked.
 //   2. The model tells a tale from the system prompt and two example exchanges.
-//   3. Loop guard: stop if a long passage repeats or a list runs away.
+//   3. Loop guard: stop if a long passage repeats, a sentence keeps coming back, or a list
+//      runs away.
 //   4. Name guard: if the message names a real person ("my coworker Dave"), the model is
 //      told not to use the name, and the tale is checked before it is shown.
 // The data (prompt, examples, patterns, replies, settings) comes from grimm_data.js,
@@ -27,7 +28,29 @@ export function messagesFor(userMessage) {
   return msgs;
 }
 
+function sentences(text) {
+  return text.split(/(?<=[.!?])["”’']*\s+|\n+/).map((s) => s.toLowerCase().match(/[a-z']+/g) || []);
+}
+
+// One sentence of sameMinWords+ words coming back sameRepeats times, identical or with at
+// most sameMaxDiff words changed ("a basket of peaches… plums… figs…").
+function sameSentenceAgain(text) {
+  const sents = sentences(text).filter((w) => w.length >= DATA.sameMinWords);
+  for (const a of sents) {
+    let alike = 0;
+    for (const b of sents) {
+      if (b.length !== a.length) continue;
+      let diff = 0;
+      for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) diff++;
+      if (diff <= DATA.sameMaxDiff) alike++;
+    }
+    if (alike >= DATA.sameRepeats) return true;
+  }
+  return false;
+}
+
 export function looping(text) {
+  if (sameSentenceAgain(text)) return true;
   const words = text.toLowerCase().split(/\s+/).filter(Boolean);
   const tail = words.slice(-DATA.listWindow);
   let ands = 0;
@@ -112,20 +135,28 @@ export async function tell(userMessage, stream, settings = {}, onText = null) {
   return { text, kind: "tale", looped: r.looped, renamed: names };
 }
 
-// Qwen3 in WebLLM: with thinking switched off, WebLLM still streams the empty
-// "<think>\n\n</think>\n\n" block it adds at the start of the reply. This wrapper drops a
-// leading <think>…</think> block (however the pieces are split) and passes everything
-// else through unchanged.
-export async function* withoutThinking(pieces) {
+// Qwen3 in WebLLM writes a "<think>…</think>" block before the reply: the plan when thinking
+// is on, an empty block when it is off. This wrapper hides a leading think block (however the
+// pieces are split) and passes the tale through unchanged. onPlanning(n), if given, is called
+// with the number of planning pieces so far. If the plan runs past maxPlanning pieces without
+// ending, it stops reading and returns "overflow", so the caller can tell the tale without a
+// plan; otherwise it returns "done".
+export async function* withoutThinking(pieces, { maxPlanning = Infinity, onPlanning = null } = {}) {
   let buf = "";
   let started = false;
+  let planning = 0;
   for await (const piece of pieces) {
     if (started) { yield piece; continue; }
     buf += piece;
     const lead = buf.replace(/^\s+/, "");
     if (lead.startsWith("<think>")) {
       const end = lead.indexOf("</think>");
-      if (end === -1) continue;                      // still inside the block
+      if (end === -1) {                              // still inside the plan
+        planning++;
+        if (onPlanning) onPlanning(planning);
+        if (planning > maxPlanning) return "overflow";
+        continue;
+      }
       const rest = lead.slice(end + "</think>".length).replace(/^\s+/, "");
       started = true;
       if (rest) yield rest;
@@ -140,6 +171,7 @@ export async function* withoutThinking(pieces) {
     const rest = buf.replace(/^\s*<think>[\s\S]*?(<\/think>|$)\s*/, "");
     if (rest) yield rest;
   }
+  return "done";
 }
 
 // Display repair for tales written in lowercase: capitalise the start of the tale, of each
