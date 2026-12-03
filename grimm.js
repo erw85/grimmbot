@@ -138,10 +138,10 @@ export async function tell(userMessage, stream, settings = {}, onText = null) {
 // Qwen3 in WebLLM writes a "<think>…</think>" block before the reply: the plan when thinking
 // is on, an empty block when it is off. This wrapper hides a leading think block (however the
 // pieces are split) and passes the tale through unchanged. onPlanning(n), if given, is called
-// with the number of planning pieces so far. If the plan runs past maxPlanning pieces without
+// with the number of planning pieces so far, and onPlanned(n) once the plan is finished. If the plan runs past maxPlanning pieces without
 // ending, it stops reading and returns "overflow", so the caller can tell the tale without a
 // plan; otherwise it returns "done".
-export async function* withoutThinking(pieces, { maxPlanning = Infinity, onPlanning = null } = {}) {
+export async function* withoutThinking(pieces, { maxPlanning = Infinity, onPlanning = null, onPlanned = null } = {}) {
   let buf = "";
   let started = false;
   let planning = 0;
@@ -159,6 +159,7 @@ export async function* withoutThinking(pieces, { maxPlanning = Infinity, onPlann
       }
       const rest = lead.slice(end + "</think>".length).replace(/^\s+/, "");
       started = true;
+      if (onPlanned) onPlanned(planning);
       if (rest) yield rest;
     } else if ("<think>".startsWith(lead)) {
       continue;                                      // maybe the start of "<think>", wait
