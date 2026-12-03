@@ -512,7 +512,8 @@ on a recent Mac). The first time, their browser downloads the model once: **2.3 
 the Full version or **1 GB** for the Light one, so a good internet connection helps. Full
 needs about 4.5 GB of memory while it runs; on smaller computers, choose Light. Before each
 tale the storyteller plans it privately, so the page shows "…the storyteller is planning
-the tale…" for a little while before the tale appears. Phones and
+the tale…" before the tale appears: about 100 seconds on an 8 GB M1 MacBook, less on
+faster computers. We tested shorter plans, and they gave weaker tales (BROWSER.md). Phones and
 older computers usually can't run it; the page says so if theirs can't.
 
 ### Turn it on (once, in your web browser)

@@ -82,6 +82,9 @@ at about 6 tokens a second). Full report: [eval/report_run10.md](eval/report_run
 Shorter tales would cut the total time but hardly the wait people notice: at this speed
 the tale appears about as fast as people read it.
 
+**Decision (2026-12-03):** keep the long plan: better tales are worth the wait. The page now
+tells visitors the tale often takes a minute or two to begin.
+
 ## Not tried (yet)
 
 - **The Mac's stronger model in the browser** (Qwen3-4B-Instruct-2507). Copies of its

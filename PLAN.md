@@ -1064,3 +1064,6 @@ no plan, softer and more moralising). A first planning prompt with example chara
 every plan copy them; rewritten without examples. No shortcut keeps the benefit of the long
 plan. Report: eval/report_run10.md; summary: BROWSER.md. Decision for the user: keep the
 long plan, drop it, or let visitors choose.
+
+**Decision after run 10 (user, 2026-12-03): keep the long plan.** The page's note and
+TRAINING.md now say the tale can take a minute or two to begin (100 s measured on the M1).
